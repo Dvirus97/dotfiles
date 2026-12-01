@@ -89,3 +89,17 @@ echo "Manual steps remaining:"
 echo "  1. Install Antigravity and Antigravity IDE manually."
 echo "  2. Set your terminal font to 'JetBrainsMono Nerd Font'."
 echo "  3. Restart your terminal or run: source ~/.zshrc"
+
+
+# only create links 
+# DOTFILES_DIR="$HOME/dotfiles"
+# ln -sf "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
+# mkdir -p ~/.config
+# ln -sf "$DOTFILES_DIR/starship.toml" "$HOME/.config/starship.toml"
+# source ~/.zshrc   
+
+
+# commit change
+# git add .
+# git commit -m "msg"
+# git push
