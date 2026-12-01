@@ -5,12 +5,16 @@ set -e
 
 DOTFILES_DIR="$HOME/dotfiles"
 
+# --- Git User Configuration ---
+GIT_USER_NAME="Dvirus97"
+GIT_USER_EMAIL="klik5456@gmail.com"
+
 echo "Starting new Mac setup..."
 
 # 1. Install Homebrew if not installed
 if ! command -v brew &> /dev/null; then
     echo "Installing Homebrew..."
-    /bin/bash -c "$(curl -fsSL https://githubusercontent.com)"
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     
     # Add brew to PATH for the current session (supports Apple Silicon and Intel)
     if [ -f "/opt/homebrew/bin/brew" ]; then
@@ -25,6 +29,8 @@ fi
 # 2. Install CLI tools and Zsh plugins
 echo "Installing CLI tools and Zsh plugins..."
 brew install \
+    git \
+    gh \
     zsh-autosuggestions \
     zsh-syntax-highlighting \
     atuin \
@@ -35,53 +41,67 @@ brew install \
     bat \
     uv
 
-# 3. Install Nerd Font for icons
+# 3. Configure Git globally
+echo "Configuring Git..."
+git config --global user.name "$GIT_USER_NAME"
+git config --global user.email "$GIT_USER_EMAIL"
+git config --global init.defaultBranch main
+
+# 4. Install Nerd Font for icons
 echo "Installing JetBrainsMono Nerd Font..."
 brew install --cask font-jetbrains-mono-nerd-font
 
-# 4. Install GUI apps and dev tools via Brew Cask
-echo "Installing Cursor, LM Studio, and Claude Code..."
-brew install --cask cursor lm-studio claude-code
+# 5. Install GUI apps and dev tools via Brew Cask
+# echo "Installing Cursor, LM Studio, and Claude Code..."
+# brew install --cask cursor lm-studio claude-code
+echo "If you want to install Cursor, LM Studio, and Claude Code, run the following command:"
+echo "brew install --cask cursor lm-studio claude-code"
 
-# 5. Install Bun
+# 6. Install Bun
 if ! command -v bun &> /dev/null; then
     echo "Installing Bun..."
-    curl -fsSL https://bun.sh | bash
+    curl -fsSL https://bun.sh/install | bash
     export BUN_INSTALL="$HOME/.bun"
     export PATH="$BUN_INSTALL/bin:$PATH"
 else
     echo "Bun is already installed."
 fi
 
-# 6. Install Angular CLI globally via Bun
+# 7. Install Angular CLI globally via Bun
 if command -v bun &> /dev/null; then
     echo "Installing Angular CLI..."
     bun install -g @angular/cli
 fi
 
-# 7. Link configuration files (Symlinks)
+# 8. Link configuration files (Symlinks)
 echo "Linking configuration files..."
 
-# Create .config directory if it doesn't exist
-mkdir -p "$HOME/.config"
+link_file() {
+    # src = original file (in dotfiles directory)
+    local src="$1"
+    # dest = destination location - where the link will be (in home directory)
+    local dest="$2"
+
+    # Skip if source file doesn't exist in dotfiles
+    [ ! -f "$src" ] && return
+
+    # Ensure destination parent directory exists
+    mkdir -p "$(dirname "$dest")" # get the folder from the path. (ex: /a/b/c/file.txt -> /a/b/c)
+
+    # Backup existing real file (if it's not already a symlink)
+    if [ -f "$dest" ] && [ ! -L "$dest" ]; then
+        mv "$dest" "${dest}.backup"
+        echo "Backed up existing $dest to ${dest}.backup"
+    fi
+
+    ln -sf "$src" "$dest"
+    echo "Linked $dest -> $src"
+}
 
 # Link .zshrc (creates a backup if a real file already exists)
-if [ -f "$HOME/.zshrc" ] && [ ! -L "$HOME/.zshrc" ]; then
-    mv "$HOME/.zshrc" "$HOME/.zshrc.backup"
-    echo "Backed up existing .zshrc to .zshrc.backup"
-fi
-ln -sf "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
-echo "Linked ~/.zshrc -> $DOTFILES_DIR/zshrc"
-
 # Link starship.toml
-if [ -f "$DOTFILES_DIR/starship.toml" ]; then
-    if [ -f "$HOME/.config/starship.toml" ] && [ ! -L "$HOME/.config/starship.toml" ]; then
-        mv "$HOME/.config/starship.toml" "$HOME/.config/starship.toml.backup"
-        echo "Backed up existing starship.toml"
-    fi
-    ln -sf "$DOTFILES_DIR/starship.toml" "$HOME/.config/starship.toml"
-    echo "Linked ~/.config/starship.toml -> $DOTFILES_DIR/starship.toml"
-fi
+link_file "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
+link_file "$DOTFILES_DIR/starship.toml" "$HOME/.config/starship.toml"
 
 echo ""
 echo "Setup complete!"

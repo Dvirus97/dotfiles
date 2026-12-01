@@ -1,8 +1,5 @@
 # ~/.zshrc - Terminal Settings
 
-# use setup_mac.sh to install plugins and tools
-# chmod +x setup_mac.sh && ./setup_mac.sh
-
 # ===== PATH =====
 export PATH="$HOME/.local/bin:$PATH" # Local bin
 export PATH="$HOME/.bun/bin:$PATH" # Bun
@@ -10,16 +7,6 @@ export PATH="$HOME/.antigravity/antigravity/bin:$PATH" # Antigravity CLI
 export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH" # Antigravity IDE
 export PATH="$PATH:$HOME/.lmstudio/bin" # LM Studio CLI
 
-# ===== PLUGINS (via Homebrew) =====
-if command -v brew >/dev/null; then
-    BREW_PREFIX=$(brew --prefix)
-    # Gray autosuggestions
-    [ -f "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && \
-        source "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-    # Colored typing (syntax highlighting - green=good, red=bad)
-    [ -f "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && \
-        source "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-fi
 
 # ===== Atuin (advanced local history) =====
 command -v atuin >/dev/null && eval "$(atuin init zsh)"
@@ -86,8 +73,17 @@ dotpush() {
         git push
     )
 }
-השתמש בקוד בזהירות.
 
+# ===== PLUGINS (via Homebrew) =====
+if command -v brew >/dev/null; then
+    BREW_PREFIX=$(brew --prefix)
+    # Gray autosuggestions
+    [ -f "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && \
+        source "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+    # Colored typing (syntax highlighting - green=good, red=bad)
+    [ -f "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && \
+        source "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi
 
 #################################
 # =====  Explain Terminal =====
@@ -116,12 +112,20 @@ dotpush() {
 #• [ -d path ] (Directory). check if the directory exists.
 #• [ -e path ] (Exists). check if the path exists (regardless of whether it is a file or a directory).
 #• [ -x path ] (Executable). check if the file exists and has execution permission.
+#• [ -L path ] (Symbolic Link). check if the path is a symbolic link.
 
 # source can only read files, so we use process substitution to run the command and replace the <(command) with the output of the command like a temp file.
 # <(command) - Process Substitution. it runs the command and replaces the <(command) with the output of the command.
 
+# (...) - run code in a subShell. so all cd and staff are temporary.
 
+# mkdir -p = -p (parent) = create parent directories if they don't exist. if mkdir -p a/b/c it create all tree folders.
 
+# chmod +x <file> = give execute permission to the file.
+# chmod = change mode (permissions) of the file.
+# +x = add execute permission.
+
+#  mkdir -p "$(dirname "$dest")"  -  $(dirname "$route") = get the directory name of the route. (ex: /home/user/Desktop/file.txt -> /home/user/Desktop)
 
 # ===== PLUGINS =====
 #   # download plugins 
