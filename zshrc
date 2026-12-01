@@ -76,6 +76,19 @@ SAVEHIST=10000              # how many commands to save to the file (between ses
 setopt SHARE_HISTORY        # all terminals share the same history
 setopt HIST_IGNORE_DUPS     # don't save duplicate commands in a row
 
+# Sync dotfiles to GitHub from anywhere
+dotpush() {
+    local msg="${1:-Update dotfiles}"
+    (
+        cd "$HOME/dotfiles" && \
+        git add . && \
+        git commit -m "$msg" && \
+        git push
+    )
+}
+השתמש בקוד בזהירות.
+
+
 #################################
 # =====  Explain Terminal =====
 #################################
