@@ -1,0 +1,60 @@
+// prettier-ignore
+[
+    // ==========================================
+    // Files & Navigation
+    // ==========================================
+    { "key": "shift+cmd+s", "command": "-workbench.action.files.saveAs" },
+    { "key": "shift+cmd+s", "command": "saveAll" },
+    { "key": "alt+cmd+s", "command": "-saveAll" },
+    { "key": "alt+n", "command": "explorer.newFile" },
+    { "key": "shift+cmd+w", "command": "-workbench.action.closeWindow" },
+    { "key": "cmd+left", "command": "workbench.action.navigateBack" },
+    { "key": "cmd+right", "command": "workbench.action.navigateForward" },
+    { "key": "ctrl+cmd+g", "command": "git.openChange" },
+
+    // Pin / Unpin Tab
+    { "key": "cmd+r cmd+enter", "command": "workbench.action.pinEditor", "when": "!activeEditorIsPinned" },
+    { "key": "cmd+r shift+enter", "command": "-workbench.action.pinEditor", "when": "!activeEditorIsPinned" },
+    { "key": "cmd+r cmd+enter", "command": "workbench.action.unpinEditor", "when": "activeEditorIsPinned" },
+    { "key": "cmd+r shift+enter", "command": "-workbench.action.unpinEditor", "when": "activeEditorIsPinned" },
+
+    // ==========================================
+    // Editor, Suggestions & Font Zoom
+    // ==========================================
+    { "key": "alt+space", "command": "editor.action.triggerSuggest" },
+    { "key": "shift+cmd+space", "command": "-composer.toggleVoiceDictation" },
+    { "key": "shift+cmd+space", "command": "editor.action.triggerParameterHints" },
+    { "key": "ctrl+cmd+=", "command": "editor.action.fontZoomIn" },
+    { "key": "ctrl+cmd+-", "command": "editor.action.fontZoomOut" },
+
+    // ==========================================
+    // Run Python File with uv (Cmd + R)
+    // ==========================================
+    {
+        "key": "cmd+r",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "workbench.action.terminal.focus",
+                "workbench.action.files.saveAll",
+                {
+                    "command": "workbench.action.terminal.sendSequence",
+                    "args": { "text": "uv run \"${file}\"\u000D" }
+                }
+            ]
+        },
+        "when": "editorTextFocus && editorLangId == python"
+    },
+
+    // ==========================================
+    // AI & Chat Shortcuts
+    // ==========================================
+    { "key": "cmd+i", "command": "-continue.focusEdit" },
+    { "key": "cmd+l", "command": "-continue.focusContinueInput" },
+    { "key": "cmd+l", "command": "github.copilot.chat.attachSelection" },
+    {
+        "key": "cmd+e",
+        "command": "-cursor.toggleAgentWindowIDEUnification",
+        "when": "!isGlass && workbenchState != 'empty'"
+    }
+]

@@ -1,0 +1,37 @@
+{
+	// Place your global snippets here. Each snippet is defined under a snippet name and has a scope, prefix, body and 
+	// description. Add comma separated ids of the languages where the snippet is applicable in the scope field. If scope 
+	// is left empty or omitted, the snippet gets applied to all languages. The prefix is what is 
+	// used to trigger the snippet and the body will be expanded and inserted. Possible variables are: 
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. 
+	// Placeholders with the same ids are connected.
+	// Example:
+	"create singleton instance": {
+		"scope": "typescript",
+		"prefix": "singleton",
+		"body": [
+			"class _${1:Name} {",
+			"    static readonly instance = new _${1:Name}();",
+			"    private constructor() {",
+			"        if (_${1:Name}.instance) {",
+			"           throw new Error('Use ${1:Name} instead of creating a new instance.');",
+			"        }",
+			"    }",
+			"}",
+			"",
+			"export const ${1:Name} = Object.freeze(_${1:Name}.instance);",
+			"export type ${1:Name} = _${1:Name};",
+		],
+		"description": "template fir singleton instance"
+	}
+	//
+	// You can also restrict snippets to specific files using include/exclude patterns:
+	// "Test snippet": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "test",
+	// 	"body": "test('$1', () => {\n\t$0\n});",
+	// 	"include": ["**/*.test.ts", "*.spec.ts"],
+	// 	"exclude": ["**/temp/*.ts"],
+	// 	"description": "Insert test block"
+	// }
+}

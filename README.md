@@ -1,27 +1,38 @@
 # Mac Dotfiles & Setup
 
-Personal terminal configuration, aliases, and automated setup script for a new macOS machine.
+Personal terminal configuration, shared IDE settings, aliases, and automated setup script for a new macOS machine.
 
-## What's Inside?
+## Repository Structure
 
-* **`zshrc`** – Zsh configuration, PATH exports, aliases, and plugin setups.
-* **`starship.toml`** – Prompt styling and theme configuration for Starship.
-* **`install.sh`** – Automated bootstrap script that installs Homebrew, CLI tools, apps, Nerd Fonts, and creates symlinks.
+- **`zshrc`** – Zsh configuration, PATH exports, aliases, plugins, and helper functions (`dotpush`, `dotadd`).
+- **`install.sh`** – Automated bootstrap script that installs Homebrew, CLI tools, Nerd Fonts, and creates symlinks.
+- **`config/`** – Global CLI tool configurations:
+    - `starship.toml` – Prompt styling and theme configuration for Starship.
+    - `ruff/ruff.toml` – Global Python linter and formatter rules for Ruff.
+- **`vscode-ide/`** – Unified configuration shared across **VS Code**, **VS Code Insiders**, and **Cursor**:
+    - `settings.json` – Global editor settings, formatters, and language preferences.
+    - `keybindings.json` – Custom keyboard shortcuts.
+    - `snippets/` – Shared code snippets (`global`, `python`, `typescript`, `typescriptreact`).
+    - `cspell-words.txt` – Personal spell-checker dictionary.
+    - `extensions/` – Curated extension lists (`extensions-common.txt`, `extensions-vscode.txt`, `extensions-cursor.txt`).
 
 ---
 
 ## Setting Up a New Mac
 
-### Prerequisite: Install Git (Xcode Command Line Tools)
+### 1. Prerequisite: Install Git (Xcode Command Line Tools)
+
 On a brand-new Mac, `git` is not installed by default. Open the Terminal and run:
 
 ```bash
 xcode-select --install
 ```
-*(Follow the pop-up prompt to complete the installation before proceeding).*
 
-### Clone & Run Setup
-Once `git` is ready, run these two commands:
+_(Follow the pop-up prompt to complete the installation before proceeding)._
+
+### 2. Clone & Run Setup
+
+Once `git` is ready, run these commands:
 
 ```bash
 # 1. Clone this repository
@@ -31,20 +42,50 @@ git clone https://github.com/Dvirus97/dotfiles.git ~/dotfiles
 chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh
 ```
 
-### Final Manual Steps After Installation
+### 3. Final Manual Steps After Installation
+
 1. **GitHub Login:** Run `gh auth login` in the terminal to authenticate your GitHub account.
-2. **Terminal Font:** Open your Terminal settings/preferences and set the font to **`JetBrainsMono Nerd Font`** (so icons render properly).
-3. **Manual Apps:** Install **Antigravity** and **Antigravity IDE** manually if needed.
-4. **Reload:** Restart the terminal or run `source ~/.zshrc`.
+2. **Terminal Font:** Open your Terminal settings and set the font to **`JetBrainsMono Nerd Font`** (so icons render properly).
+3. **Install GUI Apps (Optional):**
+
+    ```bash
+    brew install --cask cursor visual-studio-code visual-studio-code@insiders lm-studio claude-code
+    ```
+
+    _(Install **Antigravity** and **Antigravity IDE** manually if needed)._
+
+4. **Install Editor Extensions (Optional):**
+
+    ```bash
+    # VS Code:
+    grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/dotfiles/vscode-ide/extensions/extensions-vscode.txt | xargs -L 1 vscode --install-extension
+
+    # VS Code Insiders:
+    grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/dotfiles/vscode-ide/extensions/extensions-vscode.txt | xargs -L 1 code --install-extension
+
+    # Cursor:
+    grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/dotfiles/vscode-ide/extensions/extensions-cursor.txt | xargs -L 1 cursor --install-extension
+    ```
+
+5. **Reload:** Restart the terminal or run `source ~/.zshrc`.
 
 ---
 
-## Daily Usage (Updating Settings)
+## Daily Usage
 
-The installation script uses **Symlinks** (`~/.zshrc` points directly to `~/dotfiles/zshrc`). 
-You can edit `~/.zshrc` or `~/.config/starship.toml` normally from anywhere.
+### Adding New Configs (`dotadd`)
 
-To save and push your changes to GitHub from any directory, run:
+To safely move a new config file or folder into `~/dotfiles` and replace it with a symlink automatically:
+
+```bash
+dotadd <path-to-file-or-folder>
+```
+
+_(Remember to paste the printed `link_item` line into `install.sh` afterward)._
+
+### Syncing Changes to GitHub (`dotpush`)
+
+Since all configs are symlinked, you can edit them normally from anywhere. To commit and push all updates to GitHub:
 
 ```bash
 dotpush "Optional commit message"

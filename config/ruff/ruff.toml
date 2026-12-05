@@ -1,0 +1,114 @@
+# Every linter is listed explicitly, including the ones ruff enables by default. Ruff's default
+# set is not stable (0.16 rebuilt it and dropped rules from both F and E), so nothing here
+# relies on it: a group that isn't named below is off.
+
+# Loose scripts with no pyproject.toml above them (Asset-Studio demos, one-off snippets) have
+# no `requires-python` to infer from, so state the Python they're written for. Projects set
+# `requires-python` and override this.
+# target-version = "py314"
+
+lint.extend-select = [
+    "F",        # PyFlakes - undefined names, unused imports, star imports, basic mistakes
+    "E",        # PyCodestyle errors (style issues)
+    "W",        # PyCodestyle warnings (style issues)
+    "C90",      # McCAbe - complexity metric for functions
+    "I",        # iSort - import ordering checks
+    "N",        # PEP8 Naming - naming conventions
+    "D",        # PyDocStyle - docstring formatting
+    "UP",       # PyUpgrade - upgrades syntax to newer Python versions
+    "YTT",      # Flake8-2020 - checks for misuse of sys.version and sys.version_info
+    "ANN",      # Flake8-annotations - enforces type annotation style
+    "ASYNC",    # Flake8-async - checks async/await usage
+    "S",        # Flake8-bandIt - security issues
+    "BLE",      # Flake8-blind-except - flags bare excepts
+    "FBT",      # Flake8-boolean-trap - potential pitfalls with booleans
+    "B",        # Flake8-bugbear - common bug patterns
+    "A",        # Flake8-builtins - misuse of Python built-in names
+    "COM",      # Flake8-commas - trailing/comma issues
+    # "CPY",      # Flake8-copyright - copyright header checks
+    "C4",       # Flake8-comprehensions - best practices in comprehensions
+    "DTZ",      # Flake8-dateTimeZ - requires timezone-aware datetime objects
+    "T10",      # Flake8-debugger - debugger statements (e.g. pdb)
+    "DJ",       # Flake8-django - Django-specific conventions
+    "EM",       # Flake8-errMsg - error message style
+    "EXE",      # Flake8-executable - executable file checks
+    "FA",       # Flake8-future-annotations - future import for annotations
+    "ISC",      # Flake8-implicit-str-concat - warns on implicit string concatenation
+    "ICN",      # Flake8-import-conventions - enforces conventional import aliases
+    "LOG",      # Flake8-logging - proper logging usage
+    "G",        # Flake8-logging-format - logging format string issues
+    "INP",      # Flake8-no-pep420 - requires __init__.py files (no implicit namespace packages)
+    "PIE",      # Flake8-pie - Python improvement suggestions
+    # "T20",    # Flake8-print - disallows print statements
+    "PYI",      # Flake8-pyI - checks for type stub (.pyi) consistency
+    "PT",       # Flake8-pyTestStyle - pyTest best practices
+    "Q",        # Flake8-quotes - enforces quote style consistency
+    "RSE",      # Flake8-raise - proper raise statement usage
+    "RET",      # Flake8-return - return statement issues
+    "SLF",      # Flake8-self - flags instance methods that don`t use self
+    "SLOT",     # Flake8-slots - suggests use of __slots__ where appropriate
+    "SIM",      # Flake8-simplify - code simplification hints
+    "TID",      # Flake8-tidy-imports - enforces specific import styles (e.g., no relative imports)
+    "TC",       # Flake8-type-checking - proper import of typing in type checks
+    "INT",      # Flake8-gettext - checks for proper internationalization usage
+    "ARG",      # Flake8-unused-arguments - flags unused function arguments
+    "PTH",      # Flake8-use-pathLib - encourages pathLib over os.path
+    "TD",       # Flake8-todos - flags TODO comments
+    "FIX",      # Flake8-fixme - flags FIXME comments
+    # "ERA",    # Eradicate - detects commented-out code (potentially dangerous)
+    "PD",       # Pandas-vet - checks pandas-specific code practices
+    "PGH",      # PyGrep-hooks - custom grep hooks for linting
+    "PL",       # PyLint - integration with PyLint conventions
+    "TRY",      # TryCEraTops - try/except usage suggestions
+    "FLY",      # FlyNt - f-string conversion suggestions
+    "NPY",      # NumPy-specific rules - ensures NumPy coding standards
+    "FAST",     # FastAPI - FastAPI-specific linting rules
+    "AIR",      # Airflow - Airflow-specific linting rules
+    "PERF",     # PerfLint - performance-related checks
+    "FURB",     # RefUrb - rules for code refurbishment
+    # "DOC",    # PyDocLint - docstring linting and consistency
+    "RUF",      # Ruff-specific rules - additional Ruff checks
+]
+
+lint.ignore = [
+    "E501",   # PyCodeStyle - line too long
+    "D1",       # PyDocStyle - missing docstring in public module, class, or function
+    "FBT003",   # Flake8-boolean-trap - boolean position value in function call
+    "D203",     # PyDocStyle - one blank line required before class docstring
+    "D212",     # PyDocStyle - summary line should be immediately after the opening quotes.
+    "D400",     # PyDocStyle - First line should end with a period.
+    "D401",     # PyDocStyle - Checks for docstring first lines that are not in an imperative mood.
+    "D415",     # PyDocStyle - First line should end with a period, question mark, or exclamation point
+    "S311",     # Flake8-bandit - Standard pseudo-random generators are not suitable for security/cryptographic purposes
+    "PERF401",  # PerfLint - Checks for for loops that can be replaced by a list comprehension.
+    "RET504",   # Flake8-return - Checks for variable assignments that immediately precede a return of the assigned variable.
+    "TRY003",   # TryCEraTops - Checks for long exception messages that are not defined in the exception class itself.
+    "EM101",    # Flake8-errmsg - Checks for the use of string literals in exception constructors.
+    "TC002",    # Flake8-type-checking - Checks for usage of typing imports outside of TYPE_CHECKING blocks.
+    "TC003",    # Flake8-type-checking - Checks for imports from typing that are not within TYPE_CHECKING blocks.
+    "COM812",   # Flake8-commas - Missing trailing comma. Conflicts with the formatter, which manages trailing commas itself (magic trailing comma is unaffected); Ruff recommends disabling.
+    "ISC001",   # Flake8-implicit-str-concat - Single-line implicit string concatenation. Conflicts with the formatter; Ruff recommends disabling alongside COM812.
+    "EXE002",   # Flake8-executable - Executable file not found.
+    "TD003",    # Flake8-todos - Checks that a TODO comment is associated with a link to a relevant issue or ticket.
+    "TD002",    # Flake8-todos - Checks that a TODO comment includes an author.
+    "FIX002",   # Flake8-fixme - Checks for "TODO" comments.
+]
+
+[lint.per-file-ignores]
+# IGNORE RULES FOR TESTS
+# S101          # Flake8-bandit - asserts are standard in pyTest
+# S105          # Flake8-bandit - possible hardcoded password
+# S106          # Flake8-bandit - possible hardcoded password in function argument
+# S107          # Flake8-bandit - hardcoded passwords in function defaults (test helpers need defaults)
+# PLR2004       # PyLint - magic values (e.g. 404, 200) are common in tests
+# SLF001        # Flake8-self - private member access needed to test internal state
+# D             # PyDocStyle - docStrings are often redundant in verbose test names
+# ANN           # Flake8-annotations - type annotations are unnecessary overhead for tests
+# ARG001        # Flake8-unused-arguments - pyTest fixtures ensure state exists even when not directly used
+# ARG002        # Flake8-unused-arguments - same idiom for fixtures/stubs on test-class methods (fakes mirroring an API keep its parameter names)
+# PLC0415       # PyLint - local imports in tests are valid for test isolation and self-contained tests
+# EM102         # Flake8-errMsg - f-string exceptions in test helpers are acceptable for debugging
+# INP001        # Flake8-no-pep420 - a tests/ dir intentionally has no __init__.py (standard pyTest layout)
+"test_*.py" =   ["S101", "S105", "S106", "S107", "PLR2004", "SLF001", "D", "ANN", "ARG001", "ARG002", "PLC0415", "EM102", "INP001"]
+"*_test.py" =   ["S101", "S105", "S106", "S107", "PLR2004", "SLF001", "D", "ANN", "ARG001", "ARG002", "PLC0415", "EM102", "INP001"]
+"conftest.py" = ["S101", "S105", "S106", "S107", "PLR2004", "SLF001", "D", "ANN", "ARG001", "ARG002", "PLC0415", "EM102", "INP001"]

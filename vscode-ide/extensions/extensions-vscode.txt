@@ -1,0 +1,5 @@
+ms-python.vscode-pylance
+ms-python.vscode-python-envs
+astral-sh.ty
+continue.continue
+ollama.ollama

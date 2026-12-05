@@ -1,0 +1,52 @@
+# === Core & UI ===
+pkief.material-icon-theme
+usernamehw.errorlens
+aaron-bond.better-comments
+gruntfuggly.todo-tree
+tamasfe.even-better-toml
+streetsidesoftware.code-spell-checker
+cweijan.vscode-office
+tomoki1207.pdf
+shd101wyy.markdown-preview-enhanced
+# bierner.markdown-mermaid
+
+christian-kohler.path-intellisense
+ritwickdey.liveserver
+
+# === Git & DevOps ===
+eamodio.gitlens
+donjayamanne.githistory
+github.vscode-github-actions
+
+# === Python & Data ===
+charliermarsh.ruff
+ms-python.python
+ms-python.debugpy
+ms-toolsai.jupyter
+ms-toolsai.jupyter-keymap
+ms-toolsai.jupyter-renderers
+ms-toolsai.vscode-jupyter-cell-tags
+ms-toolsai.vscode-jupyter-slideshow
+mechatroner.rainbow-csv
+
+# === Web, Angular & TypeScript ===
+angular.ng-template
+cyrilletuzi.angular-schematics
+dbaeumer.vscode-eslint
+esbenp.prettier-vscode
+stylelint.vscode-stylelint
+bradlc.vscode-tailwindcss
+# dsznajder.es7-react-js-snippets
+yoavbls.pretty-ts-errors
+christian-kohler.npm-intellisense
+meganrogge.template-string-converter
+jock.svg
+kisstkondoros.vscode-gutter-preview
+pranaygp.vscode-css-peek
+ms-playwright.playwright
+wallabyjs.quokka-vscode
+tobermory.es6-string-html
+
+# === Databases ===
+mongodb.mongodb-vscode
+alexcvzz.vscode-sqlite

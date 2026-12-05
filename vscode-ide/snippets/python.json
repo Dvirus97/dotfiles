@@ -1,0 +1,36 @@
+{
+    "main block": {
+        "prefix": "mm",
+        "body": [
+            "def main():",
+            "\t${1:pass}",
+            "",
+            "",
+            "if __name__ == \"__main__\":",
+            "\tmain()",
+            ""
+        ],
+        "description": "python main block"
+    },
+    "print": {
+        "prefix": "cl",
+        "body": "print($1)",
+        "description": "Insert print"
+    },
+    "debug print": {
+        "prefix": "print",
+        "body": "print(f\"{$1 = }\")",
+        "description": "debug print"
+    },
+    "print lines": {
+        "prefix": "print_lines",
+        "body": [
+            "from collections.abc import Iterable",
+            "def print_lines[T](lines: Iterable[T]) -> None:",
+            "    for line in lines:",
+            "        print(line)",
+            "$0"
+        ],
+        "description": "print lines"
+    }
+}

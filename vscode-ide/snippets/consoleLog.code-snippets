@@ -1,0 +1,100 @@
+{
+	"Print to console": {
+		"prefix": "cl",
+		"body": [
+			"console.log($1)"
+		],
+		"description": "Log output to console"
+	},
+	"Print big to console": {
+		"scope": "javascript,typescript",
+		"prefix": "console.big",
+		"body": [
+			"console.log('%c ${1:print}', 'font-size:3rem', $2)"
+		],
+		"description": "Log BIG output to console"
+	},
+	"Print green to console": {
+		"scope": "javascript,typescript",
+		"prefix": "console.green",
+		"body": [
+			"console.log('%c ${1:print}', 'color:#3f3', $2)"
+		],
+		"description": "Log green output to console"
+	},
+	"Print red to console": {
+		"scope": "javascript,typescript",
+		"prefix": "console.red",
+		"body": [
+			"console.log('%c ${1:print}', 'color:#f33', $2)"
+		],
+		"description": "Log red output to console"
+	},
+	"Print blue to console": {
+		"scope": "javascript,typescript",
+		"prefix": "console.blue",
+		"body": [
+			"console.log('%c ${1:print}', 'color:#33f', $2)"
+		],
+		"description": "Log blue output to console"
+	},
+	"Print divider to console": {
+		"scope": "javascript,typescript",
+		"prefix": "console.div",
+		"body": [
+			"console.log('-'.repeat(${1:20}))"
+		],
+		"description": "Log divider to console"
+	},
+	"create ng log": {
+		"scope": "javascript,typescript",
+		"prefix": "nglog",
+		"body": [
+			"log = (...data: unknown[]): void => console.log('TEMPLATE:', ...data);"
+		],
+		"description": "prepare log for template"
+	},
+	"use ng log": {
+		"scope": "html",
+		"prefix": [
+			"nglog",
+			"logng"
+		],
+		"body": [
+			"log(${1})"
+		],
+		"description": "use log in template"
+	},
+	"create ng json": {
+		"scope": "javascript,typescript",
+		"prefix": [
+			"ngjson"
+		],
+		"body": [
+			"json = (data: unknown): string => JSON.stringify(data, null, 2);"
+		],
+		"description": "prepare json for template"
+	},
+	"use ng json": {
+		"scope": "html",
+		"prefix": [
+			"ngjson",
+			"jsonng"
+		],
+		"body": [
+			"<pre>{{ json(${1}) }}</pre>"
+		],
+		"description": "use json in template"
+	},
+	"json object": {
+		"scope": "",
+		"prefix": [
+			"jsonObject",
+			"objectJson"
+		],
+		"body": [
+			"console.log(JSON.stringify({${1}}, null, 2).slice(2, -2));"
+		],
+		"description": "console log objects as formatted JSON"
+	}
+}
