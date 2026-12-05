@@ -96,3 +96,11 @@ To pull updates onto another Mac:
 ```bash
 cd ~/dotfiles && git pull
 ```
+
+## ~/.private - Example
+
+```
+# Git identity
+export GIT_USER_NAME="username"
+export GIT_USER_EMAIL="mail@email.com"
+```
