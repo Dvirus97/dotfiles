@@ -7,7 +7,9 @@ DOTFILES_DIR="$HOME/dotfiles"
 
 echo "Starting new Mac setup..."
 
+# ==========================================
 # 1. Install Homebrew if not installed
+# ==========================================
 if ! command -v brew &> /dev/null; then
     echo "Installing Homebrew..."
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -22,30 +24,15 @@ else
     echo "Homebrew is already installed."
 fi
 
+# ==========================================
 # 2. Install CLI tools and Zsh plugins
+# ==========================================
 echo "Installing CLI tools and Zsh plugins..."
-brew install \
-    git \
-    gh \
-    zsh-autosuggestions \
-    zsh-syntax-highlighting \
-    atuin \
-    starship \
-    zoxide \
-    fzf \
-    yazi \
-    fd \
-    micro \
-    jq \
-    poppler \
-    ghostty \
-    sevenzip \
-    eza \
-    bat \
-    uv
-    
+brew bundle --file="$DOTFILES_DIR/Brewfile"
 
+# ==========================================
 # 3. Configure Git globally
+# ==========================================
 # --- Git User Configuration ---
 echo "Configuring Git..."
 [ -f "$HOME/.private" ] && source "$HOME/.private"
@@ -61,17 +48,15 @@ git config --global user.name "$GIT_USER_NAME"
 git config --global user.email "$GIT_USER_EMAIL"
 git config --global init.defaultBranch main
 
-# 4. Install Nerd Font for icons
-echo "Installing JetBrainsMono Nerd Font..."
-brew install --cask font-jetbrains-mono-nerd-font
-
-# 5. Install GUI apps and dev tools via Brew Cask
-# echo "Installing Cursor, LM Studio, and Claude Code..."
-# brew install --cask cursor lm-studio claude-code
+# ==========================================
+# 4. Install GUI apps and dev tools via Brew Cask
+# ==========================================
 echo "If you want to install Cursor, vscode-insiders, LM Studio, and Claude Code, run the following command:"
 echo "brew install --cask cursor visual-studio-code visual-studio-code@insiders lm-studio claude-code"
 
-# 6. Install Bun
+# ==========================================
+# 5. Install Bun
+# ==========================================
 if ! command -v bun &> /dev/null; then
     echo "Installing Bun..."
     curl -fsSL https://bun.sh/install | bash
@@ -81,13 +66,17 @@ else
     echo "Bun is already installed."
 fi
 
-# 7. Install Angular CLI globally via Bun
+# ==========================================
+# 6. Install Angular CLI globally via Bun
+# ==========================================
 if command -v bun &> /dev/null; then
     echo "Installing Angular CLI..."
     bun install -g @angular/cli
 fi
 
-# 8. Link configuration files (Symlinks)
+# ==========================================
+# 7. Link configuration files (Symlinks)
+# ==========================================
 echo "Linking configuration files..."
 
 link_item() {
@@ -124,7 +113,7 @@ link_item "$DOTFILES_DIR/config/ghostty/config.ghostty" "$HOME/.config/ghostty/c
 link_item "$DOTFILES_DIR/raycast-scripts" "$HOME/raycast-scripts"
 
 # ==========================================
-# 9. Link VS Code, Insiders & Cursor Configs
+# 8. Link VS Code, Insiders & Cursor Configs
 # ==========================================
 EDITOR_CONFIGS=(
     "$HOME/Library/Application Support/Code/User"

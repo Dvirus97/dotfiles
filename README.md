@@ -51,6 +51,7 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh
 1. **GitHub Login:** Run `gh auth login` in the terminal to authenticate your GitHub account.
 2. **Terminal Font:** Open your Terminal settings and set the font to **`JetBrainsMono Nerd Font`** (so icons render properly).
 3. **Install GUI Apps (Optional):**
+    - if needed and not installed already
 
     ```bash
     brew install --cask cursor visual-studio-code visual-studio-code@insiders lm-studio claude-code
@@ -62,7 +63,17 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh
     - Open **Raycast**, run **`Import Settings & Data`**, and select `~/dotfiles/raycast/backup.rayconfig` to restore all extensions, hotkeys, and snippets.
     - Ensure `~/raycast-scripts` is listed under **Raycast Settings -> Extensions -> Script Commands**.
 
-5. **Install Editor Extensions (Optional):**
+5. **Install all packages, casks, and fonts from Brewfile**
+
+    ```bash
+    # install from brewfile
+    brew bundle --file=~/dotfiles/Brewfile
+
+    # save new brewfile
+    brew bundle dump --file=~/dotfiles/Brewfile --force --no-vscode
+    ```
+
+6. **Install Editor Extensions (Optional):**
 
     ```bash
     # VS Code:
@@ -75,7 +86,7 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh
     grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/dotfiles/vscode-ide/extensions/extensions-cursor.txt | xargs -L 1 cursor --install-extension
     ```
 
-6. **Reload:** Restart the terminal or run `source ~/.zshrc`.
+7. **Reload:** Restart the terminal or run `source ~/.zshrc`.
 
 ---
 
@@ -90,6 +101,12 @@ dotadd <path-to-file-or-folder>
 ```
 
 _(Remember to paste the printed `link_item` line into `install.sh` afterward)._
+
+### Save Brew Packages
+
+```bash
+brew bundle dump --file=~/dotfiles/Brewfile --force --no-vscode
+```
 
 ### Syncing Changes to GitHub (`dotpush`)
 
