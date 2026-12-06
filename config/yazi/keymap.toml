@@ -1,0 +1,9 @@
+[[mgr.prepend_keymap]]
+on = "e"
+run = 'shell --orphan "open -a \"Visual Studio Code - Insiders\" %s"'
+desc = "Open selected item in VS Code Insiders"
+
+[[mgr.prepend_keymap]]
+on = "E"
+run = 'shell --orphan "open -a \"Visual Studio Code - Insiders\" %d"'
+desc = "Open current folder in VS Code Insiders"

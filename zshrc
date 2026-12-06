@@ -103,7 +103,8 @@ dotadd() {
     fi
 
     # Resolve full path
-    local full_target="${target:A}" # A = absolute path (zsh specific) - convert (relative or absolute path) to absolute path
+    local full_target="${target:a}" # A = absolute path (zsh specific) - convert (relative or absolute path) to absolute path
+                                    # a = Resolve full path (without resolving symlinks yet)
 
     # 2. Safety checks
     if [ ! -e "$full_target" ]; then
@@ -112,13 +113,18 @@ dotadd() {
     fi
 
     # Check if the target is a symlink
-    if [ -L "${target%/}" ]; then # %/ = remove trailing slash if it exists
-        echo "Error: '$target' is already a symlink!"
+    if [ -L "${full_target%/}" ]; then # %/ = remove trailing slash if it exists
+        echo "Error: '$full_target' is already a symlink!"
         return 1
     fi
 
     if [[ "$full_target" != "$HOME/"* ]]; then
         echo "Error: Target must be inside your home directory ($HOME)."
+        return 1
+    fi
+
+    if [[ "$full_target" == "$HOME/dotfiles" || "$full_target" == "$HOME/dotfiles/"* ]]; then
+        echo "Error: Target is already inside ~/dotfiles!"
         return 1
     fi
 
@@ -153,7 +159,16 @@ dotadd() {
     echo "link_item \"$install_src\" \"$install_dest\""
 }
 
-
+# Yazi file manager wrapper (changes directory on exit)
+function y() {
+    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+    yazi "$@" --cwd-file="$tmp"
+    if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+        builtin cd -- "$cwd"
+    fi
+    rm -f -- "$tmp"
+}
+export EDITOR="micro"
 
 # ===== PLUGINS (via Homebrew) =====
 if command -v brew >/dev/null; then
@@ -221,6 +236,9 @@ fi
 # "${var##pattern}" - Remove the longest  match of pattern from the beginning of var. (ex: var="/home/user/Desktop/file.txt" , ${var##*/} = "file.txt")
 # "${var%pattern}"  -  Remove the shortest match of pattern from the end       of var. (ex: var="/home/user/Desktop/file.txt" , ${var%.*} = "/home/user/Desktop/file")
 # "${var%%pattern}" - Remove the longest  match of pattern from the end       of var. (ex: var="/home/user/Desktop/file.txt" , ${var%%.*} = "/home/user/Desktop/file")
+
+# (cd ~/dotfiles && find . -maxdepth 4 -not -path '*/.*' -type f | sort | while read -r f; do echo "=== FILE: $f ==="; cat "$f"; echo ""; done) > ~/Desktop/dotfiles-all.txt
+
 
 
 # ===== PLUGINS =====

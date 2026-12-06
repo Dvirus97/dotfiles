@@ -4,11 +4,15 @@ Personal terminal configuration, shared IDE settings, aliases, and automated set
 
 ## Repository Structure
 
-- **`zshrc`** – Zsh configuration, PATH exports, aliases, plugins, and helper functions (`dotpush`, `dotadd`).
+- **`zshrc`** – Zsh configuration, PATH exports, aliases, plugins, and helper functions (`dotpush`, `dotadd`, `y`).
 - **`install.sh`** – Automated bootstrap script that installs Homebrew, CLI tools, Nerd Fonts, and creates symlinks.
-- **`config/`** – Global CLI tool configurations:
+- **`config/`** – Global CLI & terminal tool configurations:
     - `starship.toml` – Prompt styling and theme configuration for Starship.
     - `ruff/ruff.toml` – Global Python linter and formatter rules for Ruff.
+    - `yazi/` – Yazi terminal file manager keybindings (`keymap.toml`).
+    - `ghostty/` – Ghostty terminal configuration (`config.ghostty`).
+- **`raycast/`** – Raycast exported settings (`backup.rayconfig`) and installed extensions list (`extensions.txt`).
+- **`raycast-scripts/`** – Custom Bash/AppleScript commands for Raycast.
 - **`vscode-ide/`** – Unified configuration shared across **VS Code**, **VS Code Insiders**, and **Cursor**:
     - `settings.json` – Global editor settings, formatters, and language preferences.
     - `keybindings.json` – Custom keyboard shortcuts.
@@ -54,7 +58,11 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh
 
     _(Install **Antigravity** and **Antigravity IDE** manually if needed)._
 
-4. **Install Editor Extensions (Optional):**
+4. **Restore Raycast Settings & Extensions:**
+    - Open **Raycast**, run **`Import Settings & Data`**, and select `~/dotfiles/raycast/backup.rayconfig` to restore all extensions, hotkeys, and snippets.
+    - Ensure `~/raycast-scripts` is listed under **Raycast Settings -> Extensions -> Script Commands**.
+
+5. **Install Editor Extensions (Optional):**
 
     ```bash
     # VS Code:
@@ -67,7 +75,7 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh
     grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/dotfiles/vscode-ide/extensions/extensions-cursor.txt | xargs -L 1 cursor --install-extension
     ```
 
-5. **Reload:** Restart the terminal or run `source ~/.zshrc`.
+6. **Reload:** Restart the terminal or run `source ~/.zshrc`.
 
 ---
 

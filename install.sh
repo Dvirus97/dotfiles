@@ -33,9 +33,17 @@ brew install \
     starship \
     zoxide \
     fzf \
+    yazi \
+    fd \
+    micro \
+    jq \
+    poppler \
+    ghostty \
+    sevenzip \
     eza \
     bat \
     uv
+    
 
 # 3. Configure Git globally
 # --- Git User Configuration ---
@@ -111,6 +119,9 @@ link_item() {
 link_item "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
 link_item "$DOTFILES_DIR/config/starship.toml" "$HOME/.config/starship.toml"
 link_item "$DOTFILES_DIR/config/ruff/ruff.toml" "$HOME/.config/ruff/ruff.toml"
+link_item "$DOTFILES_DIR/config/yazi" "$HOME/.config/yazi"
+link_item "$DOTFILES_DIR/config/ghostty/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
+link_item "$DOTFILES_DIR/raycast-scripts" "$HOME/raycast-scripts"
 
 # ==========================================
 # 9. Link VS Code, Insiders & Cursor Configs

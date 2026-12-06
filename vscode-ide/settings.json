@@ -85,6 +85,7 @@
     "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
     "python.languageServer": "Default",
     "ruff.configuration": "~/.config/ruff/ruff.toml",
+    "ruff.configurationPreference": "filesystemFirst",
     // VS Code Pylance Analysis
     "python.analysis.typeCheckingMode": "strict",
     "python.analysis.autoFormatStrings": true,
