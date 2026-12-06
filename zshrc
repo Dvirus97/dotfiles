@@ -66,6 +66,7 @@ alias claude-free='export ANTHROPIC_BASE_URL="http://0.0.0.0:8082/v1" ANTHROPIC_
 # remove execute permission from all Python & Notebook files in the current directory and subdirectories
 alias fixnb='find . \( -name "*.ipynb" -o -name "*.py" \) -exec chmod -x {} + && echo "All Python & Notebook permissions fixed!"'
 alias brewdump='brew bundle dump --file=~/dotfiles/Brewfile --force --no-vscode'
+alias dotdocs='open ~/dotfiles/docs.html'
 
 # ===== History =====
 HISTSIZE=10000              # how many commands to save to the current session

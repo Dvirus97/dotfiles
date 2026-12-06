@@ -52,6 +52,7 @@ NLCC
 nums
 ollama
 oopsie
+osascript
 outdir
 playpause
 popovertarget
@@ -73,6 +74,7 @@ stremio
 tabnine
 timeband
 Todos
+Trackpad
 typeorm
 uomca
 Upsert

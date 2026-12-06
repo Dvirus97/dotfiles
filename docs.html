@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mac Dotfiles & Setup — מדריך אינטראקטיבי</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --code-bg: #0b1120;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 2rem;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+      background: var(--surface);
+      padding: 0.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 150px;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin: 1rem 0 0.5rem;
+      color: var(--text);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .badge-auto {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .badge-manual {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    pre {
+      direction: ltr;
+      text-align: left;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 4.2rem 1rem 1rem;
+      overflow-x: auto;
+      font-family: "JetBrainsMono Nerd Font", Menlo, Monaco, monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin: 0.6rem 0;
+    }
+
+    code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "JetBrainsMono Nerd Font", Menlo, Monaco, monospace;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.88em;
+      color: var(--accent);
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    .code-wrap {
+      position: relative;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    ul.clean-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul.clean-list li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    }
+
+    ul.clean-list li:last-child {
+      border-bottom: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      padding: 0.7rem 0.8rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--border);
+      margin-bottom: 0.75rem;
+    }
+
+    .checklist-item.done {
+      border-color: var(--green);
+      opacity: 0.85;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 0.2rem;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .checklist-body {
+      flex: 1;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--code-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.75rem 0 1.25rem;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.3s ease;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .reset-btn:hover {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Mac Dotfiles &amp; Setup Guide</h1>
+      <p>תיעוד מרכזי, צ'ק-ליסט התקנה למחשב חדש, ומיפוי מלא של כל האוטומציות והקיצורים ב-<code>~/dotfiles</code></p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="openTab('overview', this)">1. מבנה וארכיטקטורה</button>
+      <button class="tab-btn" onclick="openTab('newmac', this)">2. התקנת מק חדש (Checklist)</button>
+      <button class="tab-btn" onclick="openTab('automation', this)">3. מה רץ אוטומטית?</button>
+      <button class="tab-btn" onclick="openTab('tools', this)">4. קיצורים, סניפטים וסקריפטים</button>
+      <button class="tab-btn" onclick="openTab('maintenance', this)">5. תחזוקה שוטפת</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="overview" class="tab-content active">
+      <div class="card">
+        <h2>איך המערכת בנויה?</h2>
+        <p>כל קובצי ההגדרות האמיתיים נשמרים בתוך <code>~/dotfiles</code> ומגובים ב-GitHub. הסקריפט
+          <code>install.sh</code> יוצר <strong>Symlinks</strong> (קישורים סימבוליים) מתיקיית הבית אל הריפו, כך שכל שינוי
+          שתעשה ביום-יום מתעדכן מיד בריפו.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>קבצי ליבה והתקנה</h2>
+          <ul class="clean-list">
+            <li><code>zshrc</code> — הגדרות Zsh, נתיבי PATH, אליאסים, תוספים ופונקציות עזר.</li>
+            <li><code>install.sh</code> — סקריפט ההתקנה הראשי שמחבר הכל ומריץ את ההתקנות.</li>
+            <li><code>macos.sh</code> — הגדרות מערכת אוטומטיות ל-macOS (מקלדת, Trackpad, Finder, Dock).</li>
+            <li><code>Brewfile</code> — רשימת כל כלי ה-CLI, תוכנות ה-GUI והפונטים של Homebrew.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>תיקיות קונפיגורציה</h2>
+          <ul class="clean-list">
+            <li><code>config/</code> — הגדרות עבור <strong>Starship</strong>, <strong>Ruff</strong>,
+              <strong>Yazi</strong> ו-<strong>Ghostty</strong>.
+            </li>
+            <li><code>vscode-ide/</code> — הגדרות, קיצורי מקלדת, סניפטים, מילון ורשימת תוספים משותפים ל-VS Code,
+              Insiders ו-Cursor.</li>
+            <li><code>raycast/</code> — קובץ גיבוי מלא (<code>.rayconfig</code>), רשימת תוספים וסניפטים (כולל רומנית).
+            </li>
+            <li><code>raycast-scripts/</code> — סקריפטי אוטומציה אישיים (Fire TV, רדיו גלגלצ, בהירות וווליום).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: NEW MAC CHECKLIST -->
+    <section id="newmac" class="tab-content">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2>הקמת Mac חדש מאפס</h2>
+          <button class="reset-btn" onclick="resetChecklist()">איפוס סימונים</button>
+        </div>
+        <p style="color:var(--muted); font-size:0.92rem;">סמן כל שלב ברגע שסיימת — ההתקדמות נשמרת אוטומטית בדפדפן.</p>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div class="checklist-item" data-step="1">
+          <input type="checkbox" onchange="updateProgress()" />
+          <div class="checklist-body">
+            <span class="badge badge-manual">ידני — שלב 1</span> <strong>התקנת כלי פיתוח ו-Git</strong>
+            <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">במק חדש <code>git</code> לא מותקן
+              מראש. הרץ בטרמינל ואשר בחלון הקופץ:</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+              <pre><code>xcode-select --install</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-step="2">
+          <input type="checkbox" onchange="updateProgress()" />
+          <div class="checklist-body">
+            <span class="badge badge-auto">אוטומטי — שלב 2</span> <strong>שכפול הריפו והרצת install.sh</strong>
+            <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">מתקין Homebrew, את כל
+              ה-<code>Brewfile</code>, את Bun, את Angular CLI, יוצר Symlinks ומגדיר את <code>macos.sh</code>:</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+              <pre><code>git clone https://github.com/Dvirus97/dotfiles.git ~/dotfiles
+chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-step="3">
+          <input type="checkbox" onchange="updateProgress()" />
+          <div class="checklist-body">
+            <span class="badge badge-manual">ידני — שלב 3</span> <strong>התחברות ל-GitHub CLI</strong>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+              <pre><code>gh auth login</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-step="4">
+          <input type="checkbox" onchange="updateProgress()" />
+          <div class="checklist-body">
+            <span class="badge badge-manual">ידני — שלב 4</span> <strong>התקנת תוכנות GUI נוספות (אופציונלי)</strong>
+            <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">תוכנות שלא נמצאות ב-Brewfile הראשי
+              (ובנוסף התקן ידנית את Antigravity):</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+              <pre><code>brew install --cask cursor visual-studio-code@insiders lm-studio claude-code</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-step="5">
+          <input type="checkbox" onchange="updateProgress()" />
+          <div class="checklist-body">
+            <span class="badge badge-manual">ידני — שלב 5</span> <strong>שחזור הגדרות, תוספים וסניפטים
+              ב-Raycast</strong>
+            <ul class="clean-list" style="font-size:0.92rem; margin-top:0.25rem;">
+              <li>פתח Raycast &larr; הרץ <code>Import Settings &amp; Data</code> &larr; בחר את קובץ
+                ה-<code>.rayconfig</code> מתוך <code>~/dotfiles/raycast/</code>.</li>
+              <li>הרץ <code>Import Snippets</code> וייבא את <code>Snippets.json</code> ואת
+                <code>romanian-snippets.json</code>.
+              </li>
+              <li>ודא שהתיקייה <code>~/raycast-scripts</code> מוגדרת תחת <strong>Extensions &larr; Script
+                  Commands</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-step="6">
+          <input type="checkbox" onchange="updateProgress()" />
+          <div class="checklist-body">
+            <span class="badge badge-manual">ידני — שלב 6</span> <strong>התקנת תוספים לעורכי הקוד (VS Code / Insiders /
+              Cursor)</strong>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+              <pre><code># VS Code:
+grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/dotfiles/vscode-ide/extensions/extensions-vscode.txt | xargs -L 1 vscode --install-extension
+
+# VS Code Insiders:
+grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/dotfiles/vscode-ide/extensions/extensions-vscode.txt | xargs -L 1 code --install-extension
+
+# Cursor:
+grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/dotfiles/vscode-ide/extensions/extensions-cursor.txt | xargs -L 1 cursor --install-extension</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-step="7">
+          <input type="checkbox" onchange="updateProgress()" />
+          <div class="checklist-body">
+            <span class="badge badge-manual">ידני — שלב 7</span> <strong>יציאה מהמשתמש (Log Out) או הפעלה מחדש</strong>
+            <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">נדרש כדי שמהירות החזרה של המקלדת
+              והגדרות ה-Trackpad ייכנסו לתוקף מלא.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AUTOMATION -->
+    <section id="automation" class="tab-content">
+      <div class="card">
+        <h2>מה <code>install.sh</code> עושה אוטומטית?</h2>
+        <ul class="clean-list">
+          <li><strong>1. Homebrew &amp; Brewfile:</strong> מתקין את Homebrew (אם חסר) ומריץ <code>brew bundle</code>
+            להתקנת כל כלי ה-CLI
+            (<code>atuin, bat, btop, eza, fd, ffmpeg, fzf, gh, jq, micro, node, poppler, sevenzip, starship, uv, yazi, yt-dlp, zoxide</code>),
+            תוכנות ה-GUI
+            (<code>ghostty, raycast, google-chrome, visual-studio-code, figma, notion, iina, mac-mouse-fix, jordanbaird-ice, pairpods, sidescreen, annotator, rustdesk, anydesk, stremio, unified-remote, vorssaint, zoom</code>)
+            והפונט <code>JetBrainsMono Nerd Font</code>.</li>
+          <li><strong>2. Git Global Config:</strong> טוען פרטים מ-<code>~/.private</code> (או שואל בטרמינל) ומגדיר
+            <code>user.name</code>, <code>user.email</code> ו-<code>init.defaultBranch main</code>.
+          </li>
+          <li><strong>3. Bun &amp; Angular CLI:</strong> מתקין את <code>bun</code> ודרכו מתקין גלובלית את
+            <code>@angular/cli</code>.
+          </li>
+          <li><strong>4. Symlinks (מגבה קבצים קיימים ל-<code>.backup</code> לפני החלפה):</strong><br />
+            <code>~/.zshrc</code> &larr; <code>~/dotfiles/zshrc</code><br />
+            <code>~/.config/starship.toml</code> &larr; <code>~/dotfiles/config/starship.toml</code><br />
+            <code>~/.config/ruff/ruff.toml</code> &larr; <code>~/dotfiles/config/ruff/ruff.toml</code><br />
+            <code>~/.config/yazi</code> &larr; <code>~/dotfiles/config/yazi</code><br />
+            <code>~/.config/ghostty/config.ghostty</code> &larr;
+            <code>~/dotfiles/config/ghostty/config.ghostty</code><br />
+            <code>~/raycast-scripts</code> &larr; <code>~/dotfiles/raycast-scripts</code><br />
+            <code>settings.json</code>, <code>keybindings.json</code>, <code>snippets/</code> עבור <strong>VS
+              Code</strong>, <strong>VS Code Insiders</strong> ו-<strong>Cursor</strong>.
+          </li>
+          <li><strong>5. הרצת <code>macos.sh</code>:</strong> מחיל אוטומטית את כל הגדרות המערכת של macOS.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>הגדרות מקלדת ו-Trackpad (<code>macos.sh</code>)</h2>
+          <ul class="clean-list">
+            <li><strong>מהירות מקלדת מקסימלית:</strong> <code>KeyRepeat = 1</code> ו-<code>InitialKeyRepeat = 12</code>.
+            </li>
+            <li><strong>החזקת מקש רציפה:</strong> ביטול תפריט הניקוד בלחיצה ארוכה
+              (<code>ApplePressAndHoldEnabled = false</code>) לטובת תכנות וניווט.</li>
+            <li><strong>קוד נקי:</strong> ביטול גרשיים חכמים ומקפים חכמים (תיקון שגיאות אוטומטי נשאר פעיל).</li>
+            <li><strong>ניווט מלא במקלדת:</strong> מעבר בין כפתורים בחלונות קופצים עם <code>Tab</code>
+              ו-<code>Space</code>.</li>
+            <li><strong>Trackpad:</strong> הפעלת <code>Tap to Click</code>, שמירה על החלקת 3 אצבעות למעבר בין שולחנות
+              עבודה (Spaces), והפעלת <code>App Exposé</code> בהחלקה למטה ב-3 אצבעות.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Finder, Dock, צילומי מסך ואבטחה</h2>
+          <ul class="clean-list">
+            <li><strong>Finder:</strong> הצגת סיומות קבצים, הצגת קבצים מוסתרים, תצוגת רשימה (List View) כברירת מחדל עם
+              אייקונים גדולים (32px) ופונט גדול (16pt), תיקיות תמיד למעלה, שורת נתיב למטה והנתיב המלא בכותרת החלון.</li>
+
+            <li><strong>חלונות שמירה:</strong> פתיחה מורחבת אוטומטית של חלונות Save/Print, ושמירה מקומית כברירת מחדל (לא
+              ב-iCloud).</li>
+            <li><strong>Dock:</strong> הסתרה אוטומטית ללא השהיה (<code>autohide-delay = 0</code>), ביטול אפליקציות
+              אחרונות, ושמירה על סדר קבוע של Spaces.</li>
+            <li><strong>צילומי מסך:</strong> נשמרים אוטומטית בפורמט PNG ללא צל לתוך <code>~/Desktop/Screenshots</code>.
+            </li>
+            <li><strong>אבטחה:</strong> דרישת סיסמה/Touch ID מיידית בנעילת מסך.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TOOLS & SNIPPETS -->
+    <section id="tools" class="tab-content">
+      <div class="card">
+        <h2>אליאסים ופונקציות בטרמינל (<code>zshrc</code>)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>פקודה</th>
+              <th>מה היא עושה?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>dotpush "msg"</code></td>
+              <td>מוסיף את כל השינויים ב-<code>~/dotfiles</code>, עושה Commit ודוחף ל-GitHub מכל מקום.</td>
+            </tr>
+            <tr>
+              <td><code>dotadd &lt;path&gt;</code></td>
+              <td>מעביר קובץ/תיקייה לתוך <code>~/dotfiles</code> ויוצר Symlink חזרה אוטומטית.</td>
+            </tr>
+            <tr>
+              <td><code>brewdump</code></td>
+              <td>מייצא את כל תוכנות ה-Brew ל-<code>Brewfile</code> תוך התעלמות מתוספי VS Code.</td>
+            </tr>
+            <tr>
+              <td><code>dotdocs</code></td>
+              <td>פותח את קובץ הדוקומנטציה האינטראקטיבי הזה בדפדפן.</td>
+            </tr>
+            <tr>
+              <td><code>y</code></td>
+              <td>פותח את מנהל הקבצים <strong>Yazi</strong> ומעביר את הטרמינל לתיקייה שבה יצאת (לחיצה על <code>e</code>
+                פותחת ב-VS Code Insiders).</td>
+            </tr>
+            <tr>
+              <td><code>code</code> / <code>vscode</code> / <code>cursor</code></td>
+              <td><code>code</code> פותח VS Code Insiders, <code>vscode</code> פותח VS Code הרגיל, <code>cursor</code>
+                פותח חלון קוד קלאסי.</td>
+            </tr>
+            <tr>
+              <td><code>claude-free</code></td>
+              <td>מפעיל את Claude Code מול השרת המקומי בפורט <code>8082</code>.</td>
+            </tr>
+            <tr>
+              <td><code>uvinit</code></td>
+              <td>מאתחל פרויקט Python חדש עם <code>uv</code> ומפעיל את ה-<code>.venv</code>.</td>
+            </tr>
+            <tr>
+              <td><code>pyshare [port]</code></td>
+              <td>מריץ שרת HTTP מקומי ומעתיק את כתובת ה-IP ברשת ללוח (Clipboard).</td>
+            </tr>
+            <tr>
+              <td><code>fixnb</code></td>
+              <td>מסיר הרשאות הרצה מיותרות מקובצי <code>.py</code> ו-<code>.ipynb</code> בתיקייה הנוכחית.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>סניפטים ב-Raycast (רומנית ואישי)</h2>
+          <p style="font-size:0.9rem; color:var(--muted);">עובדים בכל מקום במחשב בלי להוסיף שפת מקלדת שלישית:</p>
+          <table>
+            <thead>
+              <tr>
+                <th>קיצור</th>
+                <th>פלט</th>
+                <th>קיצור</th>
+                <th>פלט</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>;a</code> / <code>;A</code></td>
+                <td>ă / Ă</td>
+                <td><code>linkedin@</code></td>
+                <td>קישור LinkedIn</td>
+              </tr>
+              <tr>
+                <td><code>;;a</code> / <code>;;A</code></td>
+                <td>â / Â</td>
+                <td><code>github@</code></td>
+                <td>קישור GitHub</td>
+              </tr>
+              <tr>
+                <td><code>;i</code> / <code>;I</code></td>
+                <td>î / Î</td>
+                <td><code>733@</code></td>
+                <td>טלפון רומניה</td>
+              </tr>
+              <tr>
+                <td><code>;s</code> / <code>;S</code></td>
+                <td>ș / Ș</td>
+                <td><code>dvir@</code> / <code>klik@</code></td>
+                <td>כתובות אימייל</td>
+              </tr>
+              <tr>
+                <td><code>;t</code> / <code>;T</code></td>
+                <td>ț / Ț</td>
+                <td><code>berta@</code></td>
+                <td>אימייל Berta</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>סקריפטים אישיים (<code>raycast-scripts/</code>)</h2>
+          <ul class="clean-list">
+            <li><strong>Connect to Fire TV (<code>first-monitor.sh</code>):</strong> מתחבר או מתנתק בלחיצה אחת ממסך
+              <em>Dvir's Fire TV</em> דרך Control Center.
+            </li>
+            <li><strong>Start Radio (<code>radio.sh</code>):</strong> פותח או סוגר את אפליקציית הרדיו
+              (<code>glglz</code>) ומתאים את עוצמת השמע אוטומטית (15% / 20%).</li>
+            <li><strong>Set Max Brightness (<code>setdisplaybrightness.sh</code>):</strong> מריץ את קיצור הדרך של אפל
+              להעלאת בהירות למקסימום.</li>
+            <li><strong>Volume Up / Down Small:</strong> מעלה או מוריד את הווליום ב-1% בדיוק עדין.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MAINTENANCE -->
+    <section id="maintenance" class="tab-content">
+      <div class="card">
+        <h2>איך מתחזקים את הכל במינימום מאמץ?</h2>
+        <ul class="clean-list">
+          <li>
+            <strong>1. הוספת תוכנת Brew חדשה:</strong><br />
+            התקנת תוכנה חדשה עם <code>brew install</code>? הרץ <code>brewdump</code> כדי לעדכן את <code>Brewfile</code>
+            בלי להכניס תוספי VS Code.
+          </li>
+          <li>
+            <strong>2. הוספת קובץ קונפיגורציה חדש לריפו:</strong><br />
+            הרץ <code>dotadd ~/.config/some-app</code> &larr; העתק את שורת ה-<code>link_item</code> שתודפס בטרמינל והדבק
+            אותה לתוך <code>install.sh</code>.
+          </li>
+          <li>
+            <strong>3. עדכון גיבוי Raycast:</strong><br />
+            הרץ ב-Raycast את <code>Export Settings &amp; Data</code>, שמור על הקובץ הקיים
+            ב-<code>~/dotfiles/raycast/</code>, והרץ <code>dotpush</code>.
+          </li>
+          <li>
+            <strong>4. גיבוי ושמירה ל-GitHub:</strong><br />
+            פשוט הרץ מכל מקום בטרמינל: <code>dotpush "תיאור השינוי"</code>.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function copyCode(btn) {
+      const code = btn.nextElementSibling.innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = 'הועתק!';
+        btn.style.color = '#34d399';
+        setTimeout(() => {
+          btn.innerText = orig;
+          btn.style.color = '';
+        }, 1500);
+      });
+    }
+
+    function updateProgress() {
+      const items = document.querySelectorAll('.checklist-item');
+      const state = {};
+      let checkedCount = 0;
+
+      items.forEach(item => {
+        const step = item.dataset.step;
+        const cb = item.querySelector('input[type="checkbox"]');
+        state[step] = cb.checked;
+        if (cb.checked) {
+          item.classList.add('done');
+          checkedCount++;
+        } else {
+          item.classList.remove('done');
+        }
+      });
+
+      localStorage.setItem('dotfiles_checklist_v1', JSON.stringify(state));
+      const pct = Math.round((checkedCount / items.length) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function loadChecklist() {
+      const saved = JSON.parse(localStorage.getItem('dotfiles_checklist_v1') || '{}');
+      document.querySelectorAll('.checklist-item').forEach(item => {
+        const step = item.dataset.step;
+        if (saved[step]) {
+          item.querySelector('input[type="checkbox"]').checked = true;
+        }
+      });
+      updateProgress();
+    }
+
+    function resetChecklist() {
+      localStorage.removeItem('dotfiles_checklist_v1');
+      document.querySelectorAll('.checklist-item input[type="checkbox"]').forEach(cb => cb.checked = false);
+      updateProgress();
+    }
+
+    loadChecklist();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+[
+    { "name": "Romanian a-breve (ă)", "text": "ă", "keyword": ";a" },
+    { "name": "Romanian A-breve (Ă)", "text": "Ă", "keyword": ";A" },
+    { "name": "Romanian a-circumflex (â)", "text": "â", "keyword": ";;a" },
+    { "name": "Romanian A-circumflex (Â)", "text": "Â", "keyword": ";;A" },
+    { "name": "Romanian i-circumflex (î)", "text": "î", "keyword": ";i" },
+    { "name": "Romanian I-circumflex (Î)", "text": "Î", "keyword": ";I" },
+    { "name": "Romanian s-comma (ș)", "text": "ș", "keyword": ";s" },
+    { "name": "Romanian S-comma (Ș)", "text": "Ș", "keyword": ";S" },
+    { "name": "Romanian t-comma (ț)", "text": "ț", "keyword": ";t" },
+    { "name": "Romanian T-comma (Ț)", "text": "Ț", "keyword": ";T" }
+]

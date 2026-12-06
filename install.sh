@@ -126,6 +126,13 @@ for target_dir in "${EDITOR_CONFIGS[@]}"; do
     link_item "$DOTFILES_DIR/vscode-ide/snippets" "$target_dir/snippets"
 done
 
+# ==========================================
+# 9. Apply macOS System Preferences
+# ==========================================
+if [ -f "$DOTFILES_DIR/macos.sh" ]; then
+    chmod +x "$DOTFILES_DIR/macos.sh"
+    "$DOTFILES_DIR/macos.sh"
+fi
 
 echo ""
 echo "Setup complete!"
