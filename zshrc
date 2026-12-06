@@ -74,6 +74,28 @@ SAVEHIST=10000              # how many commands to save to the file (between ses
 setopt SHARE_HISTORY        # all terminals share the same history
 setopt HIST_IGNORE_DUPS     # don't save duplicate commands in a row
 
+
+# Export clean dotfiles summary to Desktop (excluding noisy/binary files)
+dotexport() {
+    local output="$HOME/Desktop/dotfiles-all.txt"
+    local excludes=(
+        -not -path "*/.*"
+        -not -name "*.rayconfig"
+        -not -name "docs.html"
+        -not -name "cspell-words.txt"
+        -not -path "./raycast/extensions.txt"
+    )
+
+    (
+        cd "$HOME/dotfiles" && \
+        find . -maxdepth 4 "${excludes[@]}" -type f | sort | while read -r f; do
+            echo "=== FILE: $f ==="
+            cat "$f"
+            echo ""
+        done
+    ) > "$output" && echo "✅ Clean export saved to $output"
+}
+
 # Sync dotfiles to GitHub from anywhere
 dotpush() {
     local msg="${1:-Update dotfiles}"
@@ -83,14 +105,6 @@ dotpush() {
         git commit -m "$msg" && \
         git push
     )
-}
-
-pyshare() {
-  local port=${1:-8000}
-  local url="http://$(ipconfig getifaddr en0):$port"
-  echo "$url" | pbcopy
-  echo "Copied & Running: $url"
-  python3 -m http.server "$port"
 }
 
 # Safely move a config file/folder to ~/dotfiles and replace it with a symlink
@@ -158,6 +172,14 @@ dotadd() {
     echo ""
     echo "📋 Copy this line into your ~/dotfiles/install.sh:"
     echo "link_item \"$install_src\" \"$install_dest\""
+}
+
+pyshare() {
+  local port=${1:-8000}
+  local url="http://$(ipconfig getifaddr en0):$port"
+  echo "$url" | pbcopy
+  echo "Copied & Running: $url"
+  python3 -m http.server "$port"
 }
 
 # Yazi file manager wrapper (changes directory on exit)
