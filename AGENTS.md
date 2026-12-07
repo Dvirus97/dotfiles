@@ -1,0 +1,102 @@
+# MacBook Dotfiles & System Setup — AI Agent Context
+
+## 1. Overview & Architecture
+
+- **Repository:** `~/dotfiles` (GitHub: `Dvirus97/dotfiles`)
+- **Core Philosophy:** Everything is symlinked from `$HOME` to `~/dotfiles` via `install.sh`. Any daily change made to symlinked files updates the repository immediately.
+- **User Preferences & Constraints:**
+    - **Languages:** User operates in English & Hebrew (2 keyboard layouts only — **do NOT suggest adding a 3rd keyboard layout**). Romanian diacritics (`ă, â, î, ș, ț`) are handled via Raycast snippets.
+    - **System Behavior:** Prefers macOS-like text editing ergonomics inside the terminal (`Cmd+Z` multi-step undo, `Shift+Arrow` text selection, `Cmd/Option+Arrow` navigation).
+    - **Trackpad:** Keeps 3-finger horizontal swipe for Mission Control / Spaces (`TrackpadThreeFingerDrag` MUST remain `false`), Tap-to-click enabled, and 3-finger swipe down for App Exposé.
+    - **Spelling & Quotes:** Smart quotes & smart dashes are disabled globally; macOS auto-spelling correction remains **enabled** globally (IDEs/terminals block it internally).
+
+---
+
+## 2. Repository Structure (`~/dotfiles`)
+
+### Core Bootstrap & System Scripts
+
+- **`install.sh`**: Automated setup script for a fresh Mac.
+    1. Installs Homebrew & runs `brew bundle` from `Brewfile`.
+    2. Configures Git (`user.name`, `user.email`, `init.defaultBranch main`) using `~/.private` or interactive prompts.
+    3. Installs `bun` and global `@angular/cli`.
+    4. Backs up existing configs (`.backup`) and creates symlinks for `.zshrc`, `starship.toml`, `ruff.toml`, `yazi/`, `ghostty/config.ghostty`, `raycast-scripts/`, and shared IDE configs (`settings.json`, `keybindings.json`, `snippets/`).
+    5. Executes `macos.sh`.
+- **`macos.sh`**: Automated `defaults write` & `PlistBuddy` macOS preferences:
+    - **Keyboard:** Fast repeat (`KeyRepeat = 1`, `InitialKeyRepeat = 12`), `ApplePressAndHoldEnabled = false` (enables key repeat for coding/Vim/Yazi), `AppleKeyboardUIMode = 3` (Full Keyboard Access with `Tab`/`Space`), smart quotes/dashes disabled.
+    - **Trackpad:** Tap-to-click enabled, 3-finger drag disabled (preserves 3-finger Spaces swipe), 3-finger swipe down enabled for App Exposé (`showAppExposeGestureEnabled = true`).
+    - **Finder:** Show all file extensions, show hidden files, default to List View (`Nlsv`) with large icons (`32px`) and large text (`16pt`) in both `ListViewSettings` and `ExtendedListViewSettingsV2`, folders on top, path bar & POSIX title path enabled.
+    - **Dialogs & Screenshots:** Expanded Save/Print panels by default, default save to local disk (not iCloud), screenshots saved as shadowless PNGs to `~/Desktop/Screenshots`.
+    - **Dock & Security:** Auto-hide Dock with zero delay (`autohide-delay = 0`), disable recent apps in Dock, disable Spaces auto-rearrange, immediate password/Touch ID on screen lock.
+- **`Brewfile`**: Declarative list of CLI tools (`atuin`, `bat`, `btop`, `eza`, `fd`, `ffmpeg`, `fzf`, `gh`, `jq`, `micro`, `node`, `poppler`, `sevenzip`, `starship`, `uv`, `yazi`, `yt-dlp`, `zoxide`), GUI casks (`ghostty`, `raycast`, `google-chrome`, `visual-studio-code`, `figma`, `notion`, `iina`, `mac-mouse-fix`, `jordanbaird-ice`, `pairpods`, `sidescreen`, `annotator`, `rustdesk`, `anydesk`, `stremio`, `unified-remote`, `vorssaint`, `zoom`), and `JetBrainsMono Nerd Font`.
+- **`README.md`** & **`docs.html`**: Full documentation and an interactive RTL Hebrew browser guide (5 tabs + persistent `localStorage` setup checklist), opened via `dotdocs`.
+
+---
+
+## 3. Terminal & Zsh Setup (`zshrc` + `zsh/`)
+
+`~/dotfiles/zshrc` is minimal and modular. It sets `EDITOR="micro"`, configures `PATH` (`~/.local/bin`, `~/.bun/bin`, Antigravity, LM Studio), initializes `atuin`, `starship`, `fzf`, `zoxide` (`cd` aliased to `z`), loads Homebrew plugins (`zsh-autosuggestions`, `zsh-syntax-highlighting`), loads `~/.private`, and sources `~/dotfiles/zsh/*.zsh` **at the very end** so plugins do not override custom keybindings.
+
+### Modular Zsh Files (`~/dotfiles/zsh/`)
+
+1. **`zsh/aliases.zsh`**:
+    - `ls` / `ll` / `llt` -> `eza --icons --git` (and tree level 2)
+    - `cat` -> `bat` (use `\cat` when raw output like `cat -v` is needed)
+    - `python` / `py` -> `python3`, `pip` -> `pip3`
+    - `uvinit` -> `uv init && uv sync && source .venv/bin/activate`
+    - `code` -> `code-insiders` (VS Code Insiders)
+    - `vscode` -> `/Applications/Visual Studio Code.app/.../code` (Stable VS Code)
+    - `cursor` -> `cursor --classic`
+    - `claude-free` -> Runs Claude Code against local endpoint `http://0.0.0`
+    - `fixnb` -> Strips accidental executable permissions (`chmod -x`) from `.py` and `.ipynb` files
+    - `brewdump` -> `brew bundle dump --file=~/dotfiles/Brewfile --force --no-vscode`
+    - `dotdocs` -> `open ~/dotfiles/docs.html`
+2. **`zsh/functions.zsh`**:
+    - `dotpush "msg"` -> Stages, commits, and pushes `~/dotfiles` to GitHub from any directory.
+    - `dotadd <path>` -> Safely moves a file/folder from `$HOME` into `~/dotfiles`, creates a symlink back, and prints the exact `link_item` line to add to `install.sh`.
+    - `dotexport` -> Exports all clean text configs/scripts from `~/dotfiles` into `~/Desktop/dotfiles-all.txt` using an `excludes` array (skips `.git`, `*.rayconfig`, `docs.html`, `cspell-words.txt`, `raycast/extensions.txt`).
+    - `pyshare [port]` -> Starts `python3 -m http.server` and copies the local LAN URL (`en0`) to clipboard.
+    - `y` -> Yazi wrapper that changes the shell's working directory on exit (`q`).
+3. **`zsh/selection.zsh`**:
+    - Implements standard desktop text selection (`Shift+Arrow`, `Option+Shift+Arrow`, `Cmd+Shift+Arrow`), region deletion on `Backspace`, and multi-step `undo` (`^[[122;9u`) / `redo` (`^[[122;10u`) in Zsh line editor.
+4. **`zsh/notes.zsh`**:
+    - Reference cheat sheet for `bat` flags, Zsh test operators, and parameter expansion.
+
+---
+
+## 4. App Configurations (`config/`, `vscode-ide/`, `raycast/`)
+
+### Ghostty (`~/dotfiles/config/ghostty/config.ghostty`)
+
+Maps macOS `Cmd` and `Option` shortcuts into terminal escape sequences so Zsh and `micro` behave like standard GUI editors:
+
+- `cmd+z=text:\x1b[122;9u` & `cmd+shift+z=text:\x1b[122;10u` (Multi-step Undo/Redo in Zsh & `~/.config/micro/bindings.json`)
+- `cmd+y=text:\x19`, `cmd+s=text:\x13`, `cmd+a=text:\x01`, `cmd+f=text:\x06` (`Ctrl` equivalents for `micro`)
+- `alt+left=esc:b`, `alt+right=esc:f`, `cmd+left=text:\x01`, `cmd+right=text:\x05`, `alt+backspace=text:\x17`
+- `cmd+shift+left=text:\x1b[1;9D`, `cmd+shift+right=text:\x1b[1;9C`
+- _(Note: `Cmd+C` and `Cmd+V` are intentionally left untouched for native clipboard copy/paste)._
+
+### Yazi (`~/dotfiles/config/yazi/keymap.toml`)
+
+- `e` -> Open selected file in VS Code Insiders; `E` -> Open current directory in VS Code Insiders.
+- Optional/recommended additions discussed: `o` (Reveal in Finder), `Ctrl+p` (macOS Quick Look), `cp`/`cn` (copy path/filename), `gd`/`gD` (jump to `~/dotfiles` or `~/Desktop`).
+
+### Shared IDE Config (`~/dotfiles/vscode-ide/`)
+
+- Single source of truth symlinked to **VS Code**, **VS Code Insiders**, and **Cursor**:
+    - `settings.json`, `keybindings.json`, `snippets/` (`consoleLog`, `python`, `singelton`, `typescriptreact`), `cspell-words.txt`, and `extensions/` lists (`extensions-common.txt`, `extensions-vscode.txt`, `extensions-cursor.txt`).
+
+### Raycast (`~/dotfiles/raycast/` & `~/dotfiles/raycast-scripts/`)
+
+- **`raycast/`**: Full `.rayconfig` backup, `extensions.txt`, `Snippets.json` (personal links/emails/phone), and `romanian-snippets.json` (`;a`->`ă`, `;aa`->`â`, `;i`->`î`, `;s`->`ș`, `;t`->`ț` + uppercase).
+- **`raycast-scripts/`**: Custom Bash/AppleScript commands (`first-monitor.sh` for Fire TV toggle, `radio.sh` for Glglz radio + volume control, `setdisplaybrightness.sh`, `volume-up-small.sh`, `volume-down-small.sh`).
+
+---
+
+## 5. Rules for AI Agent Assisting in This Repo
+
+1. **Adding New Configs:** Always use or follow the `dotadd` pattern (move to `~/dotfiles`, symlink to `$HOME`, and add `link_item` to `install.sh`).
+2. **Modifying `zshrc`:** Keep `zshrc` lean. Put aliases in `zsh/aliases.zsh`, functions in `zsh/functions.zsh`, and keybindings in `zsh/selection.zsh`. Ensure `zsh/*.zsh` stays at the bottom of `zshrc` after plugins.
+3. **Modifying `macos.sh`:** Never enable `TrackpadThreeFingerDrag` or `NSAutomaticSpellingCorrectionEnabled -bool false`. Keep Finder List View icon/text sizes at `32`/`16`.
+4. **Documentation Sync:** Whenever adding/changing aliases, functions, or system behaviors, remind the user or update `README.md` and `docs.html` accordingly, then commit via `dotpush`.
+5. **Sensitive Data:** Never commit secrets, tokens, or personal credentials to `~/dotfiles`; place them in `~/.private` (sourced automatically by `zshrc`).

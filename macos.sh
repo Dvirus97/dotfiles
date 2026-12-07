@@ -8,12 +8,12 @@ osascript -e 'tell application "System Settings" to quit'
 # ==========================================
 # 1. Keyboard & Typing (Crucial for coding)
 # ==========================================
-# Fast key repeat rate (lower = faster; Apple UI minimum is 2, 1 is blazing fast)
-defaults write NSGlobalDomain KeyRepeat -int 1
-# Short delay until key repeat starts (lower = shorter; Apple UI minimum is 15)
-defaults write NSGlobalDomain InitialKeyRepeat -int 12
+# Slower key repeat rate (higher = slower; Apple UI minimum is 2)
+defaults write NSGlobalDomain KeyRepeat -int 2
+# Longer delay until key repeat starts (higher = longer; Apple UI minimum is 15)
+defaults write NSGlobalDomain InitialKeyRepeat -int 30
 # Disable press-and-hold for accent characters in favor of key repeat
-defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
+defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool true
 
 # Disable smart quotes and smart dashes (prevents breaking code snippets)
 defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
