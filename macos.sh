@@ -76,14 +76,14 @@ defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
 # 4. Dock & Mission Control
 # ==========================================
 # Auto-hide the Dock
-defaults write com.apple.dock autohide -bool true
+defaults write com.apple.dock autohide -bool false
 # Remove auto-hide delay and speed up animation
 defaults write com.apple.dock autohide-delay -float 0
 defaults write com.apple.dock autohide-time-modifier -float 0.25
 # Do not show recent applications in Dock
 defaults write com.apple.dock show-recents -bool false
 # Minimize windows into their application icon
-defaults write com.apple.dock minimize-to-application -bool false
+defaults write com.apple.dock minimize-to-application -bool true
 # Don't automatically rearrange Spaces based on most recent use
 defaults write com.apple.dock mru-spaces -bool false
 

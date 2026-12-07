@@ -330,7 +330,10 @@
         <div class="card">
           <h2>קבצי ליבה והתקנה</h2>
           <ul class="clean-list">
-            <li><code>zshrc</code> — הגדרות Zsh, נתיבי PATH, אליאסים, תוספים ופונקציות עזר.</li>
+            <li><code>zshrc</code> — הגדרות הליבה של Zsh, נתיבי PATH, אתחול כלים ופלאגינים.</li>
+            <li><code>zsh/</code> — קובצי Zsh מודולריים: <code>aliases.zsh</code> (קיצורים), <code>functions.zsh</code>
+              (פונקציות עזר), <code>selection.zsh</code> (סימון טקסט ו-Undo רב-שלבי) ו-<code>notes.zsh</code>.</li>
+
             <li><code>install.sh</code> — סקריפט ההתקנה הראשי שמחבר הכל ומריץ את ההתקנות.</li>
             <li><code>macos.sh</code> — הגדרות מערכת אוטומטיות ל-macOS (מקלדת, Trackpad, Finder, Dock).</li>
             <li><code>Brewfile</code> — רשימת כל כלי ה-CLI, תוכנות ה-GUI והפונטים של Homebrew.</li>
@@ -532,7 +535,7 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
     <!-- TAB 4: TOOLS & SNIPPETS -->
     <section id="tools" class="tab-content">
       <div class="card">
-        <h2>אליאסים ופונקציות בטרמינל (<code>zshrc</code>)</h2>
+        <h2>אליאסים, פונקציות וקיצורי מקלדת (<code>zsh/</code>)</h2>
         <table>
           <thead>
             <tr>
@@ -589,6 +592,12 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
               <td><code>fixnb</code></td>
               <td>מסיר הרשאות הרצה מיותרות מקובצי <code>.py</code> ו-<code>.ipynb</code> בתיקייה הנוכחית.</td>
             </tr>
+            <tr>
+              <td><code>Shift + חצים</code> / <code>Cmd + Z</code></td>
+              <td>סימון טקסט סטנדרטי בשורת הפקודה, מחיקה עם Backspace, ו-Undo/Redo רב-שלבי (<code>selection.zsh</code>).
+              </td>
+            </tr>
+
           </tbody>
         </table>
       </div>

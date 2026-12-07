@@ -56,3 +56,24 @@ font-size = 27
 initial-command = zsh -ic "yazi; exec zsh"
 window-save-state = always
 confirm-close-surface = false
+
+# Map Cmd shortcuts to Ctrl for terminal editors (micro, etc.)
+# keybind = cmd+z=text:\x1a
+keybind = cmd+y=text:\x19
+keybind = cmd+s=text:\x13
+keybind = cmd+a=text:\x01
+keybind = cmd+f=text:\x06
+
+# Multi-step Undo & Redo
+keybind = cmd+z=text:\x1b[201~
+keybind = cmd+shift+z=text:\x1b[202~
+
+# Word, Line navigation & Selection (macOS standard)
+keybind = alt+left=esc:b
+keybind = alt+right=esc:f
+keybind = cmd+left=text:\x01
+keybind = cmd+right=text:\x05
+keybind = alt+backspace=text:\x17
+keybind = cmd+shift+left=text:\x1b[1;9D
+keybind = cmd+shift+right=text:\x1b[1;9C
+

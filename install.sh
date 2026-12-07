@@ -111,6 +111,7 @@ link_item "$DOTFILES_DIR/config/ruff/ruff.toml" "$HOME/.config/ruff/ruff.toml"
 link_item "$DOTFILES_DIR/config/yazi" "$HOME/.config/yazi"
 link_item "$DOTFILES_DIR/config/ghostty/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
 link_item "$DOTFILES_DIR/raycast-scripts" "$HOME/raycast-scripts"
+link_item "$DOTFILES_DIR/config/micro" "$HOME/.config/micro"
 
 # ==========================================
 # 8. Link VS Code, Insiders & Cursor Configs

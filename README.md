@@ -4,19 +4,25 @@ Personal terminal configuration, shared IDE settings, macOS system preferences, 
 
 ## Repository Structure
 
-- **`zshrc`** – Zsh configuration, PATH exports, aliases, plugins, and helper functions (`dotpush`, `dotadd`, `brewdump`, `pyshare`, `y`).
-- **`install.sh`** – Automated bootstrap script that installs Homebrew, Brewfile packages, Bun, Angular CLI, symlinks, and applies `macos.sh`.
-- **`macos.sh`** – Automated macOS system preferences (fast key repeat, Trackpad tap-to-click & 3-finger swipe, Finder list view, Dock auto-hide, Screenshots folder).
-- **`Brewfile`** – Declarative list of CLI tools (`brew`), GUI apps (`cask`), and `JetBrainsMono Nerd Font`.
-- **`docs.html`** – Interactive visual guide and setup checklist (open in browser via `dotdocs`).
-- **`config/`** – Global CLI & terminal tool configurations:
+- **`zshrc`** – Core Zsh configuration, PATH exports, tool initializations, and plugins.
+- **`zsh/`** – Modular Zsh configuration files loaded by `zshrc`:
+    - `aliases.zsh` – Terminal shortcuts (`eza`, `bat`, `python`, `cursor`, `claude-free`, `dotdocs`).
+    - `functions.zsh` – Custom helper functions (`dotpush`, `dotadd`, `dotexport`, `pyshare`, `y`).
+    - `selection.zsh` – Standard macOS `Shift+Arrow` text selection and multi-step `Cmd+Z` / `Cmd+Shift+Z` Undo/Redo.
+    - `notes.zsh` – Personal shell reference notes and parameter expansion cheat sheet.
+
+* **`install.sh`** – Automated bootstrap script that installs Homebrew, Brewfile packages, Bun, Angular CLI, symlinks, and applies `macos.sh`.
+* **`macos.sh`** – Automated macOS system preferences (fast key repeat, Trackpad tap-to-click & 3-finger swipe, Finder list view, Dock auto-hide, Screenshots folder).
+* **`Brewfile`** – Declarative list of CLI tools (`brew`), GUI apps (`cask`), and `JetBrainsMono Nerd Font`.
+* **`docs.html`** – Interactive visual guide and setup checklist (open in browser via `dotdocs`).
+* **`config/`** – Global CLI & terminal tool configurations:
     - `starship.toml` – Prompt styling and theme configuration for Starship.
     - `ruff/ruff.toml` – Global Python linter and formatter rules for Ruff.
     - `yazi/` – Yazi terminal file manager keybindings (`keymap.toml`).
     - `ghostty/` – Ghostty terminal configuration (`config.ghostty`).
-- **`raycast/`** – Raycast exported settings (`.rayconfig`), installed extensions list (`extensions.txt`), `Snippets.json`, and `romanian-snippets.json`.
-- **`raycast-scripts/`** – Custom Bash/AppleScript commands for Raycast (`first-monitor.sh`, `radio.sh`, `setdisplaybrightness.sh`, `volume-up-small.sh`, `volume-down-small.sh`).
-- **`vscode-ide/`** – Unified configuration shared across **VS Code**, **VS Code Insiders**, and **Cursor**:
+* **`raycast/`** – Raycast exported settings (`.rayconfig`), installed extensions list (`extensions.txt`), `Snippets.json`, and `romanian-snippets.json`.
+* **`raycast-scripts/`** – Custom Bash/AppleScript commands for Raycast (`first-monitor.sh`, `radio.sh`, `setdisplaybrightness.sh`, `volume-up-small.sh`, `volume-down-small.sh`).
+* **`vscode-ide/`** – Unified configuration shared across **VS Code**, **VS Code Insiders**, and **Cursor**:
     - `settings.json` – Global editor settings, formatters, and language preferences.
     - `keybindings.json` – Custom keyboard shortcuts.
     - `snippets/` – Shared code snippets (`consoleLog`, `python`, `singelton`, `typescriptreact`).
