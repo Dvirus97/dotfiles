@@ -1,5 +1,4 @@
 tap "dorlugasigal/annotator"
-tap "fgomsan/tap", trusted: true
 tap "tranvuongquocdat/sidescreen"
 # Improved shell history for zsh, bash, fish and nushell
 brew "atuin"
@@ -63,8 +62,6 @@ cask "iina"
 cask "jordanbaird-ice"
 # Mouse utility to add gesture functions and smooth scrolling to 3rd party mice
 cask "mac-mouse-fix"
-# Synchronized macOS Dock on every connected display, including stacked rows
-cask "fgomsan/tap/multiscreendock"
 # App to write, plan, collaborate, and get organised
 cask "notion"
 # Get up and running with large language models locally

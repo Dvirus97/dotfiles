@@ -322,6 +322,9 @@
         "cd": true,
         "print": true
     },
+    "chat.instructionsFilesLocations": {
+        "~/dotfiles/ai-rules": true
+    },
     "chat.tools.urls.autoApprove": {
         "figma.com": {
             "approveRequest": true,

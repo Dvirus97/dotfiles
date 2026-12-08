@@ -119,7 +119,7 @@ link_item "$DOTFILES_DIR/config/ghostty/config.ghostty" "$HOME/.config/ghostty/c
 link_item "$DOTFILES_DIR/raycast-scripts" "$HOME/raycast-scripts"
 link_item "$DOTFILES_DIR/config/micro" "$HOME/.config/micro"
 link_item "$DOTFILES_DIR/continue/config.yaml" "$HOME/.continue/config.yaml"
-link_item "$DOTFILES_DIR/continue/rules" "$HOME/.continue/rules"
+link_item "$DOTFILES_DIR/ai-rules" "$HOME/.continue/rules"
 
 # ==========================================
 # Section 8: Link Editor Configs (VS Code, Insiders, Cursor)
