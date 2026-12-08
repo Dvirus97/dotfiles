@@ -1,9 +1,13 @@
-#!/bin/bash
+#!/bin/zsh
 
 # Exit immediately if a command exits with a non-zero status
 set -e
 
 DOTFILES_DIR="$HOME/dotfiles"
+
+# load (import) external files
+[ -f "$DOTFILES_DIR/zsh/functions.zsh" ] && source "$DOTFILES_DIR/zsh/functions.zsh"
+
 
 echo "Starting new Mac setup..."
 
@@ -86,31 +90,6 @@ fi
 # ==========================================
 echo "Linking configuration files..."
 
-# Helper function to create symlinks
-# Creates a symlink from src (dotfiles) to dest (home directory)
-link_item() {
-    local src="$1"
-    local dest="$2"
-
-    # Skip if source doesn't exist in dotfiles
-    [ ! -e "$src" ] && return
-
-    # Ensure destination parent directory exists
-    mkdir -p "$(dirname "$dest")" # get the folder from the path. (ex: /a/b/c/file.txt -> /a/b/c)
-
-    # Backup existing real file or directory (if not already a symlink)
-    if [ -e "$dest" ] && [ ! -L "$dest" ]; then
-        mv "$dest" "${dest}.backup"
-        echo "Backed up existing $dest to ${dest}.backup"
-    fi
-
-    # Remove existing symlink before creating a new one
-    [ -L "$dest" ] && rm "$dest"
-
-    ln -s "$src" "$dest"
-    echo "Linked $dest -> $src"
-}
-
 link_item "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
 link_item "$DOTFILES_DIR/config/starship.toml" "$HOME/.config/starship.toml"
 link_item "$DOTFILES_DIR/config/ruff/ruff.toml" "$HOME/.config/ruff/ruff.toml"
@@ -120,6 +99,9 @@ link_item "$DOTFILES_DIR/raycast-scripts" "$HOME/raycast-scripts"
 link_item "$DOTFILES_DIR/config/micro" "$HOME/.config/micro"
 link_item "$DOTFILES_DIR/continue/config.yaml" "$HOME/.continue/config.yaml"
 link_item "$DOTFILES_DIR/ai-rules" "$HOME/.continue/rules"
+link_item "$DOTFILES_DIR/vscode-ide/chatLanguageModels.json" "$HOME/Library/Application Support/Code/User/chatLanguageModels.json"
+link_item "$DOTFILES_DIR/vscode-ide/chatLanguageModels.json" "$HOME/Library/Application Support/Code - Insiders/User/chatLanguageModels.json"
+
 
 # ==========================================
 # Section 8: Link Editor Configs (VS Code, Insiders, Cursor)

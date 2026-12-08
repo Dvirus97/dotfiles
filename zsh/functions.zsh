@@ -80,9 +80,9 @@ dotadd() {
     fi
 
     # 4. Move original to dotfiles and create symlink back
-    mkdir -p "$(dirname "$dest")" # create folder and nested folders if they don't exist
+    mkdir -p "$(dirname "$dest")"
     mv "$full_target" "$dest"
-    ln -s "$dest" "$full_target"
+    link_item "$dest" "$full_target"
 
     # 5. Format clean paths with variables for install.sh
     local install_src="\$DOTFILES_DIR/$rel_path"
@@ -91,7 +91,6 @@ dotadd() {
 
     echo "✅ Success!"
     echo "   Moved:  $full_target -> $dest"
-    echo "   Linked: $full_target -> $dest"
     echo ""
     echo "📋 Copy this line into your ~/dotfiles/install.sh:"
     echo "link_item \"$install_src\" \"$install_dest\""
@@ -108,11 +107,36 @@ pyshare() {
 }
 
 # Yazi file manager wrapper (changes directory on exit)
-function y() {
+y() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
     yazi "$@" --cwd-file="$tmp"
     if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
         builtin cd -- "$cwd"
     fi
     rm -f -- "$tmp"
+}
+
+# Helper function to create symlinks
+# Creates a symlink from src (real file) to dest (only link will be there)
+link_item() {
+    local src="$1"
+    local dest="$2"
+
+    # Skip if source doesn't exist in dotfiles
+    [ ! -e "$src" ] && return
+
+    # Ensure destination parent directory exists
+    mkdir -p "$(dirname "$dest")" # get the folder from the path. (ex: /a/b/c/file.txt -> /a/b/c)
+
+    # Backup existing real file or directory (if not already a symlink)
+    if [ -e "$dest" ] && [ ! -L "$dest" ]; then
+        mv "$dest" "${dest}.backup"
+        echo "Backed up existing $dest to ${dest}.backup"
+    fi
+
+    # Remove existing symlink before creating a new one
+    [ -L "$dest" ] && rm "$dest"
+
+    ln -s "$src" "$dest"
+    echo "Linked $dest -> $src"
 }

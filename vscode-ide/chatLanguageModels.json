@@ -1,0 +1,65 @@
+[
+	{
+		"name": "Copilot",
+		"vendor": "copilot",
+		"settings": {
+			"claude-opus-4.6": {
+				"reasoningEffort": "medium"
+			}
+		}
+	},
+	{
+		"name": "Ollama",
+		"vendor": "ollama",
+		"url": "http://localhost:11434",
+		"models": [
+			{
+				"id": "qwen2.5-coder:7b",
+				"name": "Qwen 2.5 Coder 7B Ollama",
+				"url": "http://localhost:11434",
+				"toolCalling": false,
+				"vision": false,
+				"maxInputTokens": 32768,
+				"maxOutputTokens": 4096
+			}
+		]
+	},
+	{
+		"name": "LM Studio",
+		"vendor": "customoai",
+		"models": [
+			{
+				"id": "qwen/qwen3.6-35b-a3b",
+				"name": "qwen 3.6 35b a3b",
+				"url": "http://127.0.0.1:1234",
+				"toolCalling": true,
+				"vision": true,
+				"maxInputTokens": 71693,
+				"maxOutputTokens": 16000
+			}
+		]
+	}, 
+	{
+		"name": "OpenRouter Free Router",
+		"vendor": "customoai",
+		"url": "https://openrouter.ai/api/v1",
+		"apiKey": "${input:chat.lm.secret.-1770e172}",
+		"models": [
+			{
+				"id": "openrouter/free",
+				"name": "OpenRouter Free Router",
+				"url": "https://openrouter.ai/api/v1/chat/completions",
+				"toolCalling": true,
+				"vision": true,
+				"maxInputTokens": 200000,
+				"maxOutputTokens": 16000
+			}
+		],
+		"description": "OpenRouter Free Router - Automatic routing between free models based on task and load"
+	},
+	{
+		"name": "OpenRouter",
+		"vendor": "openrouter",
+		"apiKey": "${input:chat.lm.secret.-1770e172}"
+	}
+]
