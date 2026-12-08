@@ -1,4 +1,5 @@
 tap "dorlugasigal/annotator"
+tap "fgomsan/tap", trusted: true
 tap "tranvuongquocdat/sidescreen"
 # Improved shell history for zsh, bash, fish and nushell
 brew "atuin"
@@ -24,14 +25,10 @@ brew "micro"
 brew "node"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
-# Interpreted, interactive, object-oriented programming language
-# brew "python@3.12"
 # 7-Zip is a file archiver with a high compression ratio
 brew "sevenzip"
 # Cross-shell prompt for astronauts
 brew "starship"
-# Change macOS audio source from the command-line
-# brew "switchaudio-osx"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
 # Blazing fast terminal file manager written in Rust, based on async I/O
@@ -50,8 +47,6 @@ cask "android-platform-tools"
 cask "dorlugasigal/annotator/annotator", trusted: true
 # Allows connection to a computer remotely
 cask "anydesk"
-# OpenAI's coding agent that runs in your terminal
-# cask "codex"
 # Collaborative team software
 cask "figma"
 # JetBrains Mono patched with Nerd Fonts developer icons
@@ -68,8 +63,12 @@ cask "iina"
 cask "jordanbaird-ice"
 # Mouse utility to add gesture functions and smooth scrolling to 3rd party mice
 cask "mac-mouse-fix"
+# Synchronized macOS Dock on every connected display, including stacked rows
+cask "fgomsan/tap/multiscreendock"
 # App to write, plan, collaborate, and get organised
 cask "notion"
+# Get up and running with large language models locally
+cask "ollama-app"
 # Image editor
 cask "paintbrush"
 # Share audio between two Bluetooth devices
@@ -86,8 +85,10 @@ cask "stremio"
 cask "unified-remote"
 # Open-source code editor
 cask "visual-studio-code"
+# Open-source code editor
+cask "visual-studio-code@insiders"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
 cask "vorssaint"
 # Video communication and virtual meeting platform
 cask "zoom"
-# uv "free-claude-code", source: "git+https://github.com/Alishahryar1/free-claude-code.git"
+npm "@angular/cli"

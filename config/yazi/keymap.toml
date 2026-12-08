@@ -7,3 +7,8 @@ desc = "Open selected item in VS Code Insiders"
 on = "E"
 run = 'shell --orphan "open -a \"Visual Studio Code - Insiders\" %d"'
 desc = "Open current folder in VS Code Insiders"
+
+[[mgr.prepend_keymap]]
+on = "o"
+run = 'shell --orphan -- open -R %s'
+desc = "Reveal selected item in Finder"

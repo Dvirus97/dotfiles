@@ -19,6 +19,7 @@
     "editor.lineHeight": 0,
     "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
     "terminal.integrated.defaultProfile.windows": "Git Bash",
+    "terminal.external.osxExec": "Ghostty.app",
     // ==========================================
     // 2. Editor Behavior & Visuals
     // ==========================================
@@ -323,6 +324,22 @@
     },
     "chat.tools.urls.autoApprove": {
         "figma.com": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://yazi-rs.github.io": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://api.github.com": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://raw.githubusercontent.com": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://support.apple.com": {
             "approveRequest": true,
             "approveResponse": false
         }

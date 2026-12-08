@@ -52,6 +52,7 @@ NLCC
 nums
 ollama
 oopsie
+OPENROUTER
 osascript
 outdir
 playpause

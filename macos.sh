@@ -13,7 +13,7 @@ defaults write NSGlobalDomain KeyRepeat -int 2
 # Longer delay until key repeat starts (higher = longer; Apple UI minimum is 15)
 defaults write NSGlobalDomain InitialKeyRepeat -int 30
 # Disable press-and-hold for accent characters in favor of key repeat
-defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool true
+defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
 
 # Disable smart quotes and smart dashes (prevents breaking code snippets)
 defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
@@ -76,9 +76,9 @@ defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
 # 4. Dock & Mission Control
 # ==========================================
 # Auto-hide the Dock
-defaults write com.apple.dock autohide -bool false
+defaults write com.apple.dock autohide -bool true
 # Remove auto-hide delay and speed up animation
-defaults write com.apple.dock autohide-delay -float 0
+defaults write com.apple.dock autohide-delay -float 1000 # 0 
 defaults write com.apple.dock autohide-time-modifier -float 0.25
 # Do not show recent applications in Dock
 defaults write com.apple.dock show-recents -bool false

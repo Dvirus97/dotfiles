@@ -100,4 +100,7 @@ Create `~/.private` locally (never committed to Git) for sensitive variables:
 ```bash
 export GIT_USER_NAME="username"
 export GIT_USER_EMAIL="mail@email.com"
+
+export OPENROUTER_API_KEY="sk-or-v1-..."
+
 ```
