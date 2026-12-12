@@ -345,6 +345,10 @@
         "https://support.apple.com": {
             "approveRequest": true,
             "approveResponse": false
+        },
+        "https://openrouter.ai": {
+            "approveRequest": true,
+            "approveResponse": false
         }
     },
     "continue.enableTabAutocomplete": true,
@@ -386,9 +390,10 @@
         ".git/{index,*refs,*HEAD}",
         ".vscode",
         ".vscode-insiders",
-        "*/**.txt",
+        "**/*.txt",
         ".github/*",
-        "**/.cspell.*"
+        "**/*.cspell.*",
+        "**/*.csc.*"
     ],
     "cSpell.customDictionaries": {
         "personal-words": {

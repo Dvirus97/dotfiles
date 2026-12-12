@@ -32,5 +32,16 @@
             "$0"
         ],
         "description": "print lines"
+    },
+    "ChatOpenAI": {
+        "prefix": "openrouter",
+        "body": [
+            "OPENAI_MODEL = ChatOpenAI(",
+            "    model=\"deepseek/deepseek-v4.1-flash-1017\",",
+            "    api_key=SecretStr(os.getenv(\"OPENAI_API_KEY\") or \"\"),",
+            "    base_url=\"https://openrouter.ai/api/v1\",",
+            ")"
+        ],
+        "description": "create langchain_openai ChatOpenAI instance with open router"
     }
 }
