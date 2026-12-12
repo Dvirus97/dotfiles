@@ -27,5 +27,5 @@ alias vscode="/Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin/
 alias code="code-insiders"
 # remove execute permission from all Python & Notebook files in the current directory and subdirectories
 alias fixnb='find . \( -name "*.ipynb" -o -name "*.py" \) -exec chmod -x {} + && echo "All Python & Notebook permissions fixed!"'
-alias brewdump='brew bundle dump --file=~/dotfiles/Brewfile --force --no-vscode'
+alias brewdump='brew bundle dump --file=~/dotfiles/Brewfile --force --no-vscode --no-mas'
 alias dotdocs='open ~/dotfiles/docs.html'

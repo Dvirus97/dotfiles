@@ -62,7 +62,7 @@ defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 # list view in finder
 defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
 # show path in finder title bar
-defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
+defaults write com.apple.finder _FXShowPosixPathInTitle -bool false
 
 # Set List View to large icons (32px) and large text (16pt) across all folders
 /usr/libexec/PlistBuddy -c "Set :StandardViewSettings:ListViewSettings:iconSize 32" ~/Library/Preferences/com.apple.finder.plist 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :StandardViewSettings:ListViewSettings:iconSize integer 32" ~/Library/Preferences/com.apple.finder.plist
@@ -78,7 +78,7 @@ defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
 # Auto-hide the Dock
 defaults write com.apple.dock autohide -bool true
 # Remove auto-hide delay and speed up animation
-defaults write com.apple.dock autohide-delay -float 1000 # 0 
+defaults write com.apple.dock autohide-delay -float 0 
 defaults write com.apple.dock autohide-time-modifier -float 0.25
 # Do not show recent applications in Dock
 defaults write com.apple.dock show-recents -bool false

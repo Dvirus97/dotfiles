@@ -47,3 +47,7 @@ ZSH_CUSTOM_DIR="$HOME/dotfiles/zsh"
 
 # ===== Private Overrides & Keybindings (Must load last) =====
 [ -f "$HOME/.private" ] && source "$HOME/.private"
+
+if [[ -o interactive ]]; then
+  echo '> "~/.zshrc" loaded ✅ 🎉'
+fi
