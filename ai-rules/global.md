@@ -1,5 +1,6 @@
 ---
 description: Global AI assistant rules for macOS & development workflows
+applyTo: "**"
 ---
 
 # Global Assistant Rules

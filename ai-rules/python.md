@@ -1,6 +1,7 @@
 ---
 description: Python workspace rules (uv, ruff, Pylance, clean architecture)
-globs: "**/*.py"
+globs: ["**/*.py", "**/*.ipynb"]
+applyTo: "**/*.{py,ipynb}"
 ---
 
 # Python Development Rules
