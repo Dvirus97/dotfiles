@@ -1,0 +1,80 @@
+# ============================================================
+# Not in Brew (AppStore)
+# ============================================================
+mas "LinkMyMac", id: 6755784154
+mas "Slack", id: 803453959
+mas "WhatsApp", id: 310633997
+
+# ============================================================
+# Not in Brew (Web)
+# ============================================================
+
+
+# ============================================================
+# Brew (but not in Brewfile - dont download automaticaly)
+# ============================================================
+any desk - 1 647 442 620
+
+- vorssaint - mac manager - all in one
+- raycast
+- mac mouse fix
+- LocalSend - shear files between devices
+- IINA - The modern media player for macOS.
+- rustDesk - open source anyDesk
+- linkMyMac - connect android with mac
+- pair pods - connect few bluetooth eaerphones
+
+- annotator - draw on screen
+- brink - trackpad edge https://zerowing.in/brink/
+- unfumble - automatic keyboard language switcher for Mac
+- harper - grammar checker
+- stacher7 - youtube downloader
+- middleClick : brew install --cask --no-quarantine middleclick
+- wheelClick - middleClick next gen
+- Ice (Menu Bar Manager) : brew install --cask jordanbaird-ice
+- xnip / Xnapper
+- Rectangle
+- clipbook
+- paint X / paint S
+- Thaw - menu bar manager
+- hidden bar
+- AltTab mac
+- boringNotch
+- OpenMTP - Android file transfer for macOS
+- grammarly
+- Alfred 5 for Mac
+- ibar
+- iRightMouse
+- BackgroundMusic : brew install --cask background-music
+- hop - mac manager - all in one
+
+- vscode / cursor / webStorm / antigravity / zed
+- google-chrome / brave
+- cyber-ghost VPN
+- Notepad++
+- whatsApp
+
+- linear
+- figma
+- slack
+- gitHub desktop
+- kodi / stremio
+- anyDesk
+- unzip
+- logitec options+
+- libra office
+- postman
+
+- npm / pnpm / bun 
+- nodeJs
+- uv - python manager
+
+Clop            shrinks your screenshots and files the second you copy them.
+Vorssaint       sits in your menu bar and replaces six paid apps, with a volume mixer, window snapping, clipboard history and keep awake.
+LocalSend       sends files from your Mac to Android, Windows or any device, like AirDrop for everything.
+IINA            plays any video file, even the ones QuickTime won't open.
+Forel           organises your folders for you, a free alternative to Hazel.
+Textream        is a teleprompter that sits in the notch and follows your voice.
+Ollama          runs AI models on your Mac, even with no Wi-Fi.
+Frame           converts any video, audio or image file without uploading it anywhere.
+Handy           is offline dictation, a free alternative to Wispr Flow.

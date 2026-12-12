@@ -18,6 +18,8 @@ brew "fzf"
 brew "gh"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
+# Mac App Store command-line interface
+brew "mas"
 # Modern and intuitive terminal-based text editor
 brew "micro"
 # Open-source, cross-platform JavaScript runtime environment
@@ -52,6 +54,8 @@ cask "figma"
 cask "font-jetbrains-mono-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Desktop client for GitHub repositories
+cask "github"
 # Web browser
 cask "google-chrome"
 # Grammar checker for developers
@@ -60,6 +64,8 @@ cask "harper-desktop"
 cask "iina"
 # Menu bar manager
 cask "jordanbaird-ice"
+# Open-source cross-platform alternative to AirDrop
+cask "localsend"
 # Mouse utility to add gesture functions and smooth scrolling to 3rd party mice
 cask "mac-mouse-fix"
 # App to write, plan, collaborate, and get organised
