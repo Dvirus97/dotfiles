@@ -2,34 +2,33 @@ name: Local Config
 version: 1.0.0
 schema: v1
 models:
-    - name: Ollama Autocomplete 1.5b
+    # 1. Main model for chat, code edit and agent (without autocomplete)
+    - name: Qwen 3.8 27B (Agent & Chat)
+      provider: ollama
+      model: qwen3.8:27b-mlx
+      roles:
+          - chat
+          - edit
+          - apply
+
+    # 2. fast model for tab complete
+    - name: Qwen 2.5 Coder 7B (Autocomplete)
+      provider: ollama
+      model: qwen2.5-coder:7b
+      roles:
+          - autocomplete
+
+    # 3. very fast model for tab compete (ms)
+    - name: Qwen 2.5 Coder 1.5B (Fast Autocomplete)
       provider: ollama
       model: qwen2.5-coder:1.5b
       roles:
           - autocomplete
-    - name: Ollama Autocomplete qwen3.5
+
+    # 4. middle option for fast chat without hitting the GPU
+    - name: Qwen 3.5 9B (Fast Chat)
       provider: ollama
       model: qwen3.5:9b
-      roles:
-          - autocomplete
-    - name: Ollama Autocomplete 7b
-      provider: ollama
-      model: qwen2.5-coder:7b
-      roles:
-          - autocomplete
-          - chat
-          - edit
-          - apply
-    - name: Ollama Chat qwen2.5-coder
-      provider: ollama
-      model: qwen2.5-coder:7b
-      roles:
-          - chat
-          - edit
-          - apply
-    - name: Ollama Chat qwen3.8
-      provider: ollama
-      model: qwen3.8:latest
       roles:
           - chat
           - edit
