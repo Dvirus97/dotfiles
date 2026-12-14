@@ -13,7 +13,7 @@ _ollama_header() {
 }
 
 alias ol="_ollama_header 'Installed Models (ollama list)' && ollama list"
-alias ops="_ollama_header 'Active in GPU/RAM (ollama ps)' && ollama ps"
+alias ops="_ollama_header 'Active in GPU/RAM (Process Status) (ollama ps)' && ollama ps"
 alias olog="_ollama_header 'Live Server Logs (Ctrl+C to exit)' && tail -f ~/.ollama/logs/server.log"
 
 # Stop all active models in RAM/GPU

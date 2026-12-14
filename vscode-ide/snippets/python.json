@@ -2,7 +2,7 @@
     "main block": {
         "prefix": "mm",
         "body": [
-            "def main():",
+            "def main() -> None:",
             "\t${1:pass}",
             "",
             "",
@@ -10,7 +10,7 @@
             "\tmain()",
             ""
         ],
-        "description": "python main block"
+        "description": "Python main block"
     },
     "print": {
         "prefix": "cl",
@@ -20,28 +20,128 @@
     "debug print": {
         "prefix": "print",
         "body": "print(f\"{$1 = }\")",
-        "description": "debug print"
+        "description": "Debug print variable name and value"
     },
     "print lines": {
         "prefix": "print_lines",
         "body": [
             "from collections.abc import Iterable",
+            "",
             "def print_lines[T](lines: Iterable[T]) -> None:",
-            "    for line in lines:",
-            "        print(line)",
+            "\tfor line in lines:",
+            "\t\tprint(line)",
             "$0"
         ],
-        "description": "print lines"
+        "description": "Print iterable lines with generic type"
     },
-    "ChatOpenAI": {
-        "prefix": "openrouter",
+    "init_ai (Local Ollama)": {
+        "prefix": "init_ollama",
         "body": [
-            "OPENAI_MODEL = ChatOpenAI(",
-            "    model=\"deepseek/deepseek-v4.1-flash-1017\",",
-            "    api_key=SecretStr(os.getenv(\"OPENAI_API_KEY\") or \"\"),",
-            "    base_url=\"https://openrouter.ai/api/v1\",",
-            ")"
+            "from pathlib import Path",
+            "from dotenv import load_dotenv",
+            "from langchain_ollama import ChatOllama",
+            "",
+            "load_dotenv()",
+            "BASE_DIR = Path(__file__).resolve().parent if \"__file__\" in globals() else Path.cwd()",
+            "",
+            "llm = ChatOllama(",
+            "\tmodel=\"${1|qwen3.8:27b-mlx,qwen3.5:9b,qwen2.5-coder:7b|}\",",
+            "\treasoning=${2|False,True|},",
+            ")",
+            "$0"
         ],
-        "description": "create langchain_openai ChatOpenAI instance with open router"
+        "description": "Initialize local ChatOllama with model dropdown"
+    },
+    "init_ai (OpenRouter)": {
+        "prefix": "init_openrouter",
+        "body": [
+            "import os",
+            "from pathlib import Path",
+            "from dotenv import load_dotenv",
+            "from langchain_openai import ChatOpenAI",
+            "from pydantic import SecretStr",
+            "",
+            "load_dotenv()",
+            "BASE_DIR = Path(__file__).resolve().parent if \"__file__\" in globals() else Path.cwd()",
+            "",
+            "llm = ChatOpenAI(",
+            "\tmodel=\"${1|deepseek/deepseek-v4.1-flash-1017,openai/gpt-4o-mini,anthropic/claude-3.5-sonnet|}\",",
+            "\tapi_key=SecretStr(os.environ[\"OPENAI_API_KEY\"]),",
+            "\tbase_url=\"https://openrouter.ai/api/v1\",",
+            ")",
+            "$0"
+        ],
+        "description": "Initialize OpenRouter ChatOpenAI with model dropdown"
+    },
+    "pydantic_schema": {
+        "prefix": "pmodel",
+        "body": [
+            "from pydantic import BaseModel, Field",
+            "",
+            "class ${1:OutputSchema}(BaseModel):",
+            "\t${2:field_name}: ${3:str} = Field(description=\"${4:Description for the LLM}\")",
+            "$0"
+        ],
+        "description": "Create a Pydantic BaseModel for Structured Output"
+    },
+    "langchain_tool": {
+        "prefix": "ltool",
+        "body": [
+            "from langchain_core.tools import tool",
+            "",
+            "@tool",
+            "def ${1:tool_name}(${2:param}: ${3:str}) -> ${4:str}:",
+            "\t\"\"\"${5:Clear description of what this tool does for the LLM.}\"\"\"",
+            "\t${6:pass}",
+            "$0"
+        ],
+        "description": "Create a LangChain @tool function"
+    },
+    "langchain_agent": {
+        "prefix": "lagent",
+        "body": [
+            "from langchain.agents import create_agent",
+            "from langchain_core.messages import HumanMessage, SystemMessage",
+            "",
+            "agent = create_agent(",
+            "\tmodel=${1:llm},",
+            "\ttools=[${2}],",
+            ")",
+            "",
+            "result = agent.invoke(",
+            "\t{",
+            "\t\t\"messages\": [",
+            "\t\t\tSystemMessage(content=\"${3:You are a helpful assistant.}\"),",
+            "\t\t\tHumanMessage(content=\"${4:Your prompt here}\"),",
+            "\t\t]",
+            "\t}",
+            ")",
+            "",
+            "print(result[\"messages\"][-1].content)",
+            "$0"
+        ],
+        "description": "Create and invoke a LangChain agent"
+    },
+    "openRouter_url": {
+        "prefix": "openrouter_url",
+        "body": [
+            "${1:base_url=}\"https://openrouter.ai/api/v1\""
+        ],
+        "description": "OpenRouter Base Url"
+    },
+    "Ollama_url": {
+        "prefix": "ollama_url",
+        "body": [
+            "${1:base_url=}\"http://127.0.0.1:11434\"",
+            "${2:model}=\"qwen3.8:27b-mlx\""
+        ],
+        "description": "ollama config"
+    },
+    "deepseek": {
+        "prefix": "deepseek",
+        "body": [
+            "\"deepseek-v4.1-flash-1017\""
+        ],
+        "description": "deepseek v4.1 flash"
     }
 }
