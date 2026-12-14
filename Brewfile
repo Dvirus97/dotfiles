@@ -48,6 +48,8 @@ cask "android-platform-tools"
 cask "dorlugasigal/annotator/annotator", trusted: true
 # Allows connection to a computer remotely
 cask "anydesk"
+# Voice and text chat software
+cask "discord"
 # Collaborative team software
 cask "figma"
 # JetBrains Mono patched with Nerd Fonts developer icons
