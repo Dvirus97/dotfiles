@@ -9,22 +9,6 @@
 		}
 	},
 	{
-		"name": "Ollama",
-		"vendor": "ollama",
-		"url": "http://localhost:11434",
-		"models": [
-			{
-				"id": "qwen2.5-coder:7b",
-				"name": "Qwen 2.5 Coder 7B Ollama",
-				"url": "http://localhost:11434",
-				"toolCalling": false,
-				"vision": false,
-				"maxInputTokens": 32768,
-				"maxOutputTokens": 4096
-			}
-		]
-	},
-	{
 		"name": "LM Studio",
 		"vendor": "customoai",
 		"models": [
@@ -38,7 +22,7 @@
 				"maxOutputTokens": 16000
 			}
 		]
-	}, 
+	},
 	{
 		"name": "OpenRouter Free Router",
 		"vendor": "customoai",
@@ -56,10 +40,5 @@
 			}
 		],
 		"description": "OpenRouter Free Router - Automatic routing between free models based on task and load"
-	},
-	{
-		"name": "OpenRouter",
-		"vendor": "openrouter",
-		"apiKey": "${input:chat.lm.secret.-1770e172}"
 	}
 ]
