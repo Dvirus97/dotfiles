@@ -40,5 +40,10 @@
 			}
 		],
 		"description": "OpenRouter Free Router - Automatic routing between free models based on task and load"
+	},
+	{
+		"name": "Ollama",
+		"vendor": "ollama-models",
+		"url": "http://127.0.0.1:11434"
 	}
 ]

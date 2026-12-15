@@ -45,7 +45,7 @@
             "BASE_DIR = Path(__file__).resolve().parent if \"__file__\" in globals() else Path.cwd()",
             "",
             "llm = ChatOllama(",
-            "\tmodel=\"${1|qwen3.8:27b-mlx,qwen3.5:9b,qwen2.5-coder:7b|}\",",
+            "\tmodel=\"${1|qwen4:35b-a3b-dflash2-nvfp4,qwen3.8:27b-mlx,qwen2.5-coder:7b|}\",",
             "\treasoning=${2|False,True|},",
             ")",
             "$0"
@@ -133,7 +133,7 @@
         "prefix": "ollama_url",
         "body": [
             "${1:base_url=}\"http://127.0.0.1:11434\"",
-            "${2:model}=\"qwen3.8:27b-mlx\""
+            "${2:model}=\"${3|qwen4:35b-a3b-dflash2-nvfp4,qwen3.8:27b-mlx,qwen2.5-coder:7b|}\""
         ],
         "description": "ollama config"
     },

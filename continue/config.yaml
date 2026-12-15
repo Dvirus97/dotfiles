@@ -2,6 +2,14 @@ name: Local Config
 version: 1.0.0
 schema: v1
 models:
+    - name: Qwen4:35b-a3b
+      provider: ollama
+      model: qwen4:35b-a3b-dflash2-nvfp4
+      roles:
+          - chat
+          - edit
+          - apply
+
     # 1. Main model for chat, code edit and agent (without autocomplete)
     - name: Qwen 3.8 27B (Agent & Chat)
       provider: ollama
@@ -24,12 +32,3 @@ models:
       model: qwen2.5-coder:1.5b
       roles:
           - autocomplete
-
-    # 4. middle option for fast chat without hitting the GPU
-    - name: Qwen 3.5 9B (Fast Chat)
-      provider: ollama
-      model: qwen3.5:9b
-      roles:
-          - chat
-          - edit
-          - apply
