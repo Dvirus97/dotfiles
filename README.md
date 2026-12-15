@@ -109,9 +109,9 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh
 `zsh/ollama.zsh` provides a full local-model workflow (uses `glow` for formatted output):
 
 | Command                   | What it does                                                                                               |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------- |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `oswitch [model] [-p]`    | Switch the active main model (fzf picker when no argument); `-p` saves it permanently in `ollama.zsh`.     |
-| `oask "question"`         | Ask the active model; supports piped input (`git status                                                    | oask "..."`). |
+| `oask "question"`         | Ask the active model; supports piped input (`git status \| oask "..."`).                                   |
 | `gcm [-s]`                | Generate a Conventional Commit message from staged changes (`-s` uses `git status`) and optionally commit. |
 | `ol` / `ops`              | List installed models / show models currently loaded in RAM.                                               |
 | `ostop` / `owarm [model]` | Unload all models / preload a model into RAM with a spinner.                                               |
