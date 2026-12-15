@@ -15,7 +15,7 @@ Personal terminal configuration, shared IDE settings, local AI tooling, macOS sy
     - `notes.zsh` – Personal shell reference notes and parameter expansion cheat sheet.
 - **`install.sh`** – Automated bootstrap script that installs Homebrew, Brewfile packages, Bun, Angular CLI, symlinks (including `micro`, Continue, and `chatLanguageModels.json`), and applies `macos.sh`.
 - **`macos.sh`** – Automated macOS system preferences (key repeat, Trackpad tap-to-click & 3-finger gestures, Finder list view, Dock auto-hide, Screenshots folder, lock security).
-- **`Brewfile`** – Declarative list of CLI tools (`atuin`, `bat`, `btop`, `eza`, `fd`, `ffmpeg`, `fzf`, `gh`, `glow`, `jq`, `mas`, `micro`, `node`, `poppler`, `sevenzip`, `starship`, `uv`, `yazi`, `yt-dlp`, `zoxide`, zsh plugins), GUI casks (including `ollama-app`, `paintbrush`, `localsend`, `discord`, `github`, `harper-desktop`), `@angular/cli`, and `JetBrainsMono Nerd Font`.
+- **`Brewfile`** – Single source of truth for all Homebrew packages: CLI tools, GUI apps, zsh plugins, `@angular/cli`, and `JetBrainsMono Nerd Font`. Each entry has an explanatory comment; run `brewdump` to refresh it.
 - **`apps-no-brew.txt`** – Personal catalog of apps not managed automatically (Mac App Store apps like `Slack`, `WhatsApp`, `LinkMyMac`, plus a brainstorm list of GUI apps to consider).
 - **`docs.html`** – Interactive visual guide and setup checklist (open in browser via `dotdocs`).
 - **`ai-rules/`** – Reusable AI assistant rule files (`global.instructions.md`, `python.instructions.md`), symlinked into `~/.continue/rules`.
@@ -108,16 +108,16 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh
 
 `zsh/ollama.zsh` provides a full local-model workflow (uses `glow` for formatted output):
 
-| Command | What it does |
-| --- | --- |
-| `oswitch [model] [-p]` | Switch the active main model (fzf picker when no argument); `-p` saves it permanently in `ollama.zsh`. |
-| `oask "question"` | Ask the active model; supports piped input (`git status | oask "..."`). |
-| `gcm [-s]` | Generate a Conventional Commit message from staged changes (`-s` uses `git status`) and optionally commit. |
-| `ol` / `ops` | List installed models / show models currently loaded in RAM. |
-| `ostop` / `owarm [model]` | Unload all models / preload a model into RAM with a spinner. |
-| `odisk` | Show Ollama disk usage and free SSD space. |
-| `olog` | Tail the live Ollama server log. |
-| `ohelp` | Fuzzy-search cheat sheet of the Ollama commands. |
+| Command                   | What it does                                                                                               |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------- |
+| `oswitch [model] [-p]`    | Switch the active main model (fzf picker when no argument); `-p` saves it permanently in `ollama.zsh`.     |
+| `oask "question"`         | Ask the active model; supports piped input (`git status                                                    | oask "..."`). |
+| `gcm [-s]`                | Generate a Conventional Commit message from staged changes (`-s` uses `git status`) and optionally commit. |
+| `ol` / `ops`              | List installed models / show models currently loaded in RAM.                                               |
+| `ostop` / `owarm [model]` | Unload all models / preload a model into RAM with a spinner.                                               |
+| `odisk`                   | Show Ollama disk usage and free SSD space.                                                                 |
+| `olog`                    | Tail the live Ollama server log.                                                                           |
+| `ohelp`                   | Fuzzy-search cheat sheet of the Ollama commands.                                                           |
 
 Env vars: `OLLAMA_KEEP_ALIVE="60m"`, `OLLAMA_CONTEXT_LENGTH="16384"`. The same models feed **Continue** (`continue/config.yaml`) and the **Ollama** provider in `vscode-ide/chatLanguageModels.json`.
 
@@ -130,5 +130,8 @@ export GIT_USER_NAME="username"
 export GIT_USER_EMAIL="mail@email.com"
 
 export OPENROUTER_API_KEY="sk-or-v1-..."
+export OPENROUTER_COURSE_CODE_API_KEY="sk-or-v1-"
+export OPEN_WEATHER_MAP_API_KEY="..."
+
 
 ```
