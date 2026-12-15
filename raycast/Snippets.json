@@ -1,8 +1,10 @@
 [
-  { "name": "linkedin",       "text": "https://www.linkedin.com/in/dvir-cohen97/",  "keyword": "linkedin@" },
-  { "name": "github",         "text": "https://github.com/Dvirus97",                "keyword": "github@" },
-  { "name": "phone.ro",       "text": "0733874657",                                 "keyword": "733@" },
-  { "name": "klik gmail",     "text": "klik5456@gmail.com",                         "keyword": "klik@" },
-  { "name": "dvircoh gmail",  "text": "dvircoh97@gmail.com",                        "keyword": "dvir@" },
-  { "name": "bertaEmail",     "text": "bertafrid@gmail.com",                        "keyword": "berta@" }
+  {"name": "linkedin",      "text": "https://www.linkedin.com/in/dvir-cohen97/",  "keyword": "linkedin@"},
+  {"name": "github",        "text": "https://github.com/Dvirus97",                "keyword": "github@"},
+  {"name": "phone.ro",      "text": "0733874657",                                 "keyword": "733@"},
+  {"name": "klik@",         "text": "klik5456@gmail.com",                         "keyword": "klik@"},
+  {"name": "dvir@",         "text": "dvircoh97@gmail.com",                        "keyword": "dvir@"},
+  {"name": "bertaEmail",    "text": "bertafrid@gmail.com",                        "keyword": "berta@"},
+  {"name": "dir=\"rtl\"",   "text": "dir=\"rtl\"",                                "keyword": "dir="},
+  {"name": "e@",            "text": "dvir@e-square.io",                           "keyword": "e@"}
 ]
