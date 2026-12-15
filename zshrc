@@ -19,6 +19,7 @@ command -v atuin >/dev/null && eval "$(atuin init zsh)"
 command -v starship >/dev/null && eval "$(starship init zsh)" # style style Prompt (time, git)
 command -v fzf >/dev/null && source <(fzf --zsh) # search (ctrl + r/t)
 
+# @doc [cd] Navigate directories with Zoxide's smarter directory jumping
 if command -v zoxide >/dev/null; then
     eval "$(zoxide init zsh)"
     alias cd=z

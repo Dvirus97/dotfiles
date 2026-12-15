@@ -1,4 +1,4 @@
-# Export clean dotfiles summary to Desktop (excluding noisy/binary files)
+# @doc Export clean text dotfiles to a summary file on the Desktop
 dotexport() {
     local output="$HOME/Desktop/dotfiles-all.txt"
     local excludes=(
@@ -19,7 +19,7 @@ dotexport() {
     ) > "$output" && echo "✅ Clean export saved to $output"
 }
 
-# Sync dotfiles to GitHub from anywhere
+# @doc Commit and push dotfiles to GitHub from any directory
 dotpush() {
     local msg="${1:-Update dotfiles}"
     (
@@ -30,7 +30,7 @@ dotpush() {
     )
 }
 
-# Safely move a config file/folder to ~/dotfiles and replace it with a symlink
+# @doc Move a home config into dotfiles and replace it with a symlink
 dotadd() {
     local target="$1"
 
@@ -97,7 +97,7 @@ dotadd() {
 }
 
 
-# Start local HTTP server and copy network URL to clipboard
+# @doc Start a local HTTP server and copy its network URL
 pyshare() {
     local port=${1:-8000}
     local url="http://$(ipconfig getifaddr en0):$port"
@@ -106,7 +106,7 @@ pyshare() {
     python3 -m http.server "$port"
 }
 
-# Yazi file manager wrapper (changes directory on exit)
+# @doc Open Yazi and change to the directory selected when it exits
 y() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
     yazi "$@" --cwd-file="$tmp"
@@ -116,8 +116,7 @@ y() {
     rm -f -- "$tmp"
 }
 
-# Helper function to create symlinks
-# Creates a symlink from src (real file) to dest (only link will be there)
+# @doc Create or replace a symlink between a dotfiles source and home destination
 link_item() {
     local src="$1"
     local dest="$2"
@@ -139,4 +138,55 @@ link_item() {
 
     ln -s "$src" "$dest"
     echo "Linked $dest -> $src"
+}
+
+# Configuration tag for self-documenting dotfiles (JSDoc style)
+_DOTHELP_TAG="@doc"
+
+# @doc Search documented commands and load the selected one into the active prompt
+dothelp() {
+  local zsh_dir="${DOTFILES_DIR:-$HOME/dotfiles}/zsh"
+
+  local selected=$(python3 -c '
+import glob, os, re, sys
+
+tag = sys.argv[1]
+zsh_dir = sys.argv[2]
+
+# Matches "# @doc Description" OR "# @doc [custom_cmd] Description"
+pattern = re.compile(r"^\s*#\s*" + re.escape(tag) + r"\s+(?:\[([^\]]+)\]\s+)?(.+)$")
+cmd_pattern = re.compile(r"^\s*(?:alias\s+|function\s+)?([a-zA-Z0-9_-]+)\s*(?:=|\(\))")
+
+items = []
+for path in sorted(glob.glob(os.path.join(zsh_dir, "*.zsh"))):
+    filename = os.path.basename(path)
+    with open(path, encoding="utf-8") as f:
+        lines = f.readlines()
+    for i, line in enumerate(lines):
+        m = pattern.match(line)
+        if m and (custom_cmd or i + 1 < len(lines)):
+            custom_cmd, desc = m.group(1), m.group(2).strip()
+            if custom_cmd:
+                cmd = custom_cmd.strip()
+            else:
+                cmd_match = cmd_pattern.match(lines[i + 1])
+                cmd = cmd_match.group(1) if cmd_match else "unknown"
+            items.append((cmd, desc, filename))
+
+if not items:
+    sys.exit(0)
+
+max_cmd = max(len(x[0]) for x in items)
+max_desc = max(len(x[1]) for x in items)
+
+for cmd, desc, filename in items:
+    print(f"{cmd:<{max_cmd}}  │  {desc:<{max_desc}}  │  {filename}")
+' "$_DOTHELP_TAG" "$zsh_dir" | fzf --prompt="🔍 Dotfiles Help > " --height=45% --reverse --border --query="$*")
+
+  # If a command was selected, extract the first column and push it to the active Zsh prompt
+  if [[ -n "$selected" ]]; then
+    local cmd="${selected%% │*}"
+    cmd="${cmd%"${cmd##*[![:space:]]}"}" # trim trailing spaces
+    print -z "$cmd "
+  fi
 }

@@ -8,6 +8,7 @@ AUTOINCREMENT
 Blazor
 Brașov
 Bson
+Cheatsheet
 checkmark
 Clac
 comms
@@ -20,6 +21,7 @@ dexie
 dgram
 DISMISSABLES
 dotenv
+dothelp
 dvir
 dvirus
 eliran
@@ -64,6 +66,7 @@ nglog
 NLCC
 numpy
 nums
+ohelp
 ollama
 oopsie
 OPENROUTER

@@ -16,6 +16,8 @@ brew "ffmpeg"
 brew "fzf"
 # GitHub command-line tool
 brew "gh"
+# Render markdown on the CLI
+brew "glow"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
 # Mac App Store command-line interface
