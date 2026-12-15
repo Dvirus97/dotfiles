@@ -24,7 +24,14 @@ _run_with_spinner() {
   shift
 
   local tmp_file=$(mktemp)
-  "$@" > "$tmp_file" 2>/dev/null &
+
+  # If stdin is a terminal (no piped input), redirect from /dev/null so background job won't hang
+  if [[ -t 0 ]]; then
+    "$@" < /dev/null > "$tmp_file" 2>/dev/null &
+  else
+    "$@" > "$tmp_file" 2>/dev/null &
+  fi
+
   local pid=$!
 
   trap 'kill $pid 2>/dev/null; printf "\r\033[K" >&2; tput cnorm 2>/dev/null >&2; rm -f "$tmp_file"; return 130' INT TERM
@@ -40,4 +47,33 @@ _run_with_spinner() {
   fi
   rm -f "$tmp_file"
   return $exit_code
+}
+
+# 3. Config file helper: safely updates a KEY="value" line inside any file
+_set_config_var() {
+  local file="$1"
+  local key="$2"
+  local value="$3"
+
+  if [[ ! -f "$file" ]]; then
+    print -P "%F{red}❌ Config file not found: $file%f" >&2
+    return 1
+  fi
+
+  python3 -c '
+import re, sys
+
+path, key, new_val = sys.argv[1], sys.argv[2], sys.argv[3]
+with open(path, "r", encoding="utf-8") as f:
+    content = f.read()
+
+pattern = re.compile(r"^(" + re.escape(key) + r"=).*$", flags=re.M)
+updated, count = pattern.subn(lambda m: f"{m.group(1)}\"{new_val}\"", content, count=1)
+
+if count == 0:
+    sys.exit(1)
+
+with open(path, "w", encoding="utf-8") as f:
+    f.write(updated)
+' "$file" "$key" "$value"
 }

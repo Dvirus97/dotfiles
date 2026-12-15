@@ -5,8 +5,29 @@
 export OLLAMA_KEEP_ALIVE="60m"
 export OLLAMA_CONTEXT_LENGTH="16384"
 
-# --- Ollama Management & Helpers ---
-_OLLAMA_MAIN_MODEL="qwen3.8:27b-mlx"
+# --- Ollama Models Configuration ---
+_OLLAMA_MAIN_MODEL="qwen4:35b-a3b-dflash2-nvfp4"
+
+# Customizable list of favorite models for quick switching (oswitch)
+# private for me to remember (not in use)
+_OLLAMA_MODELS=(
+  "qwen4:35b-a3b-dflash2-nvfp4"
+  "qwen3.8:27b-mlx"
+  "qwen3.5:9b"
+  "qwen2.5-coder:7b"
+  "qwen2.5-coder:1b"
+  "gemma4:latest"
+)
+
+# Internal helper: verify the target model is installed locally before running
+_ollama_ensure_model() {
+  local target="${1:-$_OLLAMA_MAIN_MODEL}"
+  if ! ollama list 2>/dev/null | awk 'NR>1 {print $1}' | grep -Fxq "$target"; then
+    print -P "%F{red}❌ Model '$target' is not installed locally.%f" >&2
+    print -P "%F{yellow}💡 Run 'oswitch' to select an available model or 'ollama pull $target'.%f" >&2
+    return 1
+  fi
+}
 
 # Prompt to create commit message
 _GCM_PROMPT="Write a single concise Conventional Commit message (e.g., feat: ..., fix: ..., refactor: ...) for this git changes. Return ONLY the commit message without quotes, backticks, or markdown."
@@ -44,6 +65,8 @@ ostop() {
 # @doc Preload an Ollama model into RAM/GPU
 owarm() {
   local model="${1:-$_OLLAMA_MAIN_MODEL}"
+  _ollama_ensure_model "$model" || return 1
+
   _ollama_header "Warming up $model in GPU"
   _run_with_spinner "Loading model into RAM..." ollama run "$model" "" > /dev/null
   print -P "%B%F{green}🔥 $model is hot and ready in RAM!%f%b\n"
@@ -71,6 +94,8 @@ oask() {
     return 1
   fi
 
+  _ollama_ensure_model "$_OLLAMA_MAIN_MODEL" || return 1
+
   # _ollama_header "Qwen 3.8 Quick Answer"
   _ollama_header "${_OLLAMA_MAIN_MODEL} Quick Answer"
 
@@ -95,6 +120,8 @@ gcm() {
     return 1
   fi
 
+  _ollama_ensure_model "$_OLLAMA_MAIN_MODEL" || return 1
+
   _ollama_header "Generating Commit Message"
   local msg=$(echo "$context" | _run_with_spinner "Analyzing changes..." ollama run "$_OLLAMA_MAIN_MODEL" --hidethinking "$_GCM_PROMPT" | tr -d '\r')
 
@@ -118,6 +145,67 @@ gcm() {
 
 # @doc Display a cheatsheet of custom and built-in Ollama commands
 alias ohelp='dothelp ollama.zsh'
+
+# @doc Switch active main model (use '-p' or '--permanent' to save as default in file)
+oswitch() {
+  local permanent=false
+  local target=""
+
+  for arg in "$@"; do
+    if [[ "$arg" == "-p" || "$arg" == "--permanent" ]]; then
+      permanent=true
+    else
+      target="$arg"
+    fi
+  done
+
+  local installed=("${(@f)$(ollama list 2>/dev/null | awk 'NR>1 {print $1}')}")
+
+  if [[ -z "${installed[1]}" ]]; then
+    print -P "%F{yellow}⚠️  No installed models found. Run 'ollama pull <model>' first.%f"
+    return 1
+  fi
+
+  if [[ -z "$target" ]]; then
+    target=$(printf "%s\n" "${installed[@]}" | fzf --prompt="🦙 Switch Model (Current: $_OLLAMA_MAIN_MODEL) > " --height=40% --reverse --border)
+  else
+    local found=""
+    for m in "${installed[@]}"; do
+      if [[ "$m" == *"$target"* ]]; then
+        found="$m"
+        break
+      fi
+    done
+
+    if [[ -z "$found" ]]; then
+      print -P "%F{red}❌ Model matching '$target' is not installed.%f"
+      return 1
+    fi
+    target="$found"
+  fi
+
+  [[ -z "$target" ]] && return 0
+
+  _OLLAMA_MAIN_MODEL="$target"
+  print -P "🔄 Switched active model to: %B%F{green}$_OLLAMA_MAIN_MODEL%f%b"
+
+  if [[ "$permanent" == true ]]; then
+    local ollama_file="${DOTFILES_DIR:-$HOME/dotfiles}/zsh/ollama.zsh"
+    if _set_config_var "$ollama_file" "_OLLAMA_MAIN_MODEL" "$_OLLAMA_MAIN_MODEL"; then
+      print -P "💾 Saved %B%F{cyan}$_OLLAMA_MAIN_MODEL%f%b as permanent default in %Bollama.zsh%b"
+    fi
+  fi
+
+  local key
+  read -k 1 "key?Unload old models & warm up $_OLLAMA_MAIN_MODEL now? [y/N] "
+  echo ""
+  if [[ "$key" == [yYט] ]]; then
+    ostop
+    owarm "$_OLLAMA_MAIN_MODEL"
+  fi
+}
+
+
 
 # @doc [ollama show <model>] Inspect model architecture, parameters, and template
 # @doc [ollama rm <model>] Delete a model from disk
