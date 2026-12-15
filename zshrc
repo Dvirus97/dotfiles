@@ -7,6 +7,7 @@ export PATH="$HOME/.bun/bin:$PATH"
 export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"
 export PATH="$PATH:$HOME/.lmstudio/bin"
+typeset -U path # Prevent duplicate entries in $PATH when reloading zshrc
 
 # ===== History =====
 HISTSIZE=10000              # how many commands to save to the current session
