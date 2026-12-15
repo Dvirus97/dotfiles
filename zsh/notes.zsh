@@ -6,7 +6,7 @@
 # -p = print without paging, -n = line numbers, -A = non-printable chars, -P = header, -H = syntax highlight
 
 # show path content in terminal:
-# echo $PATH | tr ':' '\n'
+# @doc [echo $PATH | tr ':' '\n'] Print the content of PATH object
 
 #   # add folders to path
 #   # echo = print , >> = add to file (no override), '' = create str not command 
@@ -39,12 +39,12 @@
 # +x = add execute permission.
 # -x = remove execute permission.
 
-# pwd = print working directory. (current folder path)
+# @doc [pwd] (cwd) print working directory 
 # cd = change directory
 # ls = list directory contents
 # cp = copy files
 # mkdir = make directory
-# touch = create empty file
+# @doc [touch ""] create empty file
 # cat = concatenate files and print on the standard output
 # less = display file contents one page at a time
 # grep = search text or search file for lines that match a regular expression

@@ -164,7 +164,7 @@ for path in sorted(glob.glob(os.path.join(zsh_dir, "*.zsh"))):
         lines = f.readlines()
     for i, line in enumerate(lines):
         m = pattern.match(line)
-        if m and (custom_cmd or i + 1 < len(lines)):
+        if m and (m.group(1) or i + 1 < len(lines)):
             custom_cmd, desc = m.group(1), m.group(2).strip()
             if custom_cmd:
                 cmd = custom_cmd.strip()
