@@ -3,6 +3,7 @@ aggr
 APPROV
 appsettings
 autoexpand
+autofetch
 AUTOINCREMENT
 Blazor
 Brașov
@@ -29,9 +30,11 @@ exel
 frid
 getenv
 getifaddr
+Ghostty
 gleap
 glglz
 Herzeliya
+hidethinking
 Holon
 hono
 Horz
@@ -51,6 +54,7 @@ liveshare
 lmstudio
 logng
 matplotlib
+Menlo
 mypy
 neho
 nestjs

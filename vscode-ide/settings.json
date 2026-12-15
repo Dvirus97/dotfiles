@@ -20,6 +20,8 @@
     "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
     "terminal.integrated.defaultProfile.windows": "Git Bash",
     "terminal.external.osxExec": "Ghostty.app",
+    "terminal.integrated.fontSize": 20,
+    "terminal.integrated.mouseWheelZoom": true,
     // ==========================================
     // 2. Editor Behavior & Visuals
     // ==========================================
