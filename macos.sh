@@ -121,4 +121,18 @@ for app in "Dock" "Finder" "SystemUIServer"; do
     killall "${app}" &> /dev/null || true
 done
 
+echo ""
 echo "✅ macOS preferences applied! (Log out or restart for keyboard changes to take full effect)."
+echo ""
+echo "⚠️  Manual Step Remaining — Modifier Keys (System Settings -> Keyboard -> Keyboard Shortcuts -> Modifier Keys):"
+echo "   1. Apple Internal Keyboard / Trackpad:"
+echo "      • Control (^)  -> Globe (🌐)"
+echo "      • Option (⌥)   -> Control (^)"
+echo "      • Command (⌘)  -> Option (⌥)"
+echo "      • Globe (🌐)   -> Command (⌘)"
+echo ""
+echo "   2. Logitech MX Keys S:"
+echo "      • Control (^)  -> Command (⌘)"
+echo "      • Option (⌥)   -> Control (^)"
+echo "      • Command (⌘)  -> Option (⌥)"
+echo ""

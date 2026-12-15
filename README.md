@@ -1,30 +1,37 @@
 # Mac Dotfiles & Setup
 
-Personal terminal configuration, shared IDE settings, macOS system preferences, aliases, and automated setup script for a new macOS machine.
+Personal terminal configuration, shared IDE settings, local AI tooling, macOS system preferences, aliases, and an automated setup script for a new macOS machine.
 
 ## Repository Structure
 
-- **`zshrc`** – Core Zsh configuration, PATH exports, tool initializations, and plugins.
+- **`zshrc`** – Core Zsh configuration: PATH exports (deduped with `typeset -U path`), history settings, tool initialization (`atuin`, `starship`, `fzf`, `zoxide`), Homebrew plugins, and sourcing of the modular `zsh/` files.
 - **`zsh/`** – Modular Zsh configuration files loaded by `zshrc`:
-    - `aliases.zsh` – Terminal shortcuts (`eza`, `bat`, `python`, `cursor`, `claude-free`, `dotdocs`).
-    - `functions.zsh` – Custom helper functions (`dotpush`, `dotadd`, `dotexport`, `pyshare`, `y`).
+    - `aliases.zsh` – Terminal shortcuts (`eza`, `bat`, `python`, `code`/`vscode`/`cursor`, `uvinit`, `fixnb`, `brewdump`, `dotdocs`).
+    - `functions.zsh` – Helper functions (`dotpush`, `dotadd`, `dotexport`, `pyshare`, `y`, `link_item`, `dothelp`).
+    - `helpers.zsh` – Low-level helpers (`_spinner`, `_run_with_spinner`, `_set_config_var`) used by the Ollama tools.
+    - `homebrew.zsh` – `@doc` cheat sheet of common `brew` commands for `dothelp`.
+    - `ollama.zsh` – Local AI toolkit: env vars, `oswitch`, `oask`, `gcm`, `ostop`, `owarm`, `odisk`, `ol`/`ops`/`olog`/`ohelp`.
     - `selection.zsh` – Standard macOS `Shift+Arrow` text selection and multi-step `Cmd+Z` / `Cmd+Shift+Z` Undo/Redo.
     - `notes.zsh` – Personal shell reference notes and parameter expansion cheat sheet.
-
-* **`install.sh`** – Automated bootstrap script that installs Homebrew, Brewfile packages, Bun, Angular CLI, symlinks, and applies `macos.sh`.
-* **`macos.sh`** – Automated macOS system preferences (fast key repeat, Trackpad tap-to-click & 3-finger swipe, Finder list view, Dock auto-hide, Screenshots folder).
-* **`Brewfile`** – Declarative list of CLI tools (`brew`), GUI apps (`cask`), and `JetBrainsMono Nerd Font`.
-* **`docs.html`** – Interactive visual guide and setup checklist (open in browser via `dotdocs`).
-* **`config/`** – Global CLI & terminal tool configurations:
+- **`install.sh`** – Automated bootstrap script that installs Homebrew, Brewfile packages, Bun, Angular CLI, symlinks (including `micro`, Continue, and `chatLanguageModels.json`), and applies `macos.sh`.
+- **`macos.sh`** – Automated macOS system preferences (key repeat, Trackpad tap-to-click & 3-finger gestures, Finder list view, Dock auto-hide, Screenshots folder, lock security).
+- **`Brewfile`** – Declarative list of CLI tools (`atuin`, `bat`, `btop`, `eza`, `fd`, `ffmpeg`, `fzf`, `gh`, `glow`, `jq`, `mas`, `micro`, `node`, `poppler`, `sevenzip`, `starship`, `uv`, `yazi`, `yt-dlp`, `zoxide`, zsh plugins), GUI casks (including `ollama-app`, `paintbrush`, `localsend`, `discord`, `github`, `harper-desktop`), `@angular/cli`, and `JetBrainsMono Nerd Font`.
+- **`apps-no-brew.txt`** – Personal catalog of apps not managed automatically (Mac App Store apps like `Slack`, `WhatsApp`, `LinkMyMac`, plus a brainstorm list of GUI apps to consider).
+- **`docs.html`** – Interactive visual guide and setup checklist (open in browser via `dotdocs`).
+- **`ai-rules/`** – Reusable AI assistant rule files (`global.instructions.md`, `python.instructions.md`), symlinked into `~/.continue/rules`.
+- **`continue/`** – [Continue](https://continue.dev) configuration (`config.yaml`) with local Ollama models: main chat/edit model plus fast models for tab autocomplete.
+- **`config/`** – Global CLI & terminal tool configurations:
     - `starship.toml` – Prompt styling and theme configuration for Starship.
     - `ruff/ruff.toml` – Global Python linter and formatter rules for Ruff.
-    - `yazi/` – Yazi terminal file manager keybindings (`keymap.toml`).
-    - `ghostty/` – Ghostty terminal configuration (`config.ghostty`).
-* **`raycast/`** – Raycast exported settings (`.rayconfig`), installed extensions list (`extensions.txt`), `Snippets.json`, and `romanian-snippets.json`.
-* **`raycast-scripts/`** – Custom Bash/AppleScript commands for Raycast (`first-monitor.sh`, `radio.sh`, `setdisplaybrightness.sh`, `volume-up-small.sh`, `volume-down-small.sh`).
-* **`vscode-ide/`** – Unified configuration shared across **VS Code**, **VS Code Insiders**, and **Cursor**:
+    - `yazi/keymap.toml` – Yazi terminal file manager keybindings (`e`/`E` open in VS Code Insiders, `o` reveals in Finder).
+    - `ghostty/config.ghostty` – Ghostty terminal configuration (maps `Cmd`/`Option` shortcuts to editor-style escape sequences).
+    - `micro/` – `micro` editor bindings (multi-step Undo/Redo via `\x1b[201~` / `\x1b[202~`).
+- **`raycast/`** – Raycast exported settings (`.rayconfig`), installed extensions list (`extensions.txt`), `Snippets.json`, and `romanian-snippets.json`.
+- **`raycast-scripts/`** – Custom Bash/AppleScript commands for Raycast (`first-monitor.sh`, `radio.sh`, `setdisplaybrightness.sh`, `volume-up-small.sh`, `volume-down-small.sh`).
+- **`vscode-ide/`** – Unified configuration shared across **VS Code**, **VS Code Insiders**, and **Cursor**:
     - `settings.json` – Global editor settings, formatters, and language preferences.
     - `keybindings.json` – Custom keyboard shortcuts.
+    - `chatLanguageModels.json` – Chat model providers (Copilot, LM Studio, OpenRouter Free Router, Ollama), symlinked to VS Code & Insiders.
     - `snippets/` – Shared code snippets (`consoleLog`, `python`, `singelton`, `typescriptreact`).
     - `cspell-words.txt` – Personal spell-checker dictionary.
     - `extensions/` – Curated extension lists (`extensions-common.txt`, `extensions-vscode.txt`, `extensions-cursor.txt`).
@@ -82,16 +89,37 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh
     ```
 
 6. **Log Out / Restart:** Log out or restart macOS so keyboard repeat and Trackpad settings take full effect.
+7. **Remap Modifier Keys (Manual — Bottom-Row Keys):** Open **System Settings -> Keyboard -> Keyboard Shortcuts -> Modifier Keys** and remap per device:
+    - **Apple Internal Keyboard / Trackpad:** `Control (^)` -> `Globe (🌐)`, `Option (⌥)` -> `Control (^)`, `Command (⌘)` -> `Option (⌥)`, `Globe (🌐)` -> `Command (⌘)`.
+    - **Logitech MX Keys S:** `Control (^)` -> `Command (⌘)`, `Option (⌥)` -> `Control (^)`, `Command (⌘)` -> `Option (⌥)`.
 
 ---
 
 ## Daily Usage & Maintenance
 
 - **Open Interactive Docs:** Run `dotdocs` to open the visual guide in your browser.
+- **Search Commands:** Run `dothelp <term>` to fuzzy-search every `@doc`-documented command (aliases, functions, `brew`, `ollama`) and load the selection into the prompt.
 - **Add New Configs:** Run `dotadd <path-to-file-or-folder>` (then copy the printed `link_item` line into `install.sh`).
-- **Update Brewfile:** Run `brewdump` to save newly installed Homebrew packages without VS Code extensions.
+- **Update Brewfile:** Run `brewdump` to save newly installed Homebrew packages without VS Code extensions or Mac App Store apps.
 - **Sync to GitHub:** Run `dotpush "Commit message"` from anywhere.
 - **Pull Updates on Another Mac:** Run `cd ~/dotfiles && git pull`.
+
+## Local AI Tools (Ollama)
+
+`zsh/ollama.zsh` provides a full local-model workflow (uses `glow` for formatted output):
+
+| Command | What it does |
+| --- | --- |
+| `oswitch [model] [-p]` | Switch the active main model (fzf picker when no argument); `-p` saves it permanently in `ollama.zsh`. |
+| `oask "question"` | Ask the active model; supports piped input (`git status | oask "..."`). |
+| `gcm [-s]` | Generate a Conventional Commit message from staged changes (`-s` uses `git status`) and optionally commit. |
+| `ol` / `ops` | List installed models / show models currently loaded in RAM. |
+| `ostop` / `owarm [model]` | Unload all models / preload a model into RAM with a spinner. |
+| `odisk` | Show Ollama disk usage and free SSD space. |
+| `olog` | Tail the live Ollama server log. |
+| `ohelp` | Fuzzy-search cheat sheet of the Ollama commands. |
+
+Env vars: `OLLAMA_KEEP_ALIVE="60m"`, `OLLAMA_CONTEXT_LENGTH="16384"`. The same models feed **Continue** (`continue/config.yaml`) and the **Ollama** provider in `vscode-ide/chatLanguageModels.json`.
 
 ## ~/.private Example
 
