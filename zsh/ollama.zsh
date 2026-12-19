@@ -5,6 +5,11 @@
 export OLLAMA_KEEP_ALIVE="60m"
 export OLLAMA_CONTEXT_LENGTH="16384"
 
+# route Claude Code to local Ollama server
+export ANTHROPIC_BASE_URL="http://localhost:11434"
+export ANTHROPIC_AUTH_TOKEN="ollama"
+export ANTHROPIC_MODEL="qwen4:35b-a3b-dflash2-nvfp4"
+
 # --- Ollama Models Configuration ---
 _OLLAMA_MAIN_MODEL="qwen4:35b-a3b-dflash2-nvfp4"
 
