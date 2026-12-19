@@ -18,6 +18,7 @@ Dani
 deepseek
 delimeter
 dexie
+dflash
 dgram
 DISMISSABLES
 dotenv
@@ -55,6 +56,7 @@ litellm
 liveshare
 lmstudio
 logng
+maint
 matplotlib
 Menlo
 mypy
@@ -66,6 +68,7 @@ nglog
 NLCC
 numpy
 nums
+nvfp
 ohelp
 ollama
 oopsie
@@ -77,8 +80,10 @@ playpause
 popovertarget
 presign
 PRFIX
+proba
 pycache
 pydantic
+pyproject
 pytest
 qwen
 Rehovot
@@ -102,6 +107,7 @@ uomca
 Upsert
 vanila
 venv
+vhigh
 volumedown
 volumeup
 waitlist

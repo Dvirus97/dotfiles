@@ -37,6 +37,7 @@
     "init_ai (Local Ollama)": {
         "prefix": "init_ollama",
         "body": [
+            "###########################",
             "from pathlib import Path",
             "from dotenv import load_dotenv",
             "from langchain_ollama import ChatOllama",
@@ -48,6 +49,7 @@
             "\tmodel=\"${1|qwen4:35b-a3b-dflash2-nvfp4,qwen3.8:27b-mlx,qwen2.5-coder:7b|}\",",
             "\treasoning=${2|False,True|},",
             ")",
+            "###########################",
             "$0"
         ],
         "description": "Initialize local ChatOllama with model dropdown"
@@ -55,6 +57,7 @@
     "init_ai (OpenRouter)": {
         "prefix": "init_openrouter",
         "body": [
+            "###########################",
             "import os",
             "from pathlib import Path",
             "from dotenv import load_dotenv",
@@ -65,10 +68,11 @@
             "BASE_DIR = Path(__file__).resolve().parent if \"__file__\" in globals() else Path.cwd()",
             "",
             "llm = ChatOpenAI(",
-            "\tmodel=\"${1|deepseek/deepseek-v4.1-flash-1017,openai/gpt-4o-mini,anthropic/claude-3.5-sonnet|}\",",
+            "\tmodel=\"${1|deepseek/deepseek-v4.1-flash-1214,openai/gpt-4o-mini,anthropic/claude-3.5-sonnet|}\",",
             "\tapi_key=SecretStr(os.environ[\"OPENAI_API_KEY\"]),",
             "\tbase_url=\"https://openrouter.ai/api/v1\",",
             ")",
+            "###########################",
             "$0"
         ],
         "description": "Initialize OpenRouter ChatOpenAI with model dropdown"
@@ -140,8 +144,16 @@
     "deepseek": {
         "prefix": "deepseek",
         "body": [
-            "\"deepseek-v4.1-flash-1017\""
+            "\"deepseek-v4.1-flash-1214\""
         ],
         "description": "deepseek v4.1 flash"
+    },
+    "ruff format ignore": {
+        "prefix": "ruff_format",
+        "body": [
+            "# fmt: off",
+            "# fmt: on"
+        ],
+        "description": "Ruff format ignore"
     }
 }

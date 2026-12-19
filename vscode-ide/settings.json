@@ -20,7 +20,7 @@
     "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
     "terminal.integrated.defaultProfile.windows": "Git Bash",
     "terminal.external.osxExec": "Ghostty.app",
-    "terminal.integrated.fontSize": 20,
+    "terminal.integrated.fontSize": 14,
     "terminal.integrated.mouseWheelZoom": true,
     // ==========================================
     // 2. Editor Behavior & Visuals
@@ -322,7 +322,10 @@
         "npx ng": true,
         "echo": true,
         "cd": true,
-        "print": true
+        "print": true,
+        "uv": true,
+        "uvx": true,
+        "/Users/dvirus/Documents/Ai_enginer/.venv/bin/python": true
     },
     "chat.instructionsFilesLocations": {
         "~/dotfiles/ai-rules": true
@@ -349,6 +352,22 @@
             "approveResponse": false
         },
         "https://openrouter.ai": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://consent.google.com": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://www.google.com": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://code.visualstudio.com": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://github.com": {
             "approveRequest": true,
             "approveResponse": false
         }
