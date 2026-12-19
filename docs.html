@@ -366,8 +366,7 @@
             <li><code>vscode-ide/</code> — הגדרות, קיצורי מקלדת, סניפטים, מילון ורשימת תוספים משותפים ל-VS Code,
               Insiders ו-Cursor, כולל <code>chatLanguageModels.json</code> (ספקי מודלים: Copilot, LM Studio, OpenRouter Free Router,
               OpenRouter, Ollama).</li>
-            <li><code>raycast/</code> — קובץ גיבוי מלא (<code>.rayconfig</code>), רשימת תוספים וסניפטים (כולל רומנית).
-            </li>
+            <li><code>raycast/</code> — קובץ גיבוי מלא (<code>.rayconfig</code>) וסניפטים (כולל רומנית).</li>
             <li><code>raycast-scripts/</code> — סקריפטי אוטומציה אישיים (Fire TV, רדיו גלגלצ, בהירות וווליום).</li>
           </ul>
         </div>
@@ -402,7 +401,29 @@
         <div class="checklist-item" data-step="2">
           <input type="checkbox" onchange="updateProgress()" />
           <div class="checklist-body">
-            <span class="badge badge-auto">אוטומטי — שלב 2</span> <strong>שכפול הריפו והרצת install.sh</strong>
+            <span class="badge badge-manual">ידני — שלב 2</span> <strong>יצירת <code>~/.private</code> (סודות)</strong>
+            <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">
+              לפני <code>install.sh</code> — אחרת <code>install.sh</code> ישאל Git זהות בטרמינל.
+              מפתחות API חייבים כאן, ולעולם לא בריפו.
+            </p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+              <pre><code>cat &gt; ~/.private &lt;&lt;'EOF'
+export GIT_USER_NAME="username"
+export GIT_USER_EMAIL="mail@email.com"
+export OPENROUTER_API_KEY="sk-or-v1-..."
+export OPENROUTER_COURSE_CODE_API_KEY="sk-or-v1-"
+export OPEN_WEATHER_MAP_API_KEY="..."
+EOF
+chmod 600 ~/.private</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-step="3">
+          <input type="checkbox" onchange="updateProgress()" />
+          <div class="checklist-body">
+            <span class="badge badge-auto">אוטומטי — שלב 3</span> <strong>שכפול הריפו והרצת install.sh</strong>
             <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">מתקין Homebrew, את כל
               ה-<code>Brewfile</code>, את Bun, את Angular CLI, יוצר Symlinks ומגדיר את <code>macos.sh</code>:</p>
             <div class="code-wrap">
@@ -413,10 +434,10 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh</code></pre>
           </div>
         </div>
 
-        <div class="checklist-item" data-step="3">
+        <div class="checklist-item" data-step="4">
           <input type="checkbox" onchange="updateProgress()" />
           <div class="checklist-body">
-            <span class="badge badge-manual">ידני — שלב 3</span> <strong>התחברות ל-GitHub CLI</strong>
+            <span class="badge badge-manual">ידני — שלב 4</span> <strong>התחברות ל-GitHub CLI</strong>
             <div class="code-wrap">
               <button class="copy-btn" onclick="copyCode(this)">העתק</button>
               <pre><code>gh auth login</code></pre>
@@ -424,10 +445,10 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh</code></pre>
           </div>
         </div>
 
-        <div class="checklist-item" data-step="4">
+        <div class="checklist-item" data-step="5">
           <input type="checkbox" onchange="updateProgress()" />
           <div class="checklist-body">
-            <span class="badge badge-manual">ידני — שלב 4</span> <strong>התקנת תוכנות GUI נוספות (אופציונלי)</strong>
+            <span class="badge badge-manual">ידני — שלב 5</span> <strong>התקנת תוכנות GUI נוספות (אופציונלי)</strong>
             <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">תוכנות שלא נמצאות ב-Brewfile הראשי
               (ובנוסף התקן ידנית את Antigravity):</p>
             <div class="code-wrap">
@@ -437,27 +458,67 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh</code></pre>
           </div>
         </div>
 
-        <div class="checklist-item" data-step="5">
+        <div class="checklist-item" data-step="6">
           <input type="checkbox" onchange="updateProgress()" />
           <div class="checklist-body">
-            <span class="badge badge-manual">ידני — שלב 5</span> <strong>שחזור הגדרות, תוספים וסניפטים
+            <span class="badge badge-manual">ידני — שלב 6</span> <strong>אפליקציות מ-App Store
+              (<code>mas</code>)</strong>
+            <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">
+              התחבר קודם לחשבון App Store  ב-App Store.app.
+              <code>get</code> רשום את האפליקציה בחשבון
+              ודורש הרשאת admin, <code>install</code> פשוט מוריד אותה:
+            </p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+              <pre><code>mas get 6755784154 803453959 310633997   # LinkMyMac, Slack, WhatsApp
+mas install 6755784154 803453959 310633997</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-step="7">
+          <input type="checkbox" onchange="updateProgress()" />
+          <div class="checklist-body">
+            <span class="badge badge-manual">ידני — שלב 7</span> <strong>הורדת מודלי Ollama</strong>
+            <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">
+              הקונפיגורציות (Continue, IDEs, <code>ollama.zsh</code>) מצביעות על מודלים שלא מותקנים אוטומטית.
+              ללא השלב הזה <code>oswitch</code>/<code>oask</code>/<code>gcm</code> לא יעבדו:
+            </p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+              <pre><code>ollama pull qwen4:35b-a3b-dflash2-nvfp4
+ollama pull qwen3.8:27b-mlx
+ollama pull qwen2.5-coder:7b
+ollama pull qwen2.5-coder:1.5b</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-step="8">
+          <input type="checkbox" onchange="updateProgress()" />
+          <div class="checklist-body">
+            <span class="badge badge-manual">ידני — שלב 8</span> <strong>שחזור הגדרות, תוספים וסניפטים
               ב-Raycast</strong>
             <ul class="clean-list" style="font-size:0.92rem; margin-top:0.25rem;">
               <li>פתח Raycast &larr; הרץ <code>Import Settings &amp; Data</code> &larr; בחר את קובץ
-                ה-<code>.rayconfig</code> מתוך <code>~/dotfiles/raycast/</code>.</li>
+                ה-<code>.rayconfig</code> האחרון מתוך <code>~/dotfiles/raycast/</code>.</li>
               <li>הרץ <code>Import Snippets</code> וייבא את <code>Snippets.json</code> ואת
                 <code>romanian-snippets.json</code>.
               </li>
               <li>ודא שהתיקייה <code>~/raycast-scripts</code> מוגדרת תחת <strong>Extensions &larr; Script
-                  Commands</strong>.</li>
+                  Commands</strong>.
+              </li>
+              <li>אפשר הרשאת <strong>Accessibility</strong> ל-Raycast
+                (<code>System Settings &rarr; Privacy &amp; Security &rarr; Accessibility</code>) — דרוש לסקריפטים
+                (ווליום, בהירות).</li>
             </ul>
           </div>
         </div>
 
-        <div class="checklist-item" data-step="6">
+        <div class="checklist-item" data-step="9">
           <input type="checkbox" onchange="updateProgress()" />
           <div class="checklist-body">
-            <span class="badge badge-manual">ידני — שלב 6</span> <strong>התקנת תוספים לעורכי הקוד (VS Code / Insiders /
+            <span class="badge badge-manual">ידני — שלב 9</span> <strong>התקנת תוספים לעורכי הקוד (VS Code / Insiders /
               Cursor)</strong>
             <div class="code-wrap">
               <button class="copy-btn" onclick="copyCode(this)">העתק</button>
@@ -473,19 +534,19 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
           </div>
         </div>
 
-        <div class="checklist-item" data-step="7">
+        <div class="checklist-item" data-step="10">
           <input type="checkbox" onchange="updateProgress()" />
           <div class="checklist-body">
-            <span class="badge badge-manual">ידני — שלב 7</span> <strong>יציאה מהמשתמש (Log Out) או הפעלה מחדש</strong>
+            <span class="badge badge-manual">ידני — שלב 10</span> <strong>יציאה מהמשתמש (Log Out) או הפעלה מחדש</strong>
             <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">נדרש כדי שמהירות החזרה של המקלדת
               והגדרות ה-Trackpad ייכנסו לתוקף מלא.</p>
           </div>
         </div>
 
-        <div class="checklist-item" data-step="8">
+        <div class="checklist-item" data-step="11">
           <input type="checkbox" onchange="updateProgress()" />
           <div class="checklist-body">
-            <span class="badge badge-manual">ידני — שלב 8</span> <strong>התאמת מקשי מודיפיקטור (Modifier Keys) — שורה
+            <span class="badge badge-manual">ידני — שלב 11</span> <strong>התאמת מקשי מודיפיקטור (Modifier Keys) — שורה
               תחתונה</strong>
             <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">פתח
               <code>System Settings &larr; Keyboard &larr; Keyboard Shortcuts &larr; Modifier Keys</code> והתאם לכל
@@ -565,7 +626,7 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
               עבודה (Spaces), והפעלת <code>App Exposé</code> בהחלקה למטה ב-3 אצבעות.</li>
             <li><strong>מקשי מודיפיקטור (ידני):</strong> המקלדת הפנימית ואת <code>Logitech MX Keys S</code> מקצים מחדש
               ידנית דרך <code>Modifier Keys</code> (למשל <code>Option &rarr; Control</code>). ההנחיות מודפסות בסוף
-              <code>macos.sh</code> — מוצג גם כשלב 8 ב-Checklist.
+              <code>macos.sh</code> — מוצג גם כשלב 11 ב-Checklist.
             </li>
           </ul>
         </div>
@@ -613,6 +674,10 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
               <td>מייצא את כל תוכנות ה-Brew ל-<code>Brewfile</code> תוך התעלמות מתוספי VS Code.</td>
             </tr>
             <tr>
+              <td><code>vscextdump</code></td>
+              <td>מייצא את כל תוספי VS Code Insiders המותקנים לקובץ <code>extensions-insiders.txt</code> ומבצע diff מול הרשימה המשותפת.</td>
+            </tr>
+            <tr>
               <td><code>dotdocs</code></td>
               <td>פותח את קובץ הדוקומנטציה האינטראקטיבי הזה בדפדפן.</td>
             </tr>
@@ -631,7 +696,8 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
             </tr>
             <tr>
               <td><code>dotexport</code></td>
-              <td>מייצא את כל קובצי הקונפיגורציה והסקריפטים לקובץ טקסט נקי בשולחן העבודה (ללא קבצים בינאריים או ארוכים).
+              <td>מייצא את כל קובצי הקונפיגורציה והסקריפטים לקובץ טקסט נקי בשולחן העבודה (מדלג על קבצי בינאריים,
+                גיבויי Raycast, buffers של micro והרשימות שנוצרות אוטומטית).
               </td>
             </tr>
 
@@ -782,8 +848,9 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
             </li>
             <li><strong>Start Radio (<code>radio.sh</code>):</strong> פותח או סוגר את אפליקציית הרדיו
               (<code>glglz</code>) ומתאים את עוצמת השמע אוטומטית (15% / 20%).</li>
-            <li><strong>Set Max Brightness (<code>setdisplaybrightness.sh</code>):</strong> מריץ את קיצור הדרך של אפל
-              להעלאת בהירות למקסימום.</li>
+            <li><strong>Set Max Brightness (<code>setdisplaybrightness.sh</code>):</strong> מעלה את הבהירות למקסימום
+              בעזרת מחזור מקש בהירות-למעלה (key code 144) — ללא תלות ב-Shortcuts app.
+              דורש הרשאת Accessibility ל-Raycast.</li>
             <li><strong>Volume Up / Down Small:</strong> מעלה או מוריד את הווליום ב-1% בדיוק עדין.</li>
           </ul>
         </div>
@@ -801,18 +868,24 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
             בלי להכניס תוספי VS Code.
           </li>
           <li>
-            <strong>2. הוספת קובץ קונפיגורציה חדש לריפו:</strong><br />
+            <strong>2. סנכרון תוספי VS Code:</strong><br />
+            התקנת תוסף חדש ידנית ב-Insiders? הרץ <code>vscextdump</code> — הוא כותב את כל התוספים המותקנים
+            לקובץ <code>~/dotfiles/vscode-ide/extensions/extensions-insiders.txt</code> ומריץ diff מול
+            <code>extensions-common.txt</code>. אח"כ עבור על ה-diff ומעביר ידנית את התוספים החדשים לרשימות המתאימות.
+          </li>
+          <li>
+            <strong>3. הוספת קובץ קונפיגורציה חדש לריפו:</strong><br />
             הרץ <code>dotadd ~/.config/some-app</code> &larr; העתק את שורת ה-<code>link_item</code> שתודפס בטרמינל והדבק
             אותה לתוך <code>install.sh</code>.
           </li>
           <li>
-            <strong>3. עדכון גיבוי Raycast:</strong><br />
-            הרץ ב-Raycast את <code>Export Settings &amp; Data</code> ואת <code>Export Snippets</code>, שמור על הקבצים
-            הקיימים
-            ב-<code>~/dotfiles/raycast/</code>, והרץ <code>dotpush</code>.
+            <strong>4. עדכון גיבוי Raycast:</strong><br />
+            הרץ ב-Raycast את <code>Export Settings &amp; Data</code> ואת <code>Export Snippets</code>,
+            מחק את קובצי ה-<code>.rayconfig</code> הישנים ב-<code>~/dotfiles/raycast/</code> (משאירים תמיד רק את האחרון),
+            והרץ <code>dotpush</code>.
           </li>
           <li>
-            <strong>4. גיבוי ושמירה ל-GitHub:</strong><br />
+            <strong>5. גיבוי ושמירה ל-GitHub:</strong><br />
             פשוט הרץ מכל מקום בטרמינל: <code>dotpush "תיאור השינוי"</code>.
           </li>
         </ul>

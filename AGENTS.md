@@ -53,13 +53,14 @@
     - `cursor` -> `cursor --classic`
     - `fixnb` -> Strips accidental executable permissions (`chmod -x`) from `.py` and `.ipynb` files
     - `brewdump` -> `brew bundle dump --file=~/dotfiles/Brewfile --force --no-vscode --no-mas`
+    - `vscextdump` -> dumps installed VS Code Insiders extensions to `vscode-ide/extensions/extensions-insiders.txt` and diffs against the common list
     - `dotdocs` -> `open ~/dotfiles/docs.html`
     - `dh` -> Shortcut for `dothelp`
 2. **`zsh/functions.zsh`**:
     - `dotpush "msg"` -> Stages, commits, and pushes `~/dotfiles` to GitHub from any directory.
     - `dotadd <path>` -> Safely moves a file/folder from `$HOME` into `~/dotfiles`, creates a symlink back, and prints the exact `link_item` line to add to `install.sh`.
     - `link_item <src> <dest>` -> Creates/replaces a symlink; backs up existing real files to `.backup` first (used by `install.sh` and `dotadd`).
-    - `dotexport` -> Exports all clean text configs/scripts from `~/dotfiles` into `~/Desktop/dotfiles-all.txt` using an `excludes` array (skips dotfiles, `*.rayconfig`, `docs.html`, `cspell-words.txt`, `raycast/extensions.txt`).
+    - `dotexport` -> Exports all clean text configs/scripts from `~/dotfiles` into `~/Desktop/dotfiles-all.txt` using an `excludes` array (skips dotfiles, `*.rayconfig`, `docs.html`, `cspell-words.txt`, `config/micro/buffers`, `config/micro/backups`, `extensions-insiders.txt`).
     - `pyshare [port]` -> Starts `python3 -m http.server` and copies the local LAN URL (`en0`) to clipboard.
     - `y` -> Yazi wrapper that changes the shell's working directory on exit (`q`).
     - `dothelp [term]` -> Fuzzy-searches (fzf) all `# @doc`-tagged commands across `zsh/*.zsh` and pushes the selected command into the prompt.
@@ -120,7 +121,7 @@ Maps macOS `Cmd` and `Option` shortcuts into terminal escape sequences so Zsh an
 
 ### Raycast (`~/dotfiles/raycast/` & `~/dotfiles/raycast-scripts/`)
 
-- **`raycast/`**: Full `.rayconfig` backup, `extensions.txt`, `Snippets.json` (personal links/emails/phone), and `romanian-snippets.json` (`;a`->`ă`, `;aa`->`â`, `;i`->`î`, `;s`->`ș`, `;t`->`ț` + uppercase).
+- **`raycast/`**: Full `.rayconfig` backup, `Snippets.json` (personal links/emails/phone), and `romanian-snippets.json` (`;a`->`ă`, `;aa`->`â`, `;i`->`î`, `;s`->`ș`, `;t`->`ț` + uppercase).
 - **`raycast-scripts/`**: Custom Bash/AppleScript commands (`first-monitor.sh` for Fire TV toggle, `radio.sh` for Glglz radio + volume control, `setdisplaybrightness.sh`, `volume-up-small.sh`, `volume-down-small.sh`).
 
 ---
