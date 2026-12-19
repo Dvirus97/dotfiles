@@ -77,3 +77,10 @@ with open(path, "w", encoding="utf-8") as f:
     f.write(updated)
 ' "$file" "$key" "$value"
 }
+
+
+_header() {
+  local content="$1"
+  local color="${2:-cyan}"
+  print -P "\n%B%F{$color}━━━ $content ━━━%f%b" >&2
+}

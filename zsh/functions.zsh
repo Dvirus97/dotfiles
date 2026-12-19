@@ -1,3 +1,5 @@
+[ -f "${0:A:h}/helpers.zsh" ] && source "${0:A:h}/helpers.zsh" # {0:A:h} current folder
+
 # @doc Export clean text dotfiles to a summary file on the Desktop
 dotexport() {
     local output="$HOME/Desktop/dotfiles-all.txt"
@@ -6,7 +8,10 @@ dotexport() {
         -not -name "*.rayconfig"
         -not -name "docs.html"
         -not -name "cspell-words.txt"
-        -not -path "./raycast/extensions.txt"
+        -not -path "./config/micro/buffers/*"
+        -not -path "./config/micro/backups/*"
+        -not -path "./raycast/*.rayconfig"
+        -not -path "./vscode-ide/extensions/extensions-insiders.txt"
     )
 
     (
@@ -114,6 +119,48 @@ y() {
         builtin cd -- "$cwd"
     fi
     rm -f -- "$tmp"
+}
+
+# @doc Compare two files of items line by line, ignoring comments and blank lines
+difflist() {
+    local a="$1" b="$2"
+    if [ -z "$a" ] || [ -z "$b" ]; then
+        echo "Usage: difflist <file-a> <file-b>"
+        return 1
+    fi
+    for f in "$a" "$b"; do
+        [ -f "$f" ] || { echo "Error: '$f' not found."; return 1; }
+    done
+
+    # Drop comments and blank lines, normalize whitespace, sort -u.
+    local tmp_a tmp_b
+    tmp_a=$(mktemp) tmp_b=$(mktemp)
+    grep -vE '^[[:space:]]*(#|$)' "$a" | sed -E 's/[[:space:]]+/ /g; s/^ //; s/ $//' | sort -u > "$tmp_a"
+    grep -vE '^[[:space:]]*(#|$)' "$b" | sed -E 's/[[:space:]]+/ /g; s/^ //; s/ $//' | sort -u > "$tmp_b"
+
+    _header "Only in $(basename "$a")" "red"
+    comm -23 "$tmp_a" "$tmp_b"
+
+    _header "Only in $(basename "$b")" "red"
+    comm -13 "$tmp_a" "$tmp_b"
+
+    _header "In both ($(comm -12 "$tmp_a" "$tmp_b" | wc -l | tr -d ' '))" "red"
+
+    rm -f "$tmp_a" "$tmp_b"
+}
+
+# @doc Dump Insiders exts and diff vs main lists.
+vscextdump() {
+    local ext_dir="$HOME/dotfiles/vscode-ide/extensions"
+    local out="$ext_dir/extensions-insiders.txt"
+
+    _header "Exporting VS Code Insiders extensions" "cyan"
+    code-insiders --list-extensions | sort > "$out"
+    echo "Saved to $out"
+
+    # Compare against the common + per-editor lists combined
+    _header "Comparing against extensions-common.txt" "cyan"
+    difflist "$ext_dir/extensions-common.txt" "$out"
 }
 
 # @doc Create or replace a symlink between a dotfiles source and home destination

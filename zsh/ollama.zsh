@@ -37,8 +37,9 @@ _ollama_ensure_model() {
 # Prompt to create commit message
 _GCM_PROMPT="Write a single concise Conventional Commit message (e.g., feat: ..., fix: ..., refactor: ...) for this git changes. Return ONLY the commit message without quotes, backticks, or markdown."
 
+# Thin wrapper around the shared _header helper (helpers.zsh), with the llama emoji.
 _ollama_header() {
-  print -P "\n%B%F{cyan}━━━ 🦙 $1 ━━━%f%b" >&2
+  _header "🦙 $1" "cyan"
 }
 
 # @doc List all Ollama models installed locally
