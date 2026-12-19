@@ -26,6 +26,8 @@ brew "mas"
 brew "micro"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
+# Swiss-army knife of markup format conversion
+brew "pandoc"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # 7-Zip is a file archiver with a high compression ratio
@@ -68,6 +70,8 @@ cask "harper-desktop"
 cask "iina"
 # Menu bar manager
 cask "jordanbaird-ice"
+# Keyboard customiser
+cask "karabiner-elements"
 # Open-source cross-platform alternative to AirDrop
 cask "localsend"
 # Mouse utility to add gesture functions and smooth scrolling to 3rd party mice
