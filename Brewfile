@@ -52,6 +52,8 @@ cask "android-platform-tools"
 cask "dorlugasigal/annotator/annotator", trusted: true
 # Allows connection to a computer remotely
 cask "anydesk"
+# Plain-text editor for web pages, program source codes and more
+cask "coteditor"
 # Voice and text chat software
 cask "discord"
 # Collaborative team software
@@ -78,6 +80,8 @@ cask "localsend"
 cask "mac-mouse-fix"
 # App to write, plan, collaborate, and get organised
 cask "notion"
+# Knowledge base that works on top of a local folder of plain text Markdown files
+cask "obsidian"
 # Get up and running with large language models locally
 cask "ollama-app"
 # Image editor
