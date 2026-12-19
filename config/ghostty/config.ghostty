@@ -53,7 +53,7 @@
 
 font-size = 27
 
-initial-command = zsh -ic "yazi; exec zsh"
+# initial-command = zsh -ic "yazi; exec zsh"
 window-save-state = always
 confirm-close-surface = false
 
