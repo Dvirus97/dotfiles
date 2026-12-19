@@ -48,6 +48,7 @@
             "llm = ChatOllama(",
             "\tmodel=\"${1|qwen4:35b-a3b-dflash2-nvfp4,qwen3.8:27b-mlx,qwen2.5-coder:7b|}\",",
             "\treasoning=${2|False,True|},",
+            "\ttemperature=0,",
             ")",
             "###########################",
             "$0"
@@ -57,7 +58,7 @@
     "init_ai (OpenRouter)": {
         "prefix": "init_openrouter",
         "body": [
-            "###########################",
+            "# ==== init ollama ====",
             "import os",
             "from pathlib import Path",
             "from dotenv import load_dotenv",
@@ -72,7 +73,7 @@
             "\tapi_key=SecretStr(os.environ[\"OPENAI_API_KEY\"]),",
             "\tbase_url=\"https://openrouter.ai/api/v1\",",
             ")",
-            "###########################",
+            "======================",
             "$0"
         ],
         "description": "Initialize OpenRouter ChatOpenAI with model dropdown"

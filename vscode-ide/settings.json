@@ -394,8 +394,10 @@
             ]
         }
     ],
-    "markdown-preview-enhanced.previewTheme": "atom-dark.css",
+    // Markdown Preview Enhanced: light theme for preview and PDF export
+    // "markdown-preview-enhanced.previewTheme": "atom-dark.css",
     "markdown-preview-enhanced.printBackground": true,
+    "markdown-preview-enhanced.previewTheme": "vscode.css",
     "vscode-office.editorTheme": "Auto",
     "vscode-office.openOutline": true,
     "workbench.editorAssociations": {
