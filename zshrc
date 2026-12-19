@@ -47,6 +47,8 @@ ZSH_CUSTOM_DIR="$HOME/dotfiles/zsh"
 [ -f "$ZSH_CUSTOM_DIR/functions.zsh" ] && source "$ZSH_CUSTOM_DIR/functions.zsh"
 [ -f "$ZSH_CUSTOM_DIR/selection.zsh" ] && source "$ZSH_CUSTOM_DIR/selection.zsh"
 [ -f "$ZSH_CUSTOM_DIR/ollama.zsh" ] && source "$ZSH_CUSTOM_DIR/ollama.zsh"
+[ -f "$ZSH_CUSTOM_DIR/uv.zsh" ] && source "$ZSH_CUSTOM_DIR/uv.zsh"
+[ -f "$ZSH_CUSTOM_DIR/git.zsh" ] && source "$ZSH_CUSTOM_DIR/git.zsh"
 
 # ===== Private Overrides & Keybindings (Must load last) =====
 [ -f "$HOME/.private" ] && source "$HOME/.private"

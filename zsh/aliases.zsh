@@ -42,5 +42,8 @@ alias fixnb='find . \( -name "*.ipynb" -o -name "*.py" \) -exec chmod -x {} + &&
 alias brewdump='brew bundle dump --file=~/dotfiles/Brewfile --force --no-vscode --no-mas'
 # @doc Open the local dotfiles documentation in the default browser.
 alias dotdocs='open ~/dotfiles/docs.html'
+# @doc shortcut for dothelp
+alias dh=dothelp
+
 
 # @doc [cd] (zshrc) Navigate directories with Zoxide's smarter directory jumping
