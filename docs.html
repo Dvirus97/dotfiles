@@ -335,10 +335,16 @@
             <li><code>zsh/</code> — קובצי Zsh מודולריים: <code>aliases.zsh</code> (קיצורים), <code>functions.zsh</code>
               (פונקציות עזר, כולל <code>dothelp</code>), <code>helpers.zsh</code> (ספינר ועזרי הרצת פקודות),
               <code>ollama.zsh</code> (כלי בינה מלאכותית מקומית), <code>homebrew.zsh</code> (צ'יט פקודות brew),
+              <code>uv.zsh</code> (צ'יט פקודות uv), <code>git.zsh</code> (צ'יט פקודות git),
               <code>selection.zsh</code> (סימון טקסט ו-Undo רב-שלבי) ו-<code>notes.zsh</code>.
             </li>
 
             <li><code>install.sh</code> — סקריפט ההתקנה הראשי שמחבר הכל ומריץ את ההתקנות.</li>
+            <li><code>gitconfig</code> — הגדרות Git גלובליות (מקושר ל-<code>~/.gitconfig</code>): LFS, זהות משתמש,
+              <code>core.attributesfile</code> ומנהל ה-diff של <code>pandoc</code>. ללא סודות או טוקנים.</li>
+            <li><code>gitattributes_global</code> — מאפיינים גלובליים (מקושר ל-<code>~/.gitattributes_global</code>):
+              <code>*.docx diff=pandoc</code>, כך ש-<code>git diff</code> על מסמכי Word מציג Markdown קריא אוטומטית
+              באמצעות <code>pandoc</code> (מותקן דרך <code>Brewfile</code>).</li>
             <li><code>macos.sh</code> — הגדרות מערכת אוטומטיות ל-macOS (מקלדת, Trackpad, Finder, Dock).</li>
             <li><code>Brewfile</code> — רשימת כל כלי ה-CLI, תוכנות ה-GUI והפונטים של Homebrew.</li>
             <li><code>apps-no-brew.txt</code> — קטלוג אישי של אפליקציות שלא מנוהלות אוטומטית (App Store + רשימת השראה).
@@ -358,8 +364,8 @@
               <code>python.instructions.md</code>), מקושרים ל-<code>~/.continue/rules</code>.
             </li>
             <li><code>vscode-ide/</code> — הגדרות, קיצורי מקלדת, סניפטים, מילון ורשימת תוספים משותפים ל-VS Code,
-              Insiders ו-Cursor, כולל <code>chatLanguageModels.json</code> (ספקי מודלים: Copilot, LM Studio, OpenRouter,
-              Ollama).</li>
+              Insiders ו-Cursor, כולל <code>chatLanguageModels.json</code> (ספקי מודלים: Copilot, LM Studio, OpenRouter Free Router,
+              OpenRouter, Ollama).</li>
             <li><code>raycast/</code> — קובץ גיבוי מלא (<code>.rayconfig</code>), רשימת תוספים וסניפטים (כולל רומנית).
             </li>
             <li><code>raycast-scripts/</code> — סקריפטי אוטומציה אישיים (Fire TV, רדיו גלגלצ, בהירות וווליום).</li>
@@ -514,8 +520,10 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
             <code>@angular/cli</code> והפונט <code>JetBrainsMono Nerd Font</code>. הרשימה המלאה והמעדכנת נמצאת
             בקובץ <code>Brewfile</code> עצמו (עם הסבר לכל שורה).
           </li>
-          <li><strong>2. Git Global Config:</strong> טוען פרטים מ-<code>~/.private</code> (או שואל בטרמינל) ומגדיר
-            <code>user.name</code>, <code>user.email</code> ו-<code>init.defaultBranch main</code>.
+          <li><strong>2. Git Global Config:</strong> מקשר את <code>~/.gitconfig</code> ו-<code>~/.gitattributes_global</code>
+            לקבצים בריפו, טוען פרטים מ-<code>~/.private</code> (או שואל בטרמינל) ומגדיר
+            <code>user.name</code>, <code>user.email</code> ו-<code>init.defaultBranch main</code>. כתוצאה מכך
+            <code>git diff</code> על קובצי <code>.docx</code> מציג Markdown קריא דרך <code>pandoc</code>.
           </li>
           <li><strong>3. Bun &amp; Angular CLI:</strong> מתקין את <code>bun</code> ודרכו מתקין גלובלית את
             <code>@angular/cli</code>.
@@ -530,6 +538,8 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
             <code>~/.config/micro</code> &larr; <code>~/dotfiles/config/micro</code><br />
             <code>~/.continue/config.yaml</code> &larr; <code>~/dotfiles/continue/config.yaml</code><br />
             <code>~/.continue/rules</code> &larr; <code>~/dotfiles/ai-rules</code><br />
+            <code>~/.gitconfig</code> &larr; <code>~/dotfiles/gitconfig</code><br />
+            <code>~/.gitattributes_global</code> &larr; <code>~/dotfiles/gitattributes_global</code><br />
             <code>~/raycast-scripts</code> &larr; <code>~/dotfiles/raycast-scripts</code><br />
             <code>chatLanguageModels.json</code> עבור <strong>VS Code</strong> ו-<strong>VS Code Insiders</strong><br />
             <code>settings.json</code>, <code>keybindings.json</code>, <code>snippets/</code> עבור <strong>VS
@@ -607,9 +617,17 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
               <td>פותח את קובץ הדוקומנטציה האינטראקטיבי הזה בדפדפן.</td>
             </tr>
             <tr>
-              <td><code>dothelp [חיפוש]</code></td>
-              <td>חיפוש עמום (fzf) בכל הפקודות המסומנות ב-<code>@doc</code> בריפו — אליאסים, פונקציות, <code>brew</code>
-                ו-<code>ollama</code> — ומזריק את הנבחרת לפרומפט.</td>
+              <td><code>dothelp [חיפוש]</code> / <code>dh</code></td>
+              <td>חיפוש עמום (fzf) בכל הפקודות המסומנות ב-<code>@doc</code> בריפו — אליאסים, פונקציות, <code>brew</code>,
+                <code>uv</code>, <code>git</code> ו-<code>ollama</code> — ומזריק את הנבחרת לפרומפט. <code>dh</code> הוא קיצור.</td>
+            </tr>
+            <tr>
+              <td><code>githelp</code> / <code>gdiff</code></td>
+              <td>צ'יט-שט של פקודות Git דרך <code>dothelp</code> / הצגת <code>git diff</code> ב-VS Code Insiders.</td>
+            </tr>
+            <tr>
+              <td><code>uvhelp</code></td>
+              <td>צ'יט-שט של פקודות <code>uv</code> דרך <code>dothelp</code>.</td>
             </tr>
             <tr>
               <td><code>dotexport</code></td>
@@ -702,7 +720,9 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
         </table>
         <p style="font-size:0.9rem; color:var(--muted); margin-top:0.5rem;">
           אותם מודלים זמינים גם ב-<strong>Continue</strong> (<code>continue/config.yaml</code>) ובספק
-          ה-<strong>Ollama</strong> בתוך <code>chatLanguageModels.json</code>.
+          ה-<strong>Ollama</strong> בתוך <code>chatLanguageModels.json</code>. בנוסף, <strong>Claude Code</strong> מנותב
+          לשרת Ollama המקומי דרך <code>ANTHROPIC_BASE_URL="http://localhost:11434"</code>,
+          <code>ANTHROPIC_AUTH_TOKEN="ollama"</code> ו-<code>ANTHROPIC_MODEL="qwen4:35b-a3b-dflash2-nvfp4"</code>.
         </p>
       </div>
 

@@ -6,14 +6,18 @@ Personal terminal configuration, shared IDE settings, local AI tooling, macOS sy
 
 - **`zshrc`** – Core Zsh configuration: PATH exports (deduped with `typeset -U path`), history settings, tool initialization (`atuin`, `starship`, `fzf`, `zoxide`), Homebrew plugins, and sourcing of the modular `zsh/` files.
 - **`zsh/`** – Modular Zsh configuration files loaded by `zshrc`:
-    - `aliases.zsh` – Terminal shortcuts (`eza`, `bat`, `python`, `code`/`vscode`/`cursor`, `uvinit`, `fixnb`, `brewdump`, `dotdocs`).
+    - `aliases.zsh` – Terminal shortcuts (`eza`, `bat`, `python`, `code`/`vscode`/`cursor`, `uvinit`, `fixnb`, `brewdump`, `dotdocs`, `dh`).
     - `functions.zsh` – Helper functions (`dotpush`, `dotadd`, `dotexport`, `pyshare`, `y`, `link_item`, `dothelp`).
     - `helpers.zsh` – Low-level helpers (`_spinner`, `_run_with_spinner`, `_set_config_var`) used by the Ollama tools.
     - `homebrew.zsh` – `@doc` cheat sheet of common `brew` commands for `dothelp`.
+    - `uv.zsh` – `@doc` cheat sheet of common `uv` commands for `dothelp` (`uvhelp`).
+    - `git.zsh` – `@doc` cheat sheet of common `git` commands for `dothelp` (`githelp`, `gdiff`).
     - `ollama.zsh` – Local AI toolkit: env vars, `oswitch`, `oask`, `gcm`, `ostop`, `owarm`, `odisk`, `ol`/`ops`/`olog`/`ohelp`.
     - `selection.zsh` – Standard macOS `Shift+Arrow` text selection and multi-step `Cmd+Z` / `Cmd+Shift+Z` Undo/Redo.
     - `notes.zsh` – Personal shell reference notes and parameter expansion cheat sheet.
-- **`install.sh`** – Automated bootstrap script that installs Homebrew, Brewfile packages, Bun, Angular CLI, symlinks (including `micro`, Continue, and `chatLanguageModels.json`), and applies `macos.sh`.
+- **`install.sh`** – Automated bootstrap script that installs Homebrew, Brewfile packages, Bun, Angular CLI, symlinks (including `.gitconfig`, `.gitattributes_global`, `micro`, Continue, and `chatLanguageModels.json`), and applies `macos.sh`.
+- **`gitconfig`** – Global Git configuration symlinked to `~/.gitconfig` (LFS filter, user identity, `core.attributesfile`, and the `pandoc` textconv diff driver). Contains no secrets.
+- **`gitattributes_global`** – Global Git attributes symlinked to `~/.gitattributes_global`; maps `*.docx diff=pandoc` so Word documents diff as readable Markdown via `pandoc` (installed via `Brewfile`).
 - **`macos.sh`** – Automated macOS system preferences (key repeat, Trackpad tap-to-click & 3-finger gestures, Finder list view, Dock auto-hide, Screenshots folder, lock security).
 - **`Brewfile`** – Single source of truth for all Homebrew packages: CLI tools, GUI apps, zsh plugins, `@angular/cli`, and `JetBrainsMono Nerd Font`. Each entry has an explanatory comment; run `brewdump` to refresh it.
 - **`apps-no-brew.txt`** – Personal catalog of apps not managed automatically (Mac App Store apps like `Slack`, `WhatsApp`, `LinkMyMac`, plus a brainstorm list of GUI apps to consider).
@@ -31,7 +35,7 @@ Personal terminal configuration, shared IDE settings, local AI tooling, macOS sy
 - **`vscode-ide/`** – Unified configuration shared across **VS Code**, **VS Code Insiders**, and **Cursor**:
     - `settings.json` – Global editor settings, formatters, and language preferences.
     - `keybindings.json` – Custom keyboard shortcuts.
-    - `chatLanguageModels.json` – Chat model providers (Copilot, LM Studio, OpenRouter Free Router, Ollama), symlinked to VS Code & Insiders.
+    - `chatLanguageModels.json` – Chat model providers (Copilot, LM Studio, OpenRouter Free Router, OpenRouter, Ollama), symlinked to VS Code & Insiders.
     - `snippets/` – Shared code snippets (`consoleLog`, `python`, `singelton`, `typescriptreact`).
     - `cspell-words.txt` – Personal spell-checker dictionary.
     - `extensions/` – Curated extension lists (`extensions-common.txt`, `extensions-vscode.txt`, `extensions-cursor.txt`).
@@ -98,7 +102,7 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh
 ## Daily Usage & Maintenance
 
 - **Open Interactive Docs:** Run `dotdocs` to open the visual guide in your browser.
-- **Search Commands:** Run `dothelp <term>` to fuzzy-search every `@doc`-documented command (aliases, functions, `brew`, `ollama`) and load the selection into the prompt.
+- **Search Commands:** Run `dothelp <term>` (or `dh <term>`) to fuzzy-search every `@doc`-documented command (aliases, functions, `brew`, `uv`, `git`, `ollama`) and load the selection into the prompt.
 - **Add New Configs:** Run `dotadd <path-to-file-or-folder>` (then copy the printed `link_item` line into `install.sh`).
 - **Update Brewfile:** Run `brewdump` to save newly installed Homebrew packages without VS Code extensions or Mac App Store apps.
 - **Sync to GitHub:** Run `dotpush "Commit message"` from anywhere.
@@ -119,7 +123,7 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh
 | `olog`                    | Tail the live Ollama server log.                                                                           |
 | `ohelp`                   | Fuzzy-search cheat sheet of the Ollama commands.                                                           |
 
-Env vars: `OLLAMA_KEEP_ALIVE="60m"`, `OLLAMA_CONTEXT_LENGTH="16384"`. The same models feed **Continue** (`continue/config.yaml`) and the **Ollama** provider in `vscode-ide/chatLanguageModels.json`.
+Env vars: `OLLAMA_KEEP_ALIVE="60m"`, `OLLAMA_CONTEXT_LENGTH="16384"`. Claude Code is routed to the local Ollama server via `ANTHROPIC_BASE_URL="http://localhost:11434"`, `ANTHROPIC_AUTH_TOKEN="ollama"`, and `ANTHROPIC_MODEL="qwen4:35b-a3b-dflash2-nvfp4"`. The same models feed **Continue** (`continue/config.yaml`) and the **Ollama** provider in `vscode-ide/chatLanguageModels.json`.
 
 ## ~/.private Example
 

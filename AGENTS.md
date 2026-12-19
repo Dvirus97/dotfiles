@@ -18,7 +18,7 @@
 
 - **`install.sh`**: Automated setup script for a fresh Mac.
     1. Installs Homebrew & runs `brew bundle` from `Brewfile`.
-    2. Configures Git (`user.name`, `user.email`, `init.defaultBranch main`) using `~/.private` or interactive prompts.
+    2. Links `.gitconfig` and `.gitattributes_global`, then configures Git (`user.name`, `user.email`, `init.defaultBranch main`) using `~/.private` or interactive prompts.
     3. Installs `bun` and global `@angular/cli`.
     4. Backs up existing configs (`.backup`) and creates symlinks for `.zshrc`, `starship.toml`, `ruff.toml`, `yazi/`, `ghostty/config.ghostty`, `micro/`, `raycast-scripts/`, Continue (`config.yaml` + `ai-rules/` -> `~/.continue/rules`), `chatLanguageModels.json` (VS Code & Insiders), and shared IDE configs (`settings.json`, `keybindings.json`, `snippets/`).
     5. Executes `macos.sh`.
@@ -31,13 +31,15 @@
     - **Modifier Keys (manual, no `defaults write`):** The script's final `echo`s print the manual remap steps. The user remaps the bottom-row keys per device (Apple Internal: Ctrl->Globe, Option->Ctrl, Cmd->Option, Globe->Cmd; Logitech MX Keys S: Ctrl->Cmd, Option->Ctrl, Cmd->Option). Never script this; only document it.
 - **`Brewfile`**: Single source of truth for all Homebrew packages — CLI tools, GUI casks, zsh plugins (`zsh-autosuggestions`, `zsh-syntax-highlighting`), `@angular/cli`, and `JetBrainsMono Nerd Font`. Each entry has an explanatory comment; **do not duplicate the package list in docs**. Notable dependencies used elsewhere: `glow` (renders `oask`/`gcm` output), the zsh plugins (loaded by `zshrc`), `fzf` (used by `dothelp`/`oswitch`).
 - **`apps-no-brew.txt`**: Personal catalog of apps NOT managed by the Brewfile — Mac App Store apps (`LinkMyMac`, `Slack`, `WhatsApp`) and a brainstorm list of GUI apps to consider.
+- **`gitconfig`** -> `~/.gitconfig`: Global Git config (LFS filter, `user.name`/`user.email`, `core.attributesfile = ~/.gitattributes_global`, and the `diff "pandoc"` textconv filter `pandoc --to=markdown` with `prompt = false`). No secrets/tokens — credentials live in `~/.private` or the OS keychain.
+- **`gitattributes_global`** -> `~/.gitattributes_global`: Maps `*.docx diff=pandoc`, so `git diff` on Word documents renders readable Markdown via `pandoc` (installed through `Brewfile`) out-of-the-box on any new Mac.
 - **`README.md`** & **`docs.html`**: Full documentation and an interactive RTL Hebrew browser guide (5 tabs + persistent `localStorage` setup checklist), opened via `dotdocs`.
 
 ---
 
 ## 3. Terminal & Zsh Setup (`zshrc` + `zsh/`)
 
-`~/dotfiles/zshrc` is minimal and modular. It sets `EDITOR="micro"`, configures `PATH` (`~/.local/bin`, `~/.bun/bin`, Antigravity, LM Studio) with `typeset -U path` (dedupes PATH on reload), sets history options (`SHARE_HISTORY`, `HIST_IGNORE_DUPS`, `HISTSIZE`/`SAVEHIST = 10000`), initializes `atuin`, `starship`, `fzf`, `zoxide` (`cd` aliased to `z`), loads Homebrew plugins (`zsh-autosuggestions`, `zsh-syntax-highlighting`), sources `zsh/*.zsh` (`aliases`, `functions`, `selection`, `ollama`) **at the end** so plugins do not override custom keybindings, and loads `~/.private` last.
+`~/dotfiles/zshrc` is minimal and modular. It sets `EDITOR="micro"`, configures `PATH` (`~/.local/bin`, `~/.bun/bin`, Antigravity, LM Studio) with `typeset -U path` (dedupes PATH on reload), sets history options (`SHARE_HISTORY`, `HIST_IGNORE_DUPS`, `HISTSIZE`/`SAVEHIST = 10000`), initializes `atuin`, `starship`, `fzf`, `zoxide` (`cd` aliased to `z`), loads Homebrew plugins (`zsh-autosuggestions`, `zsh-syntax-highlighting`), sources `zsh/*.zsh` (`aliases`, `functions`, `selection`, `ollama`, `uv`, `git`) **at the end** so plugins do not override custom keybindings, and loads `~/.private` last.
 
 ### Modular Zsh Files (`~/dotfiles/zsh/`)
 
@@ -52,6 +54,7 @@
     - `fixnb` -> Strips accidental executable permissions (`chmod -x`) from `.py` and `.ipynb` files
     - `brewdump` -> `brew bundle dump --file=~/dotfiles/Brewfile --force --no-vscode --no-mas`
     - `dotdocs` -> `open ~/dotfiles/docs.html`
+    - `dh` -> Shortcut for `dothelp`
 2. **`zsh/functions.zsh`**:
     - `dotpush "msg"` -> Stages, commits, and pushes `~/dotfiles` to GitHub from any directory.
     - `dotadd <path>` -> Safely moves a file/folder from `$HOME` into `~/dotfiles`, creates a symlink back, and prints the exact `link_item` line to add to `install.sh`.
@@ -65,8 +68,10 @@
     - `_run_with_spinner <msg> <cmd...>` -> Runs a command in background with spinner, captures output to a temp file, prints it on success (Ctrl+C safe).
     - `_set_config_var <file> <key> <value>` -> Safely rewrites a `KEY="value"` line in a config file (used by `oswitch -p`).
 4. **`zsh/homebrew.zsh`**: `@doc` cheat sheet of common `brew` commands (install/uninstall/upgrade/list/search/info/outdated/cleanup/doctor/services/bundle/leaves) surfaced through `dothelp`.
+   - **`zsh/uv.zsh`**: `@doc` cheat sheet of common `uv` commands (init/add/remove/sync/lock/run/venv/python/pip/tool/build/publish/cache) surfaced through `dothelp`; `uvhelp` alias.
+   - **`zsh/git.zsh`**: `@doc` cheat sheet of common `git` commands (setup/status/staging/branches/merge/rebase/remotes/stash/undo/tags/submodules/worktrees) surfaced through `dothelp`; `githelp` and `gdiff` (`git diff | code -`) aliases.
 5. **`zsh/ollama.zsh`**: Local AI toolkit (main model default: `qwen4:35b-a3b-dflash2-nvfp4`):
-    - Env: `OLLAMA_KEEP_ALIVE="60m"`, `OLLAMA_CONTEXT_LENGTH="16384"`.
+    - Env: `OLLAMA_KEEP_ALIVE="60m"`, `OLLAMA_CONTEXT_LENGTH="16384"`, plus Claude Code routing (`ANTHROPIC_BASE_URL="http://localhost:11434"`, `ANTHROPIC_AUTH_TOKEN="ollama"`, `ANTHROPIC_MODEL="qwen4:35b-a3b-dflash2-nvfp4"`).
     - `oswitch [model] [-p|--permanent]` -> Switch active model (fzf picker without argument); `-p` persists the choice into `ollama.zsh`, then offers to unload & warm up the new model.
     - `ol` / `ops` / `olog` -> List installed models / models loaded in RAM / live server log.
     - `ostop` -> Unload all models from RAM/GPU.
@@ -111,7 +116,7 @@ Maps macOS `Cmd` and `Option` shortcuts into terminal escape sequences so Zsh an
 
 - Single source of truth symlinked to **VS Code**, **VS Code Insiders**, and **Cursor**:
     - `settings.json`, `keybindings.json`, `snippets/` (`consoleLog`, `python`, `singelton`, `typescriptreact`), `cspell-words.txt`, and `extensions/` lists (`extensions-common.txt`, `extensions-vscode.txt`, `extensions-cursor.txt`).
-    - `chatLanguageModels.json` (symlinked to VS Code & Insiders only): Copilot, LM Studio (local `qwen3.6:35b`), OpenRouter Free Router, and the local **Ollama** provider (`http://127.0.0.1:11434`).
+    - `chatLanguageModels.json` (symlinked to VS Code & Insiders only): Copilot, LM Studio (local `qwen3.6:35b`), OpenRouter Free Router, OpenRouter, and the local **Ollama** provider (`http://127.0.0.1:11434`).
 
 ### Raycast (`~/dotfiles/raycast/` & `~/dotfiles/raycast-scripts/`)
 
