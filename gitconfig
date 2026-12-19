@@ -1,0 +1,13 @@
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+[user]
+	name = Dvir Cohen
+	email = klik5456@gmail.com
+[diff "pandoc"]
+	textconv = pandoc --to=markdown
+	prompt = false
+[core]
+	attributesfile = ~/.gitattributes_global

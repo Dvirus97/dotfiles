@@ -51,6 +51,10 @@ if [ -z "$GIT_USER_EMAIL" ]; then
     read -p "Enter your Git email: " GIT_USER_EMAIL
 fi
 
+# Link Git configs before applying settings so writes land in the tracked files
+link_item "$DOTFILES_DIR/gitconfig" "$HOME/.gitconfig"
+link_item "$DOTFILES_DIR/gitattributes_global" "$HOME/.gitattributes_global"
+
 # Apply Git global configuration
 git config --global user.name "$GIT_USER_NAME"
 git config --global user.email "$GIT_USER_EMAIL"
@@ -101,7 +105,6 @@ link_item "$DOTFILES_DIR/continue/config.yaml" "$HOME/.continue/config.yaml"
 link_item "$DOTFILES_DIR/ai-rules" "$HOME/.continue/rules"
 link_item "$DOTFILES_DIR/vscode-ide/chatLanguageModels.json" "$HOME/Library/Application Support/Code/User/chatLanguageModels.json"
 link_item "$DOTFILES_DIR/vscode-ide/chatLanguageModels.json" "$HOME/Library/Application Support/Code - Insiders/User/chatLanguageModels.json"
-
 
 # ==========================================
 # Section 8: Link Editor Configs (VS Code, Insiders, Cursor)
