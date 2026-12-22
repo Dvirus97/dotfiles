@@ -85,7 +85,6 @@
     // ==========================================
     // 4. Python, Ruff, Ty & Notebooks
     // ==========================================
-    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
     "python.languageServer": "Default",
     "ruff.configuration": "~/.config/ruff/ruff.toml",
     "ruff.configurationPreference": "filesystemFirst",
@@ -267,7 +266,11 @@
         "editor.formatOnSave": false
     },
     "[markdown]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.wordWrap": "on"
+    },
+    "[typst]": {
+        "editor.wordWrap": "on"
     },
     // ==========================================
     // 6. C# / OmniSharp
@@ -324,52 +327,21 @@
         "cd": true,
         "print": true,
         "uv": true,
-        "uvx": true,
-        "/Users/dvirus/Documents/Ai_enginer/.venv/bin/python": true
+        "uvx": true
     },
+    "chat.tools.edits.autoApprove": {
+        "**/*": true,
+        "**/.env*": false,
+        "**/.git/**": false
+    },
+    // "chat.editing.autoAcceptDelay": 0,
     "chat.instructionsFilesLocations": {
         "~/dotfiles/ai-rules": true
     },
     "chat.tools.urls.autoApprove": {
-        "figma.com": {
+        "*": {
             "approveRequest": true,
-            "approveResponse": false
-        },
-        "https://yazi-rs.github.io": {
-            "approveRequest": true,
-            "approveResponse": false
-        },
-        "https://api.github.com": {
-            "approveRequest": true,
-            "approveResponse": false
-        },
-        "https://raw.githubusercontent.com": {
-            "approveRequest": true,
-            "approveResponse": false
-        },
-        "https://support.apple.com": {
-            "approveRequest": true,
-            "approveResponse": false
-        },
-        "https://openrouter.ai": {
-            "approveRequest": true,
-            "approveResponse": false
-        },
-        "https://consent.google.com": {
-            "approveRequest": true,
-            "approveResponse": false
-        },
-        "https://www.google.com": {
-            "approveRequest": true,
-            "approveResponse": false
-        },
-        "https://code.visualstudio.com": {
-            "approveRequest": true,
-            "approveResponse": false
-        },
-        "https://github.com": {
-            "approveRequest": true,
-            "approveResponse": false
+            "approveResponse": true
         }
     },
     "continue.enableTabAutocomplete": true,

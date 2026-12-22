@@ -48,6 +48,7 @@ Itai
 Itay
 jsonng
 Kimi
+klik
 konva
 langchain
 langgraph
@@ -56,6 +57,7 @@ litellm
 liveshare
 lmstudio
 logng
+logreg
 maint
 matplotlib
 Menlo
@@ -90,6 +92,7 @@ Rehovot
 ronen
 scikit
 Sela
+shir
 shnitzel
 Shoko
 sidepanel

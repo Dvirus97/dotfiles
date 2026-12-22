@@ -65,3 +65,5 @@ google.colab
 sagasystechnologygroup.docx-compare
 streetsidesoftware.code-spell-checker-cspell-bundled-dictionaries
 streetsidesoftware.code-spell-checker-hebrew
+aminadav.rtl-editor
+myriad-dreamin.tinymist
