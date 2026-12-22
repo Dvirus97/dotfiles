@@ -1,4 +1,5 @@
 tap "dorlugasigal/annotator"
+tap "teddychan/tap"
 tap "tranvuongquocdat/sidescreen"
 # Improved shell history for zsh, bash, fish and nushell
 brew "atuin"
@@ -34,6 +35,8 @@ brew "poppler"
 brew "sevenzip"
 # Cross-shell prompt for astronauts
 brew "starship"
+# Markup-based typesetting system
+brew "typst"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
 # Blazing fast terminal file manager written in Rust, based on async I/O
@@ -52,8 +55,6 @@ cask "android-platform-tools"
 cask "dorlugasigal/annotator/annotator", trusted: true
 # Allows connection to a computer remotely
 cask "anydesk"
-# Plain-text editor for web pages, program source codes and more
-cask "coteditor"
 # Voice and text chat software
 cask "discord"
 # Collaborative team software
@@ -68,10 +69,10 @@ cask "github"
 cask "google-chrome"
 # Grammar checker for developers
 cask "harper-desktop"
+# Menu bar manager
+cask "teddychan/tap/ice-2", trusted: true
 # Free and open-source media player
 cask "iina"
-# Menu bar manager
-cask "jordanbaird-ice"
 # Keyboard customiser
 cask "karabiner-elements"
 # Open-source cross-platform alternative to AirDrop
@@ -80,10 +81,10 @@ cask "localsend"
 cask "mac-mouse-fix"
 # App to write, plan, collaborate, and get organised
 cask "notion"
-# Knowledge base that works on top of a local folder of plain text Markdown files
-cask "obsidian"
 # Get up and running with large language models locally
 cask "ollama-app"
+# Document editor
+cask "onlyoffice"
 # Image editor
 cask "paintbrush"
 # Share audio between two Bluetooth devices
