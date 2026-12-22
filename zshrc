@@ -28,11 +28,20 @@ fi
 
 # ===== Completions =====
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-command -v ng >/dev/null && source <(ng completion script)
+# command -v ng >/dev/null && source <(ng completion script) # angular 
+# Lazy-load Angular CLI completions only when `ng` is actually used
+if command -v ng >/dev/null; then
+    ng() {
+        unfunction ng
+        source <(command ng completion script)
+        ng "$@"
+    }
+fi
 
 # ===== Plugins (via Homebrew) =====
 if command -v brew >/dev/null; then
-    BREW_PREFIX=$(brew --prefix)
+    # BREW_PREFIX=$(brew --prefix)
+    BREW_PREFIX="$HOMEBREW_PREFIX"
     # Gray autosuggestions
     [ -f "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && \
         source "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
