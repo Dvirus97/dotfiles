@@ -214,10 +214,19 @@ oswitch() {
 
 
 # @doc [ollama show <model>] Inspect model architecture, parameters, and template
+# @doc [ollama run <model> [prompt]] Chat with a model in the terminal
+# @doc [ollama stop <model>] Stop a running model
+# @doc [ollama ps] List models currently loaded in memory
+# @doc [ollama create <name> -f <Modelfile>] Create a model from a Modelfile
+# @doc [ollama cp <source> <destination>] Copy a model
 # @doc [ollama rm <model>] Delete a model from disk
 # @doc [ollama list] List all installed models
 # @doc [ollama pull <model>] Download a model from the Ollama Hub
 # @doc [ollama push <model>] Upload a model to the Ollama Hub
+# @doc [ollama serve] Start the Ollama server
+# @doc [ollama signin] Sign in to Ollama
+# @doc [ollama signout] Sign out of Ollama
+# @doc [ollama whoami] Show the signed-in Ollama account
 # @doc [ollama update <model>] Update a model to the latest version
 
 

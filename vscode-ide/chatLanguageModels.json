@@ -50,5 +50,14 @@
 		"name": "OpenRouter",
 		"vendor": "openrouter",
 		"apiKey": "${input:chat.lm.secret.663b4bcb}"
+	},
+	{
+		"name": "Copilot",
+		"vendor": "agent-host-copilotcli",
+		"settings": {
+			"openrouter/OpenRouter/z-ai/glm-5.3-flash": {
+				"thinkingLevel": "high"
+			}
+		}
 	}
 ]

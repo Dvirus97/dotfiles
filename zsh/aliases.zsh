@@ -44,6 +44,7 @@ alias brewdump='brew bundle dump --file=~/dotfiles/Brewfile --force --no-vscode 
 alias dotdocs='open ~/dotfiles/docs.html'
 # @doc shortcut for dothelp
 alias dh=dothelp
+alias h=dothelp
 
 
 # @doc [cd] (zshrc) Navigate directories with Zoxide's smarter directory jumping
