@@ -24,8 +24,11 @@
     { "key": "alt+space", "command": "editor.action.triggerSuggest" },
     { "key": "shift+cmd+space", "command": "-composer.toggleVoiceDictation" },
     { "key": "shift+cmd+space", "command": "editor.action.triggerParameterHints" },
-    { "key": "ctrl+cmd+=", "command": "editor.action.fontZoomIn" },
-    { "key": "ctrl+cmd+-", "command": "editor.action.fontZoomOut" },
+    { "key": "ctrl+cmd+=", "command": "editor.action.fontZoomIn","when": "!terminalFocus" },
+    { "key": "ctrl+cmd+-", "command": "editor.action.fontZoomOut","when": "!terminalFocus" },
+    { "key": "ctrl+cmd+=", "command": "workbench.action.terminal.fontZoomIn","when": "terminalFocus" },
+    { "key": "ctrl+cmd+-", "command": "workbench.action.terminal.fontZoomOut","when": "terminalFocus" },
+
 
     // ==========================================
     // Run Python File with uv (Cmd + R)
