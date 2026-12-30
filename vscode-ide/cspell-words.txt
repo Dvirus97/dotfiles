@@ -32,6 +32,7 @@ empl
 endfor
 esbenp
 exel
+Exposé
 frid
 getenv
 getifaddr
@@ -49,6 +50,7 @@ ipykernel
 Itai
 Itay
 jsonng
+killall
 Kimi
 klik
 konva
