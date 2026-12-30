@@ -419,5 +419,6 @@
             "path": "~/dotfiles/vscode-ide/cspell-words.txt",
             "addWords": true
         }
-    }
+    },
+    "claudeCode.focusView": false
 }
