@@ -1,0 +1,5 @@
+#!/bin/zsh
+# Pre-commit hook: run the dotfiles smoke test before every commit.
+# Abort the commit if any file fails the syntax check.
+top=$(git rev-parse --show-toplevel) || exit 0
+exec zsh "$top/scripts/smoke.sh"

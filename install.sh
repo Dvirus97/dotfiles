@@ -6,7 +6,19 @@ set -e
 DOTFILES_DIR="$HOME/dotfiles"
 
 # load (import) external files
-[ -f "$DOTFILES_DIR/zsh/functions.zsh" ] && source "$DOTFILES_DIR/zsh/functions.zsh"
+[ -f "$DOTFILES_DIR/zsh/dotfiles.zsh" ] && source "$DOTFILES_DIR/zsh/dotfiles.zsh"
+
+# Link all configs from the manifest (must run before `git config --global`
+# below, so those writes land in the tracked gitconfig via its symlink)
+if [ -f "$DOTFILES_DIR/links.conf" ]; then
+    while IFS='|' read -r src dest || [ -n "$src" ]; do
+        # Skip blank lines and comments
+        if [[ -z "${src//[[:space:]]/}" || "${src:0:1}" == "#" ]]; then
+            continue
+        fi
+        link_item "$DOTFILES_DIR/$src" "$HOME/$dest"
+    done < "$DOTFILES_DIR/links.conf"
+fi
 
 
 echo "Starting new Mac setup..."
@@ -51,14 +63,13 @@ if [ -z "$GIT_USER_EMAIL" ]; then
     read -p "Enter your Git email: " GIT_USER_EMAIL
 fi
 
-# Link Git configs before applying settings so writes land in the tracked files
-link_item "$DOTFILES_DIR/gitconfig" "$HOME/.gitconfig"
-link_item "$DOTFILES_DIR/gitattributes_global" "$HOME/.gitattributes_global"
-
-# Apply Git global configuration
+# Apply Git global configuration (gitconfig is already linked via links.conf)
 git config --global user.name "$GIT_USER_NAME"
 git config --global user.email "$GIT_USER_EMAIL"
 git config --global init.defaultBranch main
+
+# Enable the repo-local pre-commit hook (smoke test)
+git -C "$DOTFILES_DIR" config core.hooksPath scripts
 
 # ==========================================
 # Section 4: GUI Apps and Dev Tools
@@ -90,26 +101,9 @@ else
 fi
 
 # ==========================================
-# Section 7: Link Configuration Files (Symlinks)
+# Section 7: Link Editor Configs (VS Code, Insiders, Cursor)
 # ==========================================
-echo "Linking configuration files..."
-
-link_item "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
-link_item "$DOTFILES_DIR/config/starship.toml" "$HOME/.config/starship.toml"
-link_item "$DOTFILES_DIR/config/ruff/ruff.toml" "$HOME/.config/ruff/ruff.toml"
-link_item "$DOTFILES_DIR/config/yazi" "$HOME/.config/yazi"
-link_item "$DOTFILES_DIR/config/ghostty/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
-link_item "$DOTFILES_DIR/raycast-scripts" "$HOME/raycast-scripts"
-link_item "$DOTFILES_DIR/config/micro" "$HOME/.config/micro"
-link_item "$DOTFILES_DIR/continue/config.yaml" "$HOME/.continue/config.yaml"
-link_item "$DOTFILES_DIR/ai-rules" "$HOME/.continue/rules"
-link_item "$DOTFILES_DIR/vscode-ide/chatLanguageModels.json" "$HOME/Library/Application Support/Code/User/chatLanguageModels.json"
-link_item "$DOTFILES_DIR/vscode-ide/chatLanguageModels.json" "$HOME/Library/Application Support/Code - Insiders/User/chatLanguageModels.json"
-link_item "$DOTFILES_DIR/ai-rules/claude.md" "$HOME/.claude/CLAUDE.md"
-
-# ==========================================
-# Section 8: Link Editor Configs (VS Code, Insiders, Cursor)
-# ==========================================
+# All other symlinks are data-driven in links.conf (linked at the top of this script)
 echo "Linking VS Code / Insiders / Cursor configs..."
 
 EDITOR_CONFIGS=(
@@ -124,7 +118,7 @@ for target_dir in "${EDITOR_CONFIGS[@]}"; do
 done
 
 # ==========================================
-# Section 9: Apply macOS System Preferences
+# Section 8: Apply macOS System Preferences
 # ==========================================
 echo "Applying macOS system preferences..."
 if [ -f "$DOTFILES_DIR/macos.sh" ]; then

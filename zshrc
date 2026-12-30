@@ -51,13 +51,16 @@ if command -v brew >/dev/null; then
 fi
 
 # ===== Modular Zsh Files =====
-ZSH_CUSTOM_DIR="$HOME/dotfiles/zsh"
+ZSH_CUSTOM_DIR="${DOTFILES_DIR:-$HOME/dotfiles}/zsh"
+[ -f "$ZSH_CUSTOM_DIR/helpers.zsh" ] && source "$ZSH_CUSTOM_DIR/helpers.zsh"
 [ -f "$ZSH_CUSTOM_DIR/aliases.zsh" ] && source "$ZSH_CUSTOM_DIR/aliases.zsh"
-[ -f "$ZSH_CUSTOM_DIR/functions.zsh" ] && source "$ZSH_CUSTOM_DIR/functions.zsh"
+[ -f "$ZSH_CUSTOM_DIR/dotfiles.zsh" ] && source "$ZSH_CUSTOM_DIR/dotfiles.zsh"
+[ -f "$ZSH_CUSTOM_DIR/dothelp.zsh" ] && source "$ZSH_CUSTOM_DIR/dothelp.zsh"
+[ -f "$ZSH_CUSTOM_DIR/tools.zsh" ] && source "$ZSH_CUSTOM_DIR/tools.zsh"
 [ -f "$ZSH_CUSTOM_DIR/selection.zsh" ] && source "$ZSH_CUSTOM_DIR/selection.zsh"
 [ -f "$ZSH_CUSTOM_DIR/ollama.zsh" ] && source "$ZSH_CUSTOM_DIR/ollama.zsh"
 [ -f "$ZSH_CUSTOM_DIR/uv.zsh" ] && source "$ZSH_CUSTOM_DIR/uv.zsh"
-[ -f "$ZSH_CUSTOM_DIR/git.zsh" ] && source "$ZSH_CUSTOM_DIR/git.zsh"
+[ -f "$ZSH_CUSTOM_DIR/commands/_index.zsh" ] && source "$ZSH_CUSTOM_DIR/commands/_index.zsh"
 
 # ===== Private Overrides & Keybindings (Must load last) =====
 [ -f "$HOME/.private" ] && source "$HOME/.private"

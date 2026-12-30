@@ -39,4 +39,4 @@
 # @doc [yt-dlp --help] Show full help and all options
 
 # @doc Show help for yt-dlp commands
-alias ytdlphelp='dothelp yt-dlp.zsh'
+alias ythelp='dothelp yt-dlp.zsh'

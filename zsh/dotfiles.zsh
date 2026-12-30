@@ -1,4 +1,4 @@
-[ -f "${0:A:h}/helpers.zsh" ] && source "${0:A:h}/helpers.zsh" # {0:A:h} current folder
+# dotfiles.zsh — functions for managing the ~/dotfiles repository itself
 
 # @doc Export clean text dotfiles to a summary file on the Desktop
 dotexport() {
@@ -8,6 +8,7 @@ dotexport() {
         -not -name "*.rayconfig"
         -not -name "docs.html"
         -not -name "cspell-words.txt"
+        -not -name "links.conf"
         -not -path "./config/micro/buffers/*"
         -not -path "./config/micro/backups/*"
         -not -path "./raycast/*.rayconfig"
@@ -97,70 +98,8 @@ dotadd() {
     echo "✅ Success!"
     echo "   Moved:  $full_target -> $dest"
     echo ""
-    echo "📋 Copy this line into your ~/dotfiles/install.sh:"
-    echo "link_item \"$install_src\" \"$install_dest\""
-}
-
-
-# @doc Start a local HTTP server and copy its network URL
-pyshare() {
-    local port=${1:-8000}
-    local url="http://$(ipconfig getifaddr en0):$port"
-    echo "$url" | pbcopy
-    echo "Copied & Running: $url"
-    python3 -m http.server "$port"
-}
-
-# @doc Open Yazi and change to the directory selected when it exits
-y() {
-    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-    yazi "$@" --cwd-file="$tmp"
-    if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
-        builtin cd -- "$cwd"
-    fi
-    rm -f -- "$tmp"
-}
-
-# @doc Compare two files of items line by line, ignoring comments and blank lines
-difflist() {
-    local a="$1" b="$2"
-    if [ -z "$a" ] || [ -z "$b" ]; then
-        echo "Usage: difflist <file-a> <file-b>"
-        return 1
-    fi
-    for f in "$a" "$b"; do
-        [ -f "$f" ] || { echo "Error: '$f' not found."; return 1; }
-    done
-
-    # Drop comments and blank lines, normalize whitespace, sort -u.
-    local tmp_a tmp_b
-    tmp_a=$(mktemp) tmp_b=$(mktemp)
-    grep -vE '^[[:space:]]*(#|$)' "$a" | sed -E 's/[[:space:]]+/ /g; s/^ //; s/ $//' | sort -u > "$tmp_a"
-    grep -vE '^[[:space:]]*(#|$)' "$b" | sed -E 's/[[:space:]]+/ /g; s/^ //; s/ $//' | sort -u > "$tmp_b"
-
-    _header "Only in $(basename "$a")" "red"
-    comm -23 "$tmp_a" "$tmp_b"
-
-    _header "Only in $(basename "$b")" "red"
-    comm -13 "$tmp_a" "$tmp_b"
-
-    _header "In both ($(comm -12 "$tmp_a" "$tmp_b" | wc -l | tr -d ' '))" "red"
-
-    rm -f "$tmp_a" "$tmp_b"
-}
-
-# @doc Dump Insiders exts and diff vs main lists.
-vscextdump() {
-    local ext_dir="$HOME/dotfiles/vscode-ide/extensions"
-    local out="$ext_dir/extensions-insiders.txt"
-
-    _header "Exporting VS Code Insiders extensions" "cyan"
-    code-insiders --list-extensions | sort > "$out"
-    echo "Saved to $out"
-
-    # Compare against the common + per-editor lists combined
-    _header "Comparing against extensions-common.txt" "cyan"
-    difflist "$ext_dir/extensions-common.txt" "$out"
+    echo "📋 Add this line to ~/dotfiles/links.conf:"
+    echo "$rel_path|${full_target#$HOME/}"
 }
 
 # @doc Create or replace a symlink between a dotfiles source and home destination
@@ -185,30 +124,4 @@ link_item() {
 
     ln -s "$src" "$dest"
     echo "Linked $dest -> $src"
-}
-
-# Configuration tag for self-documenting dotfiles (JSDoc style)
-_DOTHELP_TAG="@doc"
-
-# @doc Search documented commands and load the selected one into the active prompt
-dothelp() {
-  local zsh_dir="${DOTFILES_DIR:-$HOME/dotfiles}/zsh"
-
-  # Detect the terminal width robustly: tput fails when $TERM is unset, and the
-  # zsh COLUMNS param is 0 until a resize. Query a pseudo-TTY with `stty size`,
-  # falling back to tput and finally to 120.
-  local cols=${COLUMNS:-0}
-  if (( cols == 0 )); then
-    cols=$( { stty size 2>/dev/null || stty size /dev/tty 2>/dev/null || tput cols 2>/dev/null; } | awk '{print $2}')
-  fi
-  (( cols > 20 )) || cols=120
-
-  local selected=$(DOTHHELP_COLS=$(( cols - 2 )) python3 "$zsh_dir/dothelp.py" "$_DOTHELP_TAG" "$zsh_dir" | fzf --prompt="🔍 Dotfiles Help > " --height=45% --reverse --border --query="$*")
-
-  # If a command was selected, extract the first column and push it to the active Zsh prompt
-  if [[ -n "$selected" ]]; then
-    local cmd="${selected%% │*}"
-    cmd="${cmd%"${cmd##*[![:space:]]}"}" # trim trailing spaces
-    print -z "$cmd "
-  fi
 }
