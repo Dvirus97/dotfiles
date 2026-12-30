@@ -1,4 +1,6 @@
 tap "dorlugasigal/annotator"
+tap "nolight132/tap"
+tap "opentubex/tap"
 tap "teddychan/tap"
 tap "tranvuongquocdat/sidescreen"
 # Improved shell history for zsh, bash, fish and nushell
@@ -57,6 +59,8 @@ cask "dorlugasigal/annotator/annotator", trusted: true
 cask "anydesk"
 # Voice and text chat software
 cask "discord"
+# App to build and share containerised applications and microservices
+cask "docker-desktop"
 # Collaborative team software
 cask "figma"
 # JetBrains Mono patched with Nerd Fonts developer icons
@@ -85,6 +89,8 @@ cask "notion"
 cask "ollama-app"
 # Document editor
 cask "onlyoffice"
+# Private YouTube client
+cask "opentubex/tap/opentubex", trusted: true
 # Image editor
 cask "paintbrush"
 # Share audio between two Bluetooth devices
@@ -95,6 +101,8 @@ cask "raycast"
 cask "rustdesk"
 # Use an Android tablet as a low-latency second display over USB or WiFi
 cask "tranvuongquocdat/sidescreen/sidescreen", trusted: true
+# A native, familiar music streaming client
+cask "nolight132/tap/sonora", trusted: true
 # Open-source media center
 cask "stremio"
 # Turn your smartphone into a universal remote control
@@ -108,3 +116,4 @@ cask "vorssaint"
 # Video communication and virtual meeting platform
 cask "zoom"
 npm "@angular/cli"
+npm "openclaw"
