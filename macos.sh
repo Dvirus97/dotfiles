@@ -87,6 +87,11 @@ defaults write com.apple.dock minimize-to-application -bool true
 # Don't automatically rearrange Spaces based on most recent use
 defaults write com.apple.dock mru-spaces -bool false
 
+# Dock: enable scroll-to-open (the commented line below reverts it)
+defaults write com.apple.dock scroll-to-open -bool true #; killall Dock
+# defaults delete com.apple.dock scroll-to-open #; killall Dock
+
+
 # ==========================================
 # 5. Screenshots
 # ==========================================
