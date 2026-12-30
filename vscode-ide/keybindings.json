@@ -61,9 +61,9 @@
     },
 
     // ----- CLAUDE CODE (active) -----
-    { "key": "cmd+i", "command": "claude-code.focusChat" },
-    { "key": "cmd+l", "command": "claude-code.focusChat" },
-    { "key": "cmd+shift+i", "command": "claude-code.toggleInlineChat" }
+    { "key": "cmd+i", "command": "claude-vscode.focus" },
+    { "key": "cmd+l", "command": "claude-vscode.addToChat" },
+    { "key": "cmd+shift+i", "command": "claude-vscode.toggleFocusView" }
 
     // ----- COPILOT (legacy) -----
     // { "key": "cmd+i", "command": "-continue.focusEdit" },
