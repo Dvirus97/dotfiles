@@ -7,15 +7,15 @@ Personal terminal configuration, shared IDE settings, local AI tooling, macOS sy
 - **`zshrc`** – Core Zsh configuration: PATH exports (deduped with `typeset -U path`), history settings, tool initialization (`atuin`, `starship`, `fzf`, `zoxide`), Homebrew plugins, and sourcing of the modular `zsh/` files.
 - **`zsh/`** – Modular Zsh configuration files loaded by `zshrc`:
     - `aliases.zsh` – Terminal shortcuts (`eza`, `bat`, `python`, `code`/`vscode`/`cursor`, `uvinit`, `fixnb`, `brewdump`, `dotdocs`, `dh`).
-    - `functions.zsh` – Helper functions (`dotpush`, `dotadd`, `dotexport`, `pyshare`, `y`, `link_item`, `dothelp`).
+    - `dotfiles.zsh` – Repository management functions (`dotpush`, `dotadd`, `dotexport`, `link_item`).
+    - `dothelp.zsh` – Fuzzy-search cheat sheet of all `@doc`-tagged commands.
+    - `tools.zsh` – Daily-use helpers (`pyshare`, `y`, `difflist`, `vscextdump`, `smoke`).
     - `helpers.zsh` – Low-level helpers (`_spinner`, `_run_with_spinner`, `_set_config_var`) used by the Ollama tools.
-    - `homebrew.zsh` – `@doc` cheat sheet of common `brew` commands for `dothelp`.
-    - `uv.zsh` – `@doc` cheat sheet of common `uv` commands for `dothelp` (`uvhelp`).
-    - `git.zsh` – `@doc` cheat sheet of common `git` commands for `dothelp` (`githelp`, `gdiff`).
+    - `commands/` – `@doc` cheat sheets for `dothelp`: `git.zsh`, `homebrew.zsh`, `uv.zsh`, `docker.zsh`, `caffeinate.zsh`, `typst.zsh`, `yt-dlp.zsh`, `notes.zsh`. Auto-loaded by `commands/_index.zsh`.
     - `ollama.zsh` – Local AI toolkit: env vars, `oswitch`, `oask`, `gcm`, `ostop`, `owarm`, `odisk`, `ol`/`ops`/`olog`/`ohelp`.
     - `selection.zsh` – Standard macOS `Shift+Arrow` text selection and multi-step `Cmd+Z` / `Cmd+Shift+Z` Undo/Redo.
-    - `notes.zsh` – Personal shell reference notes and parameter expansion cheat sheet.
-- **`install.sh`** – Automated bootstrap script that installs Homebrew, Brewfile packages, Bun, Angular CLI, symlinks (including `.gitconfig`, `.gitattributes_global`, `micro`, Continue, and `chatLanguageModels.json`), and applies `macos.sh`.
+- **`install.sh`** – Automated bootstrap script that installs Homebrew, Brewfile packages, Bun, Angular CLI, symlinks (driven by `links.conf`), and applies `macos.sh`.
+- **`links.conf`** – Symlink manifest for `install.sh`: one `src|dest` line per link. Adding a new config = one line here, no script changes needed.
 - **`gitconfig`** – Global Git configuration symlinked to `~/.gitconfig` (LFS filter, user identity, `core.attributesfile`, and the `pandoc` textconv diff driver). Contains no secrets.
 - **`gitattributes_global`** – Global Git attributes symlinked to `~/.gitattributes_global`; maps `*.docx diff=pandoc` so Word documents diff as readable Markdown via `pandoc` (installed via `Brewfile`).
 - **`macos.sh`** – Automated macOS system preferences (key repeat, Trackpad tap-to-click & 3-finger gestures, Finder list view, Dock auto-hide, Screenshots folder, lock security).
@@ -118,10 +118,11 @@ chmod +x ~/dotfiles/install.sh && ~/dotfiles/install.sh
 
 - **Open Interactive Docs:** Run `dotdocs` to open the visual guide in your browser.
 - **Search Commands:** Run `dothelp <term>` (or `dh <term>`) to fuzzy-search every `@doc`-documented command (aliases, functions, `brew`, `uv`, `git`, `ollama`) and load the selection into the prompt.
-- **Add New Configs:** Run `dotadd <path-to-file-or-folder>` (then copy the printed `link_item` line into `install.sh`).
+- **Add New Configs:** Run `dotadd <path-to-file-or-folder>` (then copy the printed `src|dest` line into `links.conf`).
 - **Update Brewfile:** Run `brewdump` to save newly installed Homebrew packages without VS Code extensions or Mac App Store apps.
 - **Sync VS Code extensions:** Run `vscextdump` to dump the installed VS Code Insiders extension list into `vscode-ide/extensions/extensions-insiders.txt` and diff it against the common list.
 - **Sync to GitHub:** Run `dotpush "Commit message"` from anywhere.
+- **Syntax Check:** Run `smoke` to syntax-check all zsh files and compile `dothelp.py` (also runs automatically as a git pre-commit hook).
 - **Pull Updates on Another Mac:** Run `cd ~/dotfiles && git pull`.
 
 ## Local AI Tools (Ollama)

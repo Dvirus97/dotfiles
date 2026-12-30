@@ -56,22 +56,33 @@
     - `vscextdump` -> dumps installed VS Code Insiders extensions to `vscode-ide/extensions/extensions-insiders.txt` and diffs against the common list
     - `dotdocs` -> `open ~/dotfiles/docs.html`
     - `dh` -> Shortcut for `dothelp`
-2. **`zsh/functions.zsh`**:
+2. **`zsh/dotfiles.zsh`**: Repository management functions.
     - `dotpush "msg"` -> Stages, commits, and pushes `~/dotfiles` to GitHub from any directory.
-    - `dotadd <path>` -> Safely moves a file/folder from `$HOME` into `~/dotfiles`, creates a symlink back, and prints the exact `link_item` line to add to `install.sh`.
+    - `dotadd <path>` -> Safely moves a file/folder from `$HOME` into `~/dotfiles`, creates a symlink back, and prints the exact `src|dest` line to add to `links.conf`.
     - `link_item <src> <dest>` -> Creates/replaces a symlink; backs up existing real files to `.backup` first (used by `install.sh` and `dotadd`).
-    - `dotexport` -> Exports all clean text configs/scripts from `~/dotfiles` into `~/Desktop/dotfiles-all.txt` using an `excludes` array (skips dotfiles, `*.rayconfig`, `docs.html`, `cspell-words.txt`, `config/micro/buffers`, `config/micro/backups`, `extensions-insiders.txt`).
+    - `dotexport` -> Exports all clean text configs/scripts from `~/dotfiles` into `~/Desktop/dotfiles-all.txt` using an `excludes` array (skips dotfiles, `*.rayconfig`, `docs.html`, `cspell-words.txt`, `links.conf`, `config/micro/buffers`, `config/micro/backups`, `extensions-insiders.txt`).
+3. **`zsh/dothelp.zsh`**: Fuzzy-search cheat sheet of all `@doc`-tagged commands.
+    - `dothelp [term]` -> Fuzzy-searches (fzf) all `# @doc`-tagged commands across `zsh/*.zsh` and `zsh/commands/*.zsh` and pushes the selected command into the prompt.
+4. **`zsh/tools.zsh`**: Daily-use helper functions.
     - `pyshare [port]` -> Starts `python3 -m http.server` and copies the local LAN URL (`en0`) to clipboard.
     - `y` -> Yazi wrapper that changes the shell's working directory on exit (`q`).
-    - `dothelp [term]` -> Fuzzy-searches (fzf) all `# @doc`-tagged commands across `zsh/*.zsh` and pushes the selected command into the prompt.
-3. **`zsh/helpers.zsh`** (loaded by `ollama.zsh`):
+    - `difflist <file-a> <file-b>` -> Compares two files line by line, ignoring comments and blank lines.
+    - `vscextdump` -> Dumps installed VS Code Insiders extensions and diffs against the common list.
+    - `smoke` -> Syntax-checks all zsh files and compiles `dothelp.py` (also runs automatically as a git pre-commit hook via `scripts/pre-commit`).
+5. **`zsh/helpers.zsh`** (loaded explicitly by `zshrc` and by `ollama.zsh`):
     - `_spinner <pid> <msg>` -> Animated spinner while a PID is alive.
     - `_run_with_spinner <msg> <cmd...>` -> Runs a command in background with spinner, captures output to a temp file, prints it on success (Ctrl+C safe).
     - `_set_config_var <file> <key> <value>` -> Safely rewrites a `KEY="value"` line in a config file (used by `oswitch -p`).
-4. **`zsh/homebrew.zsh`**: `@doc` cheat sheet of common `brew` commands (install/uninstall/upgrade/list/search/info/outdated/cleanup/doctor/services/bundle/leaves) surfaced through `dothelp`.
-   - **`zsh/uv.zsh`**: `@doc` cheat sheet of common `uv` commands (init/add/remove/sync/lock/run/venv/python/pip/tool/build/publish/cache) surfaced through `dothelp`; `uvhelp` alias.
-   - **`zsh/git.zsh`**: `@doc` cheat sheet of common `git` commands (setup/status/staging/branches/merge/rebase/remotes/stash/undo/tags/submodules/worktrees) surfaced through `dothelp`; `githelp` and `gdiff` (`git diff | code -`) aliases.
-5. **`zsh/ollama.zsh`**: Local AI toolkit (main model default: `qwen4:35b-a3b-dflash2-nvfp4`):
+6. **`zsh/commands/`**: `@doc` cheat sheets auto-loaded by `commands/_index.zsh`:
+    - `git.zsh` -> Common git commands; `githelp` and `gdiff` aliases.
+    - `homebrew.zsh` -> Common brew commands.
+    - `uv.zsh` -> Common uv commands; `uvhelp` alias.
+    - `docker.zsh` -> Common docker commands.
+    - `caffeinate.zsh` ->caffeinate wrapper commands.
+    - `typst.zsh` -> Typst document commands.
+    - `yt-dlp.zsh` -> yt-dlp download commands; `ythelp` alias.
+    - `notes.zsh` -> Reference cheat sheet for `bat` flags, Zsh test operators, and parameter expansion.
+7. **`zsh/ollama.zsh`**: Local AI toolkit (main model default: `qwen4:35b-a3b-dflash2-nvfp4`):
     - Env: `OLLAMA_KEEP_ALIVE="60m"`, `OLLAMA_CONTEXT_LENGTH="16384"`, plus Claude Code routing (`ANTHROPIC_BASE_URL="http://localhost:11434"`, `ANTHROPIC_AUTH_TOKEN="ollama"`, `ANTHROPIC_MODEL="qwen4:35b-a3b-dflash2-nvfp4"`).
     - `oswitch [model] [-p|--permanent]` -> Switch active model (fzf picker without argument); `-p` persists the choice into `ollama.zsh`, then offers to unload & warm up the new model.
     - `ol` / `ops` / `olog` -> List installed models / models loaded in RAM / live server log.
@@ -81,10 +92,8 @@
     - `oask "q"` -> Ask the active model (supports piped input, e.g. `git status | oask "..."`); output rendered via `glow`.
     - `gcm [-s|--status]` -> Generate a Conventional Commit message from staged changes (or `git status -s` with `-s`) and optionally commit.
     - `ohelp` -> `dothelp ollama.zsh` cheat sheet.
-6. **`zsh/selection.zsh`**:
+8. **`zsh/selection.zsh`**:
     - Implements standard desktop text selection (`Shift+Arrow`, `Option+Shift+Arrow`, `Cmd+Shift+Arrow`), region deletion on `Backspace`, and multi-step `undo` (`^[[201~`) / `redo` (`^[[202~`) in Zsh line editor (sequences sent by Ghostty for `Cmd+Z` / `Cmd+Shift+Z`).
-7. **`zsh/notes.zsh`**:
-    - Reference cheat sheet for `bat` flags, Zsh test operators, and parameter expansion.
 
 ---
 
@@ -128,8 +137,8 @@ Maps macOS `Cmd` and `Option` shortcuts into terminal escape sequences so Zsh an
 
 ## 5. Rules for AI Agent Assisting in This Repo
 
-1. **Adding New Configs:** Always use or follow the `dotadd` pattern (move to `~/dotfiles`, symlink to `$HOME`, and add `link_item` to `install.sh`).
-2. **Modifying `zshrc`:** Keep `zshrc` lean. Put aliases in `zsh/aliases.zsh`, functions in `zsh/functions.zsh`, and keybindings in `zsh/selection.zsh`. Ensure `zsh/*.zsh` stays at the bottom of `zshrc` after plugins.
+1. **Adding New Configs:** Always use or follow the `dotadd` pattern (move to `~/dotfiles`, symlink to `$HOME`, and add a `src|dest` line to `links.conf`).
+2. **Modifying `zshrc`:** Keep `zshrc` lean. Put aliases in `zsh/aliases.zsh`, repo-management functions in `zsh/dotfiles.zsh`, daily helpers in `zsh/tools.zsh`, and keybindings in `zsh/selection.zsh`. New `@doc` cheat sheets go in `zsh/commands/` (auto-loaded by `_index.zsh`). Ensure `zsh/*.zsh` stays at the bottom of `zshrc` after plugins.
 3. **Modifying `macos.sh`:** Never enable `TrackpadThreeFingerDrag` or `NSAutomaticSpellingCorrectionEnabled -bool false`. Keep Finder List View icon/text sizes at `32`/`16`.
 4. **Documentation Sync:** Whenever adding/changing aliases, functions, or system behaviors, remind the user or update `README.md`, `AGENTS.md`, and `docs.html` accordingly, then commit via `dotpush`.
 5. **Sensitive Data:** Never commit secrets, tokens, or personal credentials to `~/dotfiles`; place them in `~/.private` (sourced automatically by `zshrc`).

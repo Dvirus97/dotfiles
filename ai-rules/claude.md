@@ -47,6 +47,10 @@ applyTo: "**"
 ### No Unsolicited Changes
 - Do not refactor unrelated code or add extra dependencies unless explicitly requested
 
+## Web Access
+- The built-in `WebSearch` tool is unavailable in this local setup. Never call `WebSearch`.
+- Whenever you need live information or web pages, use the `Bash` tool with `curl` or a short Python script (`urllib` / `requests`).
+
 ## Safety & Best Practices
 
 ### System Awareness

@@ -332,14 +332,17 @@
           <ul class="clean-list">
             <li><code>zshrc</code> — הגדרות הליבה של Zsh, נתיבי PATH (עם <code>typeset -U path</code> למניעת כפילויות),
               היסטוריה משותפת, אתחול כלים ופלאגינים.</li>
-            <li><code>zsh/</code> — קובצי Zsh מודולריים: <code>aliases.zsh</code> (קיצורים), <code>functions.zsh</code>
-              (פונקציות עזר, כולל <code>dothelp</code>), <code>helpers.zsh</code> (ספינר ועזרי הרצת פקודות),
-              <code>ollama.zsh</code> (כלי בינה מלאכותית מקומית), <code>homebrew.zsh</code> (צ'יט פקודות brew),
-              <code>uv.zsh</code> (צ'יט פקודות uv), <code>git.zsh</code> (צ'יט פקודות git),
-              <code>selection.zsh</code> (סימון טקסט ו-Undo רב-שלבי) ו-<code>notes.zsh</code>.
+            <li><code>zsh/</code> — קובצי Zsh מודולריים: <code>aliases.zsh</code> (קיצורים), <code>dotfiles.zsh</code>
+              (פונקציות ניהול ריפו: <code>dotpush</code>, <code>dotadd</code>, <code>dotexport</code>), <code>dothelp.zsh</code>
+              (חיפוש פקודות), <code>tools.zsh</code> (עזרי יום-יום: <code>pyshare</code>, <code>y</code>, <code>smoke</code>),
+              <code>helpers.zsh</code> (ספינר ועזרי הרצת פקודות), <code>ollama.zsh</code> (כלי בינה מלאכותית מקומית),
+              <code>selection.zsh</code> (סימון טקסט ו-Undo רב-שלבי), ו-<code>commands/</code> (צ'יט פקודות <code>@doc</code>:
+              git, brew, uv, docker, typst, yt-dlp, notes — נטענים אוטומטית ע"י <code>_index.zsh</code>).
             </li>
 
             <li><code>install.sh</code> — סקריפט ההתקנה הראשי שמחבר הכל ומריץ את ההתקנות.</li>
+            <li><code>links.conf</code> — מניפסט לינקים סימבוליים: שורה אחת לכל לינק בפורמט <code>src|dest</code>.
+              תוספת קונפיגורציה חדשה = שורה אחת כאן, בלי לשנות את <code>install.sh</code>.</li>
             <li><code>gitconfig</code> — הגדרות Git גלובליות (מקושר ל-<code>~/.gitconfig</code>): LFS, זהות משתמש,
               <code>core.attributesfile</code> ומנהל ה-diff של <code>pandoc</code>. ללא סודות או טוקנים.</li>
             <li><code>gitattributes_global</code> — מאפיינים גלובליים (מקושר ל-<code>~/.gitattributes_global</code>):
@@ -589,22 +592,11 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
           <li><strong>3. Bun &amp; Angular CLI:</strong> מתקין את <code>bun</code> ודרכו מתקין גלובלית את
             <code>@angular/cli</code>.
           </li>
-          <li><strong>4. Symlinks (מגבה קבצים קיימים ל-<code>.backup</code> לפני החלפה):</strong><br />
-            <code>~/.zshrc</code> &larr; <code>~/dotfiles/zshrc</code><br />
-            <code>~/.config/starship.toml</code> &larr; <code>~/dotfiles/config/starship.toml</code><br />
-            <code>~/.config/ruff/ruff.toml</code> &larr; <code>~/dotfiles/config/ruff/ruff.toml</code><br />
-            <code>~/.config/yazi</code> &larr; <code>~/dotfiles/config/yazi</code><br />
-            <code>~/.config/ghostty/config.ghostty</code> &larr;
-            <code>~/dotfiles/config/ghostty/config.ghostty</code><br />
-            <code>~/.config/micro</code> &larr; <code>~/dotfiles/config/micro</code><br />
-            <code>~/.continue/config.yaml</code> &larr; <code>~/dotfiles/continue/config.yaml</code><br />
-            <code>~/.continue/rules</code> &larr; <code>~/dotfiles/ai-rules</code><br />
-            <code>~/.gitconfig</code> &larr; <code>~/dotfiles/gitconfig</code><br />
-            <code>~/.gitattributes_global</code> &larr; <code>~/dotfiles/gitattributes_global</code><br />
-            <code>~/raycast-scripts</code> &larr; <code>~/dotfiles/raycast-scripts</code><br />
-            <code>chatLanguageModels.json</code> עבור <strong>VS Code</strong> ו-<strong>VS Code Insiders</strong><br />
-            <code>settings.json</code>, <code>keybindings.json</code>, <code>snippets/</code> עבור <strong>VS
-              Code</strong>, <strong>VS Code Insiders</strong> ו-<strong>Cursor</strong>.
+          <li><strong>4. Symlinks (מגבה קבצים קיימים ל-<code>.backup</code> לפני החלפה):</strong>
+            כל הלינקים מוגדרים ב-<code>links.conf</code> (פורמט <code>src|dest</code>) — תוספת קונפיגורציה חדשה
+            היא שורה אחת בקובץ, בלי לשנות את <code>install.sh</code>. בנוסף, <code>settings.json</code>,
+            <code>keybindings.json</code> ו-<code>snippets/</code> מקושרים ל-<strong>VS Code</strong>,
+            <strong>VS Code Insiders</strong> ו-<strong>Cursor</strong> בלולאה ייעודית.
           </li>
           <li><strong>5. הרצת <code>macos.sh</code>:</strong> מחיל אוטומטית את כל הגדרות המערכת של macOS.</li>
         </ul>
@@ -875,8 +867,8 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
           </li>
           <li>
             <strong>3. הוספת קובץ קונפיגורציה חדש לריפו:</strong><br />
-            הרץ <code>dotadd ~/.config/some-app</code> &larr; העתק את שורת ה-<code>link_item</code> שתודפס בטרמינל והדבק
-            אותה לתוך <code>install.sh</code>.
+            הרץ <code>dotadd ~/.config/some-app</code> &larr; העתק את שורת ה-<code>src|dest</code> שתודפס בטרמינל והדבק
+            אותה לתוך <code>links.conf</code>.
           </li>
           <li>
             <strong>4. עדכון גיבוי Raycast:</strong><br />
