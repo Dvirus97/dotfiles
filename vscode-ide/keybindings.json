@@ -67,5 +67,6 @@
 
     // ----- COPILOT (legacy) -----
     // { "key": "cmd+i", "command": "-continue.focusEdit" },
-    // { "key": "cmd+l", "command": "-continue.focusContinueInput" }
+    // { "key": "cmd+l", "command": "-continue.focusContinueInput" },
+    // { "key": "cmd+l", "command": "github.copilot.chat.attachSelection" }
 ]
