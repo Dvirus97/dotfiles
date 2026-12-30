@@ -296,23 +296,46 @@
         }
     ],
     "claudeCode.preferredLocation": "panel",
+    "claudeCode.disableLoginPrompt": true,
+    "claudeCode.newLook": true,
     "claudeCode.environmentVariables": [
         {
-            "name": "ANTHROPIC_BASE_URL",
-            "value": "http://localhost:8082"
+            "name":"ANTHROPIC_BASE_URL",
+            "value": "http://localhost:11434"
         },
         {
             "name": "ANTHROPIC_AUTH_TOKEN",
-            "value": "freecc"
+            // "value": "freecc"
+            "value": "ollama"
         },
         {
-            "name": "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY",
-            "value": "1"
+            "name": "CLAUDE_CODE_AUTO_MODE_SERVER",
+            "value": "0"
         },
         {
-            "name": "CLAUDE_CODE_AUTO_COMPACT_WINDOW",
-            "value": "190000"
-        }
+            "name":"ANTHROPIC_API_KEY",
+            "value": ""
+        },
+        {
+            "name":"ANTHROPIC_MODEL",
+            "value": "qwen4:35b-a3b-dflash2-nvfp4"
+        },
+        {
+            "name": "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+            "value": "qwen4:35b-a3b-dflash2-nvfp4"
+        },
+        // {
+        //     "name": "ANTHROPIC_BASE_URL",
+        //     "value": "http://localhost:8082"
+        // },
+        // {
+        //     "name": "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY",
+        //     "value": "1"
+        // },
+        // {
+        //     "name": "CLAUDE_CODE_AUTO_COMPACT_WINDOW",
+        //     "value": "190000"
+        // }
     ],
     "chat.editor.fontSize": 20,
     "chat.fontSize": 20,
