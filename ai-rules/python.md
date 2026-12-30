@@ -20,6 +20,7 @@ applyTo: "**/*.{py,ipynb}"
 ## Formatting & Linting (Ruff)
 
 - **Follow `ruff.toml`:** Keep lines concise, sort imports cleanly, and avoid unused variables or imports.
+- **Always run Ruff via `uvx`:** When asked to fix a file, fix types, or check Ruff errors, use `uvx ruff check <file>` and `uvx ruff format <file>` (add `--fix` for autofixes). Ruff is usually NOT installed in the project or globally, so never assume `ruff` is on PATH or install it into the project; `uvx` runs it ephemerally.
 - **String Formatting:** Always use f-strings over `.format()` or `%` formatting.
 - **Paths:** Prefer `pathlib.Path` over `os.path` for file and directory operations.
 
