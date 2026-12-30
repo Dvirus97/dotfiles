@@ -8,6 +8,7 @@ AUTOINCREMENT
 Blazor
 Brașov
 Bson
+caffeinate
 Cheatsheet
 checkmark
 Clac
@@ -23,6 +24,7 @@ dgram
 DISMISSABLES
 dotenv
 dothelp
+DOTHHELP
 dvir
 dvirus
 eliran

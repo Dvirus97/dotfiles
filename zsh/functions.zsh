@@ -194,41 +194,16 @@ _DOTHELP_TAG="@doc"
 dothelp() {
   local zsh_dir="${DOTFILES_DIR:-$HOME/dotfiles}/zsh"
 
-  local selected=$(python3 -c '
-import glob, os, re, sys
+  # Detect the terminal width robustly: tput fails when $TERM is unset, and the
+  # zsh COLUMNS param is 0 until a resize. Query a pseudo-TTY with `stty size`,
+  # falling back to tput and finally to 120.
+  local cols=${COLUMNS:-0}
+  if (( cols == 0 )); then
+    cols=$( { stty size 2>/dev/null || stty size /dev/tty 2>/dev/null || tput cols 2>/dev/null; } | awk '{print $2}')
+  fi
+  (( cols > 20 )) || cols=120
 
-tag = sys.argv[1]
-zsh_dir = sys.argv[2]
-
-# Matches "# @doc Description" OR "# @doc [custom_cmd] Description"
-pattern = re.compile(r"^\s*#\s*" + re.escape(tag) + r"\s+(?:\[([^\]]+)\]\s+)?(.+)$")
-cmd_pattern = re.compile(r"^\s*(?:alias\s+|function\s+)?([a-zA-Z0-9_-]+)\s*(?:=|\(\))")
-
-items = []
-for path in sorted(glob.glob(os.path.join(zsh_dir, "*.zsh"))):
-    filename = os.path.basename(path)
-    with open(path, encoding="utf-8") as f:
-        lines = f.readlines()
-    for i, line in enumerate(lines):
-        m = pattern.match(line)
-        if m and (m.group(1) or i + 1 < len(lines)):
-            custom_cmd, desc = m.group(1), m.group(2).strip()
-            if custom_cmd:
-                cmd = custom_cmd.strip()
-            else:
-                cmd_match = cmd_pattern.match(lines[i + 1])
-                cmd = cmd_match.group(1) if cmd_match else "unknown"
-            items.append((cmd, desc, filename))
-
-if not items:
-    sys.exit(0)
-
-max_cmd = max(len(x[0]) for x in items)
-max_desc = max(len(x[1]) for x in items)
-
-for cmd, desc, filename in items:
-    print(f"{cmd:<{max_cmd}}  │  {desc:<{max_desc}}  │  {filename}")
-' "$_DOTHELP_TAG" "$zsh_dir" | fzf --prompt="🔍 Dotfiles Help > " --height=45% --reverse --border --query="$*")
+  local selected=$(DOTHHELP_COLS=$(( cols - 2 )) python3 "$zsh_dir/dothelp.py" "$_DOTHELP_TAG" "$zsh_dir" | fzf --prompt="🔍 Dotfiles Help > " --height=45% --reverse --border --query="$*")
 
   # If a command was selected, extract the first column and push it to the active Zsh prompt
   if [[ -n "$selected" ]]; then
