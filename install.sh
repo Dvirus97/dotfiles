@@ -105,6 +105,7 @@ link_item "$DOTFILES_DIR/continue/config.yaml" "$HOME/.continue/config.yaml"
 link_item "$DOTFILES_DIR/ai-rules" "$HOME/.continue/rules"
 link_item "$DOTFILES_DIR/vscode-ide/chatLanguageModels.json" "$HOME/Library/Application Support/Code/User/chatLanguageModels.json"
 link_item "$DOTFILES_DIR/vscode-ide/chatLanguageModels.json" "$HOME/Library/Application Support/Code - Insiders/User/chatLanguageModels.json"
+link_item "$DOTFILES_DIR/ai-rules/claude.md" "$HOME/.claude/CLAUDE.md"
 
 # ==========================================
 # Section 8: Link Editor Configs (VS Code, Insiders, Cursor)
@@ -129,6 +130,16 @@ echo "Applying macOS system preferences..."
 if [ -f "$DOTFILES_DIR/macos.sh" ]; then
     chmod +x "$DOTFILES_DIR/macos.sh"
     "$DOTFILES_DIR/macos.sh"
+fi
+
+# ==========================================
+# Enable Touch ID for sudo
+# ==========================================
+if [[ ! -f /etc/pam.d/sudo_local ]] || ! grep -q "^auth.*pam_tid.so" /etc/pam.d/sudo_local; then
+    echo "Enabling Touch ID for sudo..."
+    sed "s/^#auth/auth/" /etc/pam.d/sudo_local.template | sudo tee /etc/pam.d/sudo_local > /dev/null
+else
+    echo "Touch ID for sudo is already enabled."
 fi
 
 echo ""
