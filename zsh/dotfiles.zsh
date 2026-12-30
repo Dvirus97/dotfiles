@@ -36,6 +36,23 @@ dotpush() {
     )
 }
 
+# @doc Toggle the cmd+l / cmd+i / cmd+shift+i block between Claude Code and Copilot
+kb_ai() {
+    local file="$HOME/dotfiles/vscode-ide/keybindings.json"
+    local script="$HOME/dotfiles/scripts/keybindings/toggle.py"
+
+    if [[ ! -f "$file" ]]; then
+        echo "Error: '$file' not found."
+        return 1
+    fi
+    if [[ ! -f "$script" ]]; then
+        echo "Error: '$script' not found."
+        return 1
+    fi
+
+    python3 "$script" "$file"
+}
+
 # @doc Move a home config into dotfiles and replace it with a symlink
 dotadd() {
     local target="$1"

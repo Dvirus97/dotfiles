@@ -52,12 +52,21 @@
     // ==========================================
     // AI & Chat Shortcuts
     // ==========================================
-    { "key": "cmd+i", "command": "-continue.focusEdit" },
-    { "key": "cmd+l", "command": "-continue.focusContinueInput" },
-    { "key": "cmd+l", "command": "github.copilot.chat.attachSelection" },
+
+    // Shared: always active
     {
         "key": "cmd+e",
         "command": "-cursor.toggleAgentWindowIDEUnification",
         "when": "!isGlass && workbenchState != 'empty'"
-    }
+    },
+
+    // ----- CLAUDE CODE (active) -----
+    { "key": "cmd+i", "command": "claude-code.focusChat" },
+    { "key": "cmd+l", "command": "claude-code.focusChat" },
+    { "key": "cmd+shift+i", "command": "claude-code.toggleInlineChat" }
+
+    // ----- COPILOT (legacy) -----
+    // { "key": "cmd+i", "command": "-continue.focusEdit" },
+    // { "key": "cmd+l", "command": "-continue.focusContinueInput" },
+    // { "key": "cmd+l", "command": "github.copilot.chat.attachSelection" }
 ]
