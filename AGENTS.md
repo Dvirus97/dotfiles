@@ -132,6 +132,7 @@ Maps macOS `Cmd` and `Option` shortcuts into terminal escape sequences so Zsh an
 
 - **`raycast/`**: Full `.rayconfig` backup, `Snippets.json` (personal links/emails/phone), and `romanian-snippets.json` (`;a`->`ă`, `;aa`->`â`, `;i`->`î`, `;s`->`ș`, `;t`->`ț` + uppercase).
 - **`raycast-scripts/`**: Custom Bash/AppleScript commands (`first-monitor.sh` for Fire TV toggle, `radio.sh` for Glglz radio + volume control, `setdisplaybrightness.sh`, `volume-up-small.sh`, `volume-down-small.sh`).
+- **Unified Remote**: Custom remote at `~/Library/Application Support/Unified Remote/Remotes/Custom/Dvirus Remote/` (Lua logic + XML layout). Managed as a **separate Git repository** at `https://github.com/Dvirus97/Dvirus-Remote.git`. Not symlinked into `~/dotfiles` — edit and push independently from the app's folder. On a new Mac: clone the repo into the Custom folder and register the path via Remote Manager (right-click tray icon → Remotes → Open Manager → `+` → Custom → add the path).
 
 ---
 

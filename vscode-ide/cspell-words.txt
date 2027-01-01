@@ -81,6 +81,7 @@ oopsie
 OPENROUTER
 osascript
 outdir
+owarm
 pathlib
 playpause
 popovertarget
@@ -105,6 +106,7 @@ signin
 Splitted
 stremio
 tabnine
+Telco
 timeband
 Todos
 Trackpad

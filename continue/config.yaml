@@ -25,6 +25,9 @@ models:
       model: qwen2.5-coder:7b
       roles:
           - autocomplete
+      autocompleteOptions:
+          maxPromptTokens: 1024
+          debounceDelay: 120
 
     # 3. very fast model for tab compete (ms)
     - name: Qwen 2.5 Coder 1.5B (Fast Autocomplete)
@@ -32,3 +35,13 @@ models:
       model: qwen2.5-coder:1.5b
       roles:
           - autocomplete
+
+    - name: Qwen 2.5 Coder 3B (Autocomplete + Quick Edit)
+      provider: ollama
+      model: qwen2.5-coder:3b
+      roles:
+          - autocomplete
+          - edit
+      autocompleteOptions:
+          maxPromptTokens: 1024
+          debounceDelay: 120

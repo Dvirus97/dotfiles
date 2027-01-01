@@ -5,6 +5,13 @@
 export OLLAMA_KEEP_ALIVE="60m"
 export OLLAMA_CONTEXT_LENGTH="16384"
 
+export OLLAMA_KV_CACHE_DISK_SIZE="15GiB"
+export OLLAMA_KV_CACHE_DISK_TTL="12h"
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  launchctl setenv OLLAMA_KV_CACHE_DISK_SIZE "15GiB"
+  launchctl setenv OLLAMA_KV_CACHE_DISK_TTL "12h"
+fi
+
 # route Claude Code to local Ollama server
 export ANTHROPIC_BASE_URL="http://localhost:11434"
 export ANTHROPIC_AUTH_TOKEN="ollama"
@@ -48,6 +55,8 @@ alias ol="_ollama_header 'Installed Models (ollama list)' && ollama list"
 alias ops="_ollama_header 'Active in GPU/RAM (Process Status) (ollama ps)' && ollama ps"
 # @doc Tail the live Ollama server log
 alias olog="_ollama_header 'Live Server Logs (Ctrl+C to exit)' && tail -f ~/.ollama/logs/server.log"
+# @doc warm main model (owarm alias)
+alias ow="owarm"
 
 # @doc Unload all active Ollama models from RAM/GPU
 ostop() {
@@ -77,6 +86,7 @@ owarm() {
   _run_with_spinner "Loading model into RAM..." ollama run "$model" "" > /dev/null
   print -P "%B%F{green}🔥 $model is hot and ready in RAM!%f%b\n"
 }
+
 
 # @doc Show Ollama model disk usage and available SSD space
 odisk() {

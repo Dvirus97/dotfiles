@@ -39,6 +39,7 @@
         "body": [
             "###########################",
             "from pathlib import Path",
+            "",
             "from dotenv import load_dotenv",
             "from langchain_ollama import ChatOllama",
             "",
@@ -61,6 +62,7 @@
             "# ==== init ollama ====",
             "import os",
             "from pathlib import Path",
+            "",
             "from dotenv import load_dotenv",
             "from langchain_openai import ChatOpenAI",
             "from pydantic import SecretStr",

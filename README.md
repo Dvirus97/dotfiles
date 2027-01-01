@@ -32,6 +32,7 @@ Personal terminal configuration, shared IDE settings, local AI tooling, macOS sy
     - `micro/` – `micro` editor bindings (multi-step Undo/Redo via `\x1b[201~` / `\x1b[202~`).
 - **`raycast/`** – Raycast exported settings (`.rayconfig`), `Snippets.json`, and `romanian-snippets.json`.
 - **`raycast-scripts/`** – Custom Bash/AppleScript commands for Raycast (`first-monitor.sh`, `radio.sh`, `setdisplaybrightness.sh`, `volume-up-small.sh`, `volume-down-small.sh`).
+- **Unified Remote (`~/Library/Application Support/Unified Remote/Remotes/Custom/Dvirus Remote/`)** – Custom remote for the Unified Remote app (Lua logic + XML layout). Managed as a **separate Git repository** at `https://github.com/Dvirus97/Dvirus-Remote.git`. Not symlinked into `~/dotfiles` — edit directly in the app's folder and push independently with `git add/commit/push`. To set up on a new Mac, clone the repo into the Custom folder and register the path in the app's Remote Manager (see docs below).
 - **`vscode-ide/`** – Unified configuration shared across **VS Code**, **VS Code Insiders**, and **Cursor**:
     - `settings.json` – Global editor settings, formatters, and language preferences.
     - `keybindings.json` – Custom keyboard shortcuts.

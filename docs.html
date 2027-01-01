@@ -371,6 +371,7 @@
               OpenRouter, Ollama).</li>
             <li><code>raycast/</code> — קובץ גיבוי מלא (<code>.rayconfig</code>) וסניפטים (כולל רומנית).</li>
             <li><code>raycast-scripts/</code> — סקריפטי אוטומציה אישיים (Fire TV, רדיו גלגלצ, בהירות וווליום).</li>
+            <li><strong>Unified Remote</strong> — remote מותאם אישית (Lua + XML) ב-<code>~/Library/Application Support/Unified Remote/Remotes/Custom/Dvirus Remote/</code>. מנוהל כריפו Git נפרד: <code>https://github.com/Dvirus97/Dvirus-Remote.git</code>. לא מקושר ל-<code>~/dotfiles</code> — עורכים ישירות בתיקייה ודוחפים בנפרד.</li>
           </ul>
         </div>
       </div>
@@ -567,6 +568,35 @@ grep -E -v '^\s*(#|$)' ~/dotfiles/vscode-ide/extensions/extensions-common.txt ~/
             </ul>
             <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">התאמה ידנית בלבד — אין
               <code>defaults write</code> עבור מקשי מודיפיקטור. גם מודפס בסוף <code>macos.sh</code> אחרי כל ההתקנות.
+            </p>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-step="12">
+          <input type="checkbox" onchange="updateProgress()" />
+          <div class="checklist-body">
+            <span class="badge badge-manual">ידני — שלב 12</span> <strong>שחזור Unified Remote</strong>
+            <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">
+              הריפו של ה-Remote מנוהל בנפרד מ-<code>~/dotfiles</code>. שכפל אותו לנתיב של Unified Remote ורשום אותו ב-Remote Manager:
+            </p>
+            <ol style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem; padding-right:1.2rem;">
+              <li>שכפל את הריפו לנתיב הנכון:</li>
+            </ol>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+              <pre><code>mkdir -p "$HOME/Library/Application Support/Unified Remote/Remotes/Custom"
+git clone https://github.com/Dvirus97/Dvirus-Remote.git \
+  "$HOME/Library/Application Support/Unified Remote/Remotes/Custom/Dvirus Remote"</code></pre>
+            </div>
+            <ol start="2" style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem; padding-right:1.2rem;">
+              <li>פתח את <strong>Unified Remote</strong> &larr; <strong>Settings</strong> &larr; לשונית <strong>Remotes</strong>.</li>
+              <li>תחת <strong>Paths</strong> לחץ <strong>ADD</strong> והזן את הנתיב:
+                <code>~/Library/Application Support/Unified Remote/Remotes/Custom</code></li>
+              <li>לחץ <strong>SAVE</strong> — ה-Remote יזוהה אוטומטית (הסמן "Automatically detect new or modified remotes" מופעל כברירת מחדל).</li>
+            </ol>
+            <p style="font-size:0.92rem; color:var(--muted); margin-top:0.25rem;">
+              <strong>שינויים עתידיים:</strong> ערוך ישירות בתיקייה (או פתח ב-VS Code) ודחוף בנפרד עם
+              <code>git add/commit/push</code> מתוך התיקייה.
             </p>
           </div>
         </div>
